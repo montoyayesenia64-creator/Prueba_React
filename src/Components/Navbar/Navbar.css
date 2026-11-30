@@ -1,98 +1,249 @@
 
-/* Barra principal de navegación */
+/* ==========================================
+   BARRA DE NAVEGACIÓN DE PRINTSMART 3D
+========================================== */
+
+/* Contenedor principal */
 .navbar {
     width: 100%;
-    background-color: #09090D;
+    min-height: 75px;
+
+    /* Color de fondo */
+    background-color: #0D0816;
+
+    /* Organiza logo, menú y botones */
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 15px 35px;
+
+    /* Separación entre logo y menú */
+    gap: 45px;
+
+    /* Más espacio a la izquierda que a la derecha */
+    padding: 10px 5% 10px 15%;
+
+    /* Mantiene las medidas correctas */
     box-sizing: border-box;
-    border-bottom: 2px solid #7915D5;
-    flex-wrap: wrap;
-    gap: 15px;
+
+    /* Línea morada inferior */
+    border-bottom: 1px solid #543474;
 }
 
-/* Contenedor del logo y nombre de la empresa */
+
+/* ==========================================
+   LOGO Y NOMBRE DE LA EMPRESA
+========================================== */
+
+/* Contenedor del logo */
 .logo {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+
+    /* Evita que se reduzca */
+    flex-shrink: 0;
 }
 
-/* Imagen del logo de PrintSmart 3D */
+/* Imagen del logo */
 .imagen-logo {
-    width: 65px;
-    height: 65px;
+    width: 48px;
+    height: 48px;
+
+    /* Mantiene la proporción */
     object-fit: contain;
 }
 
 /* Nombre de la empresa */
 .logo h2 {
-    color: white;
-    font-size: 23px;
+    color: #C9A7F5;
+    font-size: 21px;
+    font-weight: 700;
     margin: 0;
+
+    /* Mantiene el nombre en una línea */
+    white-space: nowrap;
 }
 
-/* Color morado para el texto 3D */
+/* Color morado de 3D */
 .logo span {
-    color: #B66AFF;
+    color: #A855F7;
 }
 
-/* Organización del menú */
+
+/* ==========================================
+   MENÚ DE NAVEGACIÓN
+========================================== */
+
+/* Organiza los enlaces */
 .menu {
     display: flex;
     align-items: center;
+
+    /* Quita los puntos de la lista */
     list-style: none;
+
+    /* Separación entre enlaces */
     gap: 25px;
+
     margin: 0;
     padding: 0;
 }
 
 /* Estilos de los enlaces */
 .menu a {
-    color: white;
+    color: #C5A7E8;
     text-decoration: none;
-    font-size: 15px;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    /* Evita que se divida el texto */
+    white-space: nowrap;
+
+    transition: color 0.3s;
 }
 
-/* Cambia el color al pasar el mouse */
+/* Efecto al pasar el mouse */
 .menu a:hover {
-    color: #B66AFF;
+    color: white;
 }
+
+
+/* ==========================================
+   BOTONES DE ACCESO
+========================================== */
 
 /* Contenedor de los botones */
 .botones-navbar {
     display: flex;
     align-items: center;
-    gap: 12px;
+
+    /* Espacio entre los botones */
+    gap: 15px;
+
+    /* Envía los botones hacia la derecha */
+    margin-left: auto;
+
+    /* Evita que se compriman */
+    flex-shrink: 0;
 }
 
-/* Estilos generales de los botones */
+/* Estilos compartidos */
 .btn-login,
 .btn-registro {
     text-decoration: none;
+
     padding: 10px 15px;
-    border-radius: 7px;
-    font-size: 14px;
+    border-radius: 9px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
     transition: 0.3s;
 }
 
-/* Botón de iniciar sesión */
+/* Botón Iniciar sesión */
 .btn-login {
     color: white;
-    border: 1px solid #A855F7;
+    border: 1px solid #79529C;
 }
 
-/* Botón para crear una cuenta */
+/* Botón Crear cuenta */
 .btn-registro {
     background-color: #7915D5;
     color: white;
+    border: 1px solid #7915D5;
 }
 
-/* Efecto al pasar el mouse por los botones */
+/* Efecto al pasar el mouse */
 .btn-login:hover,
 .btn-registro:hover {
-    background-color: #B66AFF;
+    background-color: #A855F7;
     color: white;
+}
+
+
+/* ==========================================
+   PANTALLAS MEDIANAS
+========================================== */
+
+@media (max-width: 1100px) {
+
+    /* Permite acomodar los elementos */
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+
+        /* Espacios equilibrados */
+        padding: 15px 5%;
+        gap: 20px;
+    }
+
+    /* Centra los botones si cambian de fila */
+    .botones-navbar {
+        margin-left: 0;
+    }
+
+    /* Ajusta los enlaces */
+    .menu {
+        gap: 18px;
+    }
+}
+
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 650px) {
+
+    /* Organiza el Navbar verticalmente */
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    /* Centra el logo */
+    .logo {
+        justify-content: center;
+    }
+
+    /* Tamaño del logo */
+    .imagen-logo {
+        width: 45px;
+        height: 45px;
+    }
+
+    /* Tamaño del nombre */
+    .logo h2 {
+        font-size: 20px;
+    }
+
+    /* Organiza los enlaces */
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* Tamaño de los enlaces */
+    .menu a {
+        font-size: 15px;
+    }
+
+    /* Centra los botones */
+    .botones-navbar {
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-left: 0;
+    }
+
+    /* Ajusta los botones */
+    .btn-login,
+    .btn-registro {
+        font-size: 14px;
+        padding: 9px 13px;
+    }
 }

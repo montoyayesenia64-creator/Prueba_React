@@ -1,7 +1,10 @@
 
 import "./Navbar.css";
 
-// Componente que contiene la barra de navegación
+// ==========================================
+// COMPONENTE DE NAVEGACIÓN DE PRINTSMART 3D
+// ==========================================
+
 function Navbar() {
 
     return (
@@ -9,57 +12,83 @@ function Navbar() {
         // Barra principal de navegación
         <nav className="navbar">
 
-            {/* Logo de PrintSmart 3D */}
+            {/* ==================================
+                LOGO Y NOMBRE DE LA EMPRESA
+            ================================== */}
+
             <div className="logo">
 
-            {/* Imagen del logo de PrintSmart 3D */}
-            <img
-                src="/Imagenes/logo.jpeg"
-                alt="Logo PrintSmart 3D"
-                className="imagen-logo"
-            />
+                {/* Imagen del logo */}
+                <img
+                    src="/Imagenes/logo.jpeg"
+                    alt="Logo PrintSmart 3D"
+                    className="imagen-logo"
+                />
 
+                {/* Nombre de la empresa */}
                 <h2>
                     PrintSmart <span>3D</span>
                 </h2>
 
             </div>
 
-            {/* Menú de navegación */}
+
+            {/* ==================================
+                MENÚ DE NAVEGACIÓN
+            ================================== */}
+
             <ul className="menu">
 
-                {/* Enlace a la página de inicio */}
+                {/* Enlace a la presentación */}
                 <li>
-                    <a href="#inicio">Inicio</a>
+                    <a href="#inicio">
+                        Inicio
+                    </a>
                 </li>
 
-                {/* Enlace al catálogo de productos */}
+                {/* Enlace al catálogo */}
                 <li>
-                    <a href="#catalogo">Catálogo</a>
+                    <a href="#catalogo">
+                        Catálogo
+                    </a>
                 </li>
 
-                {/* Enlace a la información de la empresa */}
+                {/* Enlace a información empresarial */}
                 <li>
-                    <a href="#nosotros">Nosotros</a>
+                    <a href="#nosotros">
+                        Nosotros
+                    </a>
                 </li>
 
-                {/* Enlace a la sección de contacto */}
+                {/* Enlace a contacto */}
                 <li>
-                    <a href="#contacto">Contacto</a>
+                    <a href="#contacto">
+                        Contacto
+                    </a>
                 </li>
 
             </ul>
 
-            {/* Botones de acceso al sistema */}
+
+            {/* ==================================
+                BOTONES DE ACCESO AL SISTEMA
+            ================================== */}
+
             <div className="botones-navbar">
 
                 {/* Botón para iniciar sesión */}
-                <a href="#login" className="btn-login">
+                <a
+                    href="#login"
+                    className="btn-login"
+                >
                     Iniciar sesión
                 </a>
 
-                {/* Botón para crear una cuenta */}
-                <a href="#registro" className="btn-registro">
+                {/* Botón para registrarse */}
+                <a
+                    href="#registro"
+                    className="btn-registro"
+                >
                     Crear cuenta
                 </a>
 
@@ -71,5 +100,5 @@ function Navbar() {
 
 }
 
-// Exportamos el componente para utilizarlo en App.jsx
+// Exportamos Navbar para utilizarlo en App.jsx
 export default Navbar;
