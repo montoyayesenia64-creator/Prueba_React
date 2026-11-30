@@ -1,6 +1,5 @@
-
 import "./Navbar.css";
-
+import { Link } from "react-router-dom";
 // ==========================================
 // COMPONENTE DE NAVEGACIÓN DE PRINTSMART 3D
 // ==========================================
@@ -76,13 +75,13 @@ function Navbar() {
 
             <div className="botones-navbar">
 
-                {/* Botón para iniciar sesión */}
-                <a
-                    href="#login"
+                {/* Botón para navegar a la página de Login */}
+                <Link
+                    to="/login"
                     className="btn-login"
                 >
                     Iniciar sesión
-                </a>
+                </Link>
 
                 {/* Botón para registrarse */}
                 <a
