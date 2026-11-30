@@ -1,0 +1,260 @@
+
+/* Contenedor principal del módulo */
+.impresiones-contenedor {
+    width: 100%;
+}
+
+/* Botón de cálculos */
+.impresiones-btn-calculo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.impresiones-btn-calculo svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* Estilos generales de los estados */
+.impresion-estado {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Estado pendiente */
+.impresion-estado.pendiente {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+/* Estado preparado */
+.impresion-estado.preparado {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+/* Estado asignado */
+.impresion-estado.asignado {
+    background-color: #E0E7FF;
+    color: #4338CA;
+}
+
+/* Estado en impresión */
+.impresion-estado.en-impresión {
+    background-color: #F3E8FF;
+    color: #7915D5;
+}
+
+/* Estado finalizado */
+.impresion-estado.finalizado {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+/* Contenedor de la barra de progreso */
+.impresion-progreso {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 110px;
+}
+
+/* Fondo de la barra */
+.progreso-fondo {
+    width: 85px;
+    height: 8px;
+    background-color: #E5E7EB;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Parte que representa el progreso */
+.progreso-barra {
+    height: 100%;
+    background-color: #7915D5;
+    border-radius: 10px;
+    transition: width 0.3s;
+}
+
+/* Porcentaje de progreso */
+.impresion-progreso span {
+    font-size: 12px;
+    color: #6B7280;
+}
+
+/* Botones de acciones */
+.impresiones-btn-accion {
+    background-color: #F3E8FF;
+    color: #7915D5;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.impresiones-btn-accion:hover {
+    background-color: #7915D5;
+    color: #FFFFFF;
+}
+
+/* Fondo oscuro de la ventana */
+.impresiones-modal-fondo {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+/* Ventana de gestión */
+.impresiones-modal {
+    background-color: #FFFFFF;
+    width: 460px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Encabezado de la ventana */
+.impresiones-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid #E5E7EB;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.impresiones-modal-header h2 {
+    font-size: 20px;
+    color: #1F2937;
+}
+
+/* Botón X */
+.impresiones-btn-cerrar {
+    background-color: transparent;
+    border: none;
+    color: #6B7280;
+    display: flex;
+    align-items: center;
+}
+
+.impresiones-btn-cerrar:hover {
+    color: #7915D5;
+}
+
+/* Información del trabajo seleccionado */
+.impresiones-modal-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14px;
+    color: #374151;
+    margin-bottom: 20px;
+}
+
+/* Formulario de las acciones */
+.impresiones-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px solid #E5E7EB;
+    padding-top: 20px;
+    margin-bottom: 15px;
+}
+
+.impresiones-formulario p {
+    font-size: 14px;
+    color: #6B7280;
+}
+
+.impresiones-formulario label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* Campos del formulario */
+.impresiones-formulario select,
+.impresiones-formulario textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #374151;
+    font-size: 14px;
+    outline: none;
+}
+
+.impresiones-formulario select:focus,
+.impresiones-formulario textarea:focus {
+    border-color: #7915D5;
+}
+
+/* Campo de observaciones */
+.impresiones-formulario textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Control del porcentaje */
+.impresiones-formulario input[type="range"] {
+    width: 100%;
+    accent-color: #7915D5;
+    cursor: pointer;
+}
+
+/* Resultado de una impresión finalizada */
+.impresiones-resultado {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #DCFCE7;
+    color: #166534;
+    margin-bottom: 15px;
+}
+
+.impresiones-resultado svg {
+    flex-shrink: 0;
+    width: 24px;
+}
+
+.impresiones-resultado p {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Botón secundario para cerrar */
+.impresiones-btn-secundario {
+    width: 100%;
+    background-color: #F3F4F6;
+    color: #374151;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.impresiones-btn-secundario:hover {
+    background-color: #E5E7EB;
+}
