@@ -345,14 +345,12 @@ function Inicio() {
 
                 </div>
 
-                {/* Logo de la empresa */}
+                {/* Imagen principal de bienvenida */}
                 <div className="imagen-presentacion">
-
                     <img
-                        src="/Imagenes/logo.jpeg"
-                        alt="Logo PrintSmart 3D"
+                        src="/Imagenes/imagen-inicio.png"
+                        alt="Impresión 3D de PrintSmart 3D"
                     />
-
                 </div>
 
             </section>
