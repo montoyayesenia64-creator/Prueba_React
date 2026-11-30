@@ -1,0 +1,240 @@
+
+/* Fondo oscuro de la ventana */
+.calculos-fondo {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+/* Ventana principal de cálculos */
+.calculos-modal {
+    background-color: #FFFFFF;
+    width: 580px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Encabezado de la ventana */
+.calculos-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+/* Título e icono */
+.calculos-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.calculos-titulo svg {
+    color: #7915D5;
+    width: 24px;
+}
+
+.calculos-titulo h2 {
+    font-size: 20px;
+    color: #1F2937;
+}
+
+/* Botón para cerrar */
+.calculos-btn-cerrar {
+    display: flex;
+    background-color: transparent;
+    border: none;
+    color: #6B7280;
+    cursor: pointer;
+}
+
+.calculos-btn-cerrar:hover {
+    color: #7915D5;
+}
+
+/* Descripción de la calculadora */
+.calculos-descripcion {
+    font-size: 14px;
+    color: #6B7280;
+    border-bottom: 1px solid #E5E7EB;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+}
+
+/* Organización de los campos en dos columnas */
+.calculos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+/* Contenedor de cada campo */
+.calculos-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+/* Etiquetas de los campos */
+.calculos-campo label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* Campos de texto y selección */
+.calculos-campo input,
+.calculos-campo select {
+    width: 100%;
+    height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #374151;
+    font-size: 14px;
+    outline: none;
+}
+
+/* Borde morado al seleccionar */
+.calculos-campo input:focus,
+.calculos-campo select:focus {
+    border-color: #7915D5;
+}
+
+/* Campos que no se pueden modificar */
+.calculos-campo input[readonly] {
+    background-color: #F3F4F6;
+    color: #6B7280;
+}
+
+/* Organización de los botones */
+.calculos-botones {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+/* Tamaño de los botones */
+.calculos-botones button {
+    min-width: 120px;
+}
+
+/* Botón limpiar */
+.calculos-btn-limpiar {
+    background-color: #F3F4F6;
+    color: #374151;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.calculos-btn-limpiar:hover {
+    background-color: #E5E7EB;
+}
+
+/* Contenedor de resultados */
+.calculos-resultados {
+    border-top: 1px solid #E5E7EB;
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+.calculos-resultados h3 {
+    font-size: 16px;
+    color: #1F2937;
+    margin-bottom: 15px;
+}
+
+/* Tarjetas de consumo y costo */
+.calculos-tarjeta {
+    background-color: #F5F0FC;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.calculos-tarjeta p {
+    font-size: 13px;
+    color: #6B7280;
+    margin-bottom: 8px;
+}
+
+.calculos-tarjeta h2 {
+    font-size: 22px;
+    color: #7915D5;
+    overflow-wrap: anywhere;
+}
+
+/* Información del stock restante */
+.calculos-stock {
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.calculos-stock p {
+    font-size: 13px;
+    color: #6B7280;
+}
+
+.calculos-stock h3 {
+    font-size: 20px;
+    margin-top: 5px;
+    margin-bottom: 0;
+}
+
+/* Mensajes de disponibilidad */
+.calculos-alerta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.calculos-alerta svg {
+    width: 20px;
+    flex-shrink: 0;
+}
+
+/* Material suficiente */
+.calculos-alerta.suficiente {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+/* Material insuficiente */
+.calculos-alerta.insuficiente {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 500px) {
+
+    .calculos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calculos-modal {
+        padding: 18px;
+    }
+
+}
