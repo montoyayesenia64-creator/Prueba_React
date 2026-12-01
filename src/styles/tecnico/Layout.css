@@ -1,0 +1,40 @@
+
+.layout-tecnico {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.layout-tecnico__main {
+  min-height: 100vh;
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-tecnico__content {
+  flex: 1;
+  padding: 28px 30px;
+  min-width: 0;
+}
+
+/* TABLETAS */
+@media (max-width: 1024px) {
+  .layout-tecnico__main {
+    margin-left: 230px;
+  }
+
+  .layout-tecnico__content {
+    padding: 24px 22px;
+  }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+  .layout-tecnico__main {
+    margin-left: 0;
+  }
+
+  .layout-tecnico__content {
+    padding: 18px;
+  }
+}
