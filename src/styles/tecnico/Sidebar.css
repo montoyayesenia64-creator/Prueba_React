@@ -151,3 +151,9 @@
     min-width: 230px;
   }
 }
+.sidebar-tecnico__logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}

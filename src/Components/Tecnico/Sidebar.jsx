@@ -25,12 +25,14 @@ function Sidebar() {
     <aside className="sidebar-tecnico">
       <div className="sidebar-tecnico__logo">
         <div className="sidebar-tecnico__logo-icon">
-          <Printer size={24} />
+          <img
+            src="/logo-smartprint.jpeg"
+            alt="Logo PrintSmart 3D"
+          />
         </div>
 
         <div>
-          <h2>PrintSmart</h2>
-          <span>3D Management</span>
+          <h2>PrintSmart 3D</h2>
         </div>
       </div>
 
@@ -66,7 +68,6 @@ function Sidebar() {
 
           <div className="sidebar-tecnico__user-info">
             <strong>Técnico</strong>
-             
           </div>
         </div>
 
