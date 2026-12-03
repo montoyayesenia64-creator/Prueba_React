@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import { Plus, Search, Pencil, Printer, X, Trash2 } from 'lucide-react'
-import "../../styles/tecnico/Impresoras.css";
+import "../../styles/tecnico/Impresoras.css"
 
 const impresorasIniciales = []
 
@@ -28,15 +28,16 @@ function Impresoras() {
     localStorage.setItem('impresoras', JSON.stringify(impresoras))
   }, [impresoras])
 
+  // Solo se muestran y cuentan las impresoras que siguen activas
   const impresorasActivas = impresoras.filter(
-  (impresora) => impresora.activa !== false
-)
+    (impresora) => impresora.activa !== false
+  )
 
   const impresorasFiltradas = impresorasActivas.filter((impresora) =>
-  `${impresora.codigo} ${impresora.nombre} ${impresora.modelo}`
-    .toLowerCase()
-    .includes(busqueda.toLowerCase())
-)
+    `${impresora.codigo} ${impresora.nombre} ${impresora.modelo}`
+      .toLowerCase()
+      .includes(busqueda.toLowerCase())
+  )
 
   function abrirFormulario(impresora = null) {
     setImpresoraEditando(impresora)
@@ -76,6 +77,7 @@ function Impresoras() {
 
     const codigoExiste = impresoras.some(
       (impresora) =>
+        impresora.activa !== false &&
         impresora.codigo.toLowerCase() === formulario.codigo.trim().toLowerCase() &&
         impresora.id !== impresoraEditando?.id
     )
@@ -112,22 +114,22 @@ function Impresoras() {
   }
 
   function darDeBaja() {
-  const confirmar = window.confirm(
-    `¿Estás seguro de dar de baja la impresora ${impresoraEditando.nombre}?`
-  )
-
-  if (!confirmar) return
-
-  setImpresoras((actuales) =>
-    actuales.map((impresora) =>
-      impresora.id === impresoraEditando.id
-        ? { ...impresora, activa: false }
-        : impresora
+    const confirmar = window.confirm(
+      `¿Estás seguro de dar de baja la impresora ${impresoraEditando.nombre}?`
     )
-  )
 
-  cerrarFormulario()
-}
+    if (!confirmar) return
+
+    setImpresoras((actuales) =>
+      actuales.map((impresora) =>
+        impresora.id === impresoraEditando.id
+          ? { ...impresora, activa: false }
+          : impresora
+      )
+    )
+
+    cerrarFormulario()
+  }
 
   return (
     <div className="impresoras">
@@ -147,7 +149,9 @@ function Impresoras() {
         </button>
       </section>
 
+      {/* Resumen de impresoras */}
       <section className="impresoras-resumen">
+
         <div className="impresoras-resumen__tarjeta">
           <span>Total de impresoras</span>
           <strong>{impresorasActivas.length}</strong>
@@ -156,25 +160,33 @@ function Impresoras() {
         <div className="impresoras-resumen__tarjeta">
           <span>Disponibles</span>
           <strong>
-            {impresoras.filter((item) => item.estado === 'Disponible').length}
+            {impresorasActivas.filter(
+              (item) => item.estado === 'Disponible'
+            ).length}
           </strong>
         </div>
 
         <div className="impresoras-resumen__tarjeta">
           <span>En mantenimiento</span>
           <strong>
-            {impresoras.filter((item) => item.estado === 'En mantenimiento').length}
+            {impresorasActivas.filter(
+              (item) => item.estado === 'En mantenimiento'
+            ).length}
           </strong>
         </div>
 
         <div className="impresoras-resumen__tarjeta">
           <span>Fuera de servicio</span>
           <strong>
-            {impresoras.filter((item) => item.estado === 'Fuera de servicio').length}
+            {impresorasActivas.filter(
+              (item) => item.estado === 'Fuera de servicio'
+            ).length}
           </strong>
         </div>
+
       </section>
 
+      {/* Listado de impresoras */}
       <section className="impresoras-listado">
 
         <div className="impresoras-listado__encabezado">
@@ -215,6 +227,7 @@ function Impresoras() {
                     <td>{impresora.nombre}</td>
                     <td>{impresora.modelo}</td>
                     <td>{impresora.ubicacion || 'No especificada'}</td>
+
                     <td>
                       <span
                         className={`impresora-estado ${
@@ -228,6 +241,7 @@ function Impresoras() {
                         {impresora.estado}
                       </span>
                     </td>
+
                     <td>
                       <button
                         className="impresoras-boton-editar"
@@ -243,11 +257,13 @@ function Impresoras() {
                 <tr>
                   <td colSpan="6" className="impresoras-vacio">
                     <Printer size={30} />
+
                     <strong>
                       {busqueda
                         ? 'No se encontraron impresoras'
                         : 'Todavía no hay impresoras registradas'}
                     </strong>
+
                     <span>
                       {busqueda
                         ? 'Intenta con otro código o nombre.'
@@ -261,6 +277,7 @@ function Impresoras() {
         </div>
       </section>
 
+      {/* Ventana para registrar o editar */}
       {modalAbierto && (
         <div className="impresoras-modal-fondo">
           <div className="impresoras-modal">
@@ -268,8 +285,11 @@ function Impresoras() {
             <div className="impresoras-modal__encabezado">
               <div>
                 <h3>
-                  {impresoraEditando ? 'Editar impresora' : 'Registrar impresora'}
+                  {impresoraEditando
+                    ? 'Editar impresora'
+                    : 'Registrar impresora'}
                 </h3>
+
                 <p>Completa la información del equipo.</p>
               </div>
 
@@ -344,13 +364,8 @@ function Impresoras() {
               </div>
 
               <div className="impresoras-modal__acciones">
-                <button
-                  type="button"
-                  className="impresoras-boton-cancelar"
-                  onClick={cerrarFormulario}
-                >
 
-                  {impresoraEditando && (
+                {impresoraEditando && (
                   <button
                     type="button"
                     className="impresoras-boton-baja"
@@ -360,12 +375,24 @@ function Impresoras() {
                     Dar de baja
                   </button>
                 )}
+
+                <button
+                  type="button"
+                  className="impresoras-boton-cancelar"
+                  onClick={cerrarFormulario}
+                >
                   Cancelar
                 </button>
 
-                <button type="submit" className="impresoras-boton-principal">
-                  {impresoraEditando ? 'Guardar cambios' : 'Registrar impresora'}
+                <button
+                  type="submit"
+                  className="impresoras-boton-principal"
+                >
+                  {impresoraEditando
+                    ? 'Guardar cambios'
+                    : 'Registrar impresora'}
                 </button>
+
               </div>
             </form>
 
