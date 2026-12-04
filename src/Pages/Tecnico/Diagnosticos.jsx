@@ -203,31 +203,76 @@ function Diagnosticos() {
       [name]: type === 'checkbox' ? checked : value
     }))
   }
+  function actualizarEstadoImpresora(impresoraId, nuevoEstado) {
+  const guardadas = JSON.parse(
+    localStorage.getItem('impresoras') || '[]'
+  )
+
+  const impresoraExiste = guardadas.some(
+    (item) => String(item.id) === String(impresoraId)
+  )
+
+  if (!impresoraExiste) {
+    throw new Error('No se encontró la impresora relacionada.')
+  }
+
+  const actualizadas = guardadas.map((item) => {
+    if (String(item.id) !== String(impresoraId)) {
+      return item
+    }
+
+    // Si ya hay una intervención en marcha, no la sobrescribimos.
+    if (item.estado === 'En mantenimiento') {
+      return item
+    }
+
+    return {
+      ...item,
+      estado: nuevoEstado
+    }
+  })
+
+  localStorage.setItem('impresoras', JSON.stringify(actualizadas))
+  setImpresoras(actualizadas)
+}
 
   function finalizarDiagnostico(event) {
-    event.preventDefault()
+  event.preventDefault()
 
-    if (!diagnosticoSeleccionado) return
+  if (!diagnosticoSeleccionado) return
 
-    setDiagnosticos((actuales) =>
-      actuales.map((item) =>
-        item.id === diagnosticoSeleccionado.id
-          ? {
-              ...item,
-              estado: 'Finalizado',
-              resultado: formularioResultado.resultado.trim(),
-              observaciones: formularioResultado.observaciones.trim(),
-              requiereMantenimiento: formularioResultado.requiereMantenimiento,
-              fechaFinalizacion: new Date().toLocaleString('es-CO')
-            }
-          : item
+  if (formularioResultado.requiereMantenimiento) {
+    try {
+      actualizarEstadoImpresora(
+        diagnosticoSeleccionado.impresoraId,
+        'Fuera de servicio'
       )
-    )
-
-    setModalFinalizar(false)
-    setDiagnosticoSeleccionado(null)
-    setFormularioResultado(resultadoInicial)
+    } catch (error) {
+      alert(error.message)
+      return
+    }
   }
+
+  setDiagnosticos((actuales) =>
+    actuales.map((item) =>
+      item.id === diagnosticoSeleccionado.id
+        ? {
+            ...item,
+            estado: 'Finalizado',
+            resultado: formularioResultado.resultado.trim(),
+            observaciones: formularioResultado.observaciones.trim(),
+            requiereMantenimiento:
+              formularioResultado.requiereMantenimiento,
+            fechaFinalizacion: new Date().toLocaleString('es-CO')
+          }
+        : item
+    )
+  )
+
+  setModalFinalizar(false)
+  setDiagnosticoSeleccionado(null)
+  setFormularioResultado(resultadoInicial)
+}
 
   function verDetalles(diagnostico) {
     setDiagnosticoSeleccionado(diagnostico)

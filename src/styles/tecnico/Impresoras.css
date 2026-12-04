@@ -1,230 +1,480 @@
 
-/* CONTENEDOR PRINCIPAL */
+/* =========================================
+   CONTENEDOR GENERAL
+========================================= */
+
 .impresoras {
-  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 22px;
+  color: #302746;
 }
 
-/* ENCABEZADO */
+/* =========================================
+   ENCABEZADO
+========================================= */
+
 .impresoras-encabezado {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  flex-wrap: wrap;
+}
+
+.impresoras-etiqueta {
+  color: #8053bd;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
 }
 
 .impresoras-encabezado h2 {
+  margin: 7px 0;
+  color: #302044;
   font-size: 25px;
-  margin-bottom: 6px;
 }
 
-.impresoras-encabezado p,
-.impresoras-listado__encabezado p {
-  color: var(--text-secondary);
-  font-size: 14px;
+.impresoras-encabezado p {
+  margin: 0;
+  color: #85808e;
+  font-size: 13px;
 }
 
-/* BOTONES */
+/* =========================================
+   BOTÓN PRINCIPAL
+========================================= */
+
 .impresoras-boton-principal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 12px 18px;
+  gap: 8px;
+  padding: 12px 17px;
   border: none;
-  border-radius: 9px;
-  background: var(--primary);
+  border-radius: 8px;
+  background: #6d28d9;
   color: white;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
   transition: background 0.2s, transform 0.2s;
 }
 
 .impresoras-boton-principal:hover {
-  background: var(--primary-hover);
+  background: #5521aa;
   transform: translateY(-1px);
 }
 
-/* TARJETAS DE RESUMEN */
-.impresoras-resumen {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+.impresoras-boton-principal:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
 }
 
-.impresoras-resumen__tarjeta {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-  box-shadow: var(--shadow);
-}
+/* =========================================
+   RESUMEN DEL INVENTARIO
+========================================= */
 
-.impresoras-resumen__tarjeta span {
-  display: block;
-  color: var(--text-secondary);
-  font-size: 13px;
-  margin-bottom: 12px;
-}
-
-.impresoras-resumen__tarjeta strong {
-  display: block;
-  font-size: 27px;
-  font-weight: 700;
-}
-
-/* LISTADO */
-.impresoras-listado {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 22px;
-  box-shadow: var(--shadow);
-  min-width: 0;
-}
-
-.impresoras-listado__encabezado {
+.impresoras-barra-resumen {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  flex-wrap: wrap;
-  margin-bottom: 22px;
+  gap: 20px;
+  padding: 17px 20px;
+  border: 1px solid #e8def5;
+  border-radius: 10px;
+  background: #f5f0fc;
 }
 
-.impresoras-listado__encabezado h3 {
-  font-size: 18px;
-  margin-bottom: 5px;
+.impresoras-total {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-/* BUSCADOR */
-.impresoras-busqueda {
-  width: 260px;
+.impresoras-total-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
   height: 42px;
+  border-radius: 9px;
+  background: #e9def8;
+  color: #6836a8;
+}
+
+.impresoras-total div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.impresoras-total strong {
+  color: #352052;
+  font-size: 21px;
+}
+
+.impresoras-total span {
+  color: #81778c;
+  font-size: 11px;
+}
+
+.impresoras-resumen-estados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.impresoras-resumen-estados span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #71677d;
+  font-size: 11px;
+}
+
+.punto {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.punto.disponible {
+  background: #299b6a;
+}
+
+.punto.mantenimiento {
+  background: #d69b36;
+}
+
+.punto.fuera-servicio {
+  background: #d45c5c;
+}
+
+/* =========================================
+   CONTENEDOR DEL INVENTARIO
+========================================= */
+
+.impresoras-inventario {
+  padding: 22px;
+  border: 1px solid #e9e2f1;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.impresoras-inventario-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.impresoras-inventario-encabezado h3 {
+  margin: 0 0 6px;
+  color: #392b4d;
+  font-size: 16px;
+}
+
+.impresoras-inventario-encabezado p {
+  margin: 0;
+  color: #898391;
+  font-size: 12px;
+}
+
+/* =========================================
+   BUSCADOR
+========================================= */
+
+.impresoras-busqueda {
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: #f8f8fa;
-  color: var(--text-secondary);
+  width: 310px;
+  padding: 10px 12px;
+  border: 1px solid #e4e0e9;
+  border-radius: 8px;
+  color: #898391;
+}
+
+.impresoras-busqueda:focus-within {
+  border-color: #9670ce;
 }
 
 .impresoras-busqueda input {
   width: 100%;
-  min-width: 0;
   border: none;
   outline: none;
   background: transparent;
-  font-size: 13px;
-  color: var(--text-primary);
+  color: #35404a;
+  font-size: 11px;
 }
 
-/* TABLA */
-.impresoras-tabla-contenedor {
-  width: 100%;
-  overflow-x: auto;
+/* =========================================
+   FILTROS
+========================================= */
+
+.impresoras-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 22px 0;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #edf0f0;
 }
 
-.impresoras-tabla {
+.impresoras-filtro {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 11px;
+  border: 1px solid #e5e0eb;
+  border-radius: 7px;
+  background: white;
+  color: #716b7b;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.impresoras-filtro span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 12px;
+  background: #f0edf4;
+  color: #716b7b;
+  font-size: 10px;
+}
+
+.impresoras-filtro:hover,
+.impresoras-filtro.activo {
+  border-color: #7140b8;
+  background: #f4effb;
+  color: #61329e;
+}
+
+.impresoras-filtro.activo span {
+  background: #e8ddf7;
+  color: #61329e;
+}
+
+/* =========================================
+   DISTRIBUCIÓN DE TARJETAS
+========================================= */
+
+.impresoras-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+/* =========================================
+   TARJETA DE IMPRESORA
+========================================= */
+
+.impresora-equipo {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e7e2ed;
+  border-radius: 10px;
+  background: #fff;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+.impresora-equipo:hover {
+  transform: translateY(-2px);
+  border-color: #d2bde9;
+  box-shadow: 0 7px 20px rgba(83, 43, 135, 0.08);
+}
+
+.impresora-equipo-superior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Fotografía o icono del equipo */
+
+.impresora-equipo-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #eee7f8;
+  color: #6939a9;
+}
+
+.impresora-equipo-icono img {
+  display: block;
   width: 100%;
-  border-collapse: collapse;
-  text-align: left;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Estado de la impresora */
+
+.impresora-estado {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
   white-space: nowrap;
 }
 
-.impresoras-tabla th {
-  padding: 14px 12px;
-  background: #f8f7fa;
-  color: var(--text-secondary);
-  font-size: 12px;
-  font-weight: 600;
-  border-bottom: 1px solid var(--border);
-}
-
-.impresoras-tabla td {
-  padding: 16px 12px;
-  font-size: 13px;
-  border-bottom: 1px solid var(--border);
-}
-
-.impresoras-tabla tbody tr:hover {
-  background: #faf8ff;
-}
-
-.impresoras-tabla tbody tr:last-child td {
-  border-bottom: none;
-}
-
-/* ESTADOS */
-.impresora-estado {
-  display: inline-block;
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 600;
-}
-
 .impresora-estado.disponible {
-  color: #15803d;
-  background: #dcfce7;
+  background: #e7f6ee;
+  color: #258253;
 }
 
 .impresora-estado.mantenimiento {
-  color: #a16207;
-  background: #fef3c7;
+  background: #fff4df;
+  color: #a66e17;
 }
 
 .impresora-estado.fuera-servicio {
-  color: #b91c1c;
-  background: #fee2e2;
+  background: #fceaea;
+  color: #ba4848;
 }
 
-/* ACCIÓN EDITAR */
-.impresoras-boton-editar {
-  width: 34px;
-  height: 34px;
-  display: inline-flex;
+/* Identificación del equipo */
+
+.impresora-equipo-identificacion {
+  margin: 16px 0;
+}
+
+.impresora-equipo-identificacion > span {
+  color: #7040b9;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.impresora-equipo-identificacion h4 {
+  margin: 6px 0 4px;
+  color: #352b43;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.impresora-equipo-identificacion p {
+  margin: 0;
+  color: #898391;
+  font-size: 11px;
+}
+
+/* Información técnica */
+
+.impresora-equipo-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid #edf0f0;
+  border-bottom: 1px solid #edf0f0;
+}
+
+.impresora-equipo-datos div {
+  display: grid;
+  grid-template-columns: 17px 67px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.impresora-equipo-datos svg {
+  color: #927bb2;
+}
+
+.impresora-equipo-datos span {
+  color: #898391;
+  font-size: 10px;
+}
+
+.impresora-equipo-datos strong {
+  color: #4d4358;
+  font-size: 10px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Botón de edición */
+
+.impresora-equipo-pie {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 13px;
+}
+
+.impresora-equipo-pie button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid #e4d8f3;
+  border-radius: 6px;
+  background: #f7f3fc;
+  color: #6737a6;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.impresora-equipo-pie button:hover {
+  background: #eee5f8;
+}
+
+/* =========================================
+   ESTADO VACÍO
+========================================= */
+
+.impresoras-vacio {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 55px 15px;
+  text-align: center;
+}
+
+.impresoras-vacio-icono {
+  display: flex;
   align-items: center;
   justify-content: center;
-  border: none;
-  border-radius: 8px;
-  background: var(--primary-light);
-  color: var(--primary);
-}
-
-.impresoras-boton-editar:hover {
-  background: var(--primary);
-  color: white;
-}
-
-/* TABLA VACÍA */
-.impresoras-vacio {
-  padding: 45px 15px !important;
-  text-align: center;
-  color: var(--text-secondary);
-}
-
-.impresoras-vacio svg {
-  display: block;
-  margin: 0 auto 12px;
-  color: #aaa5b3;
-}
-
-.impresoras-vacio strong,
-.impresoras-vacio span {
-  display: block;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 13px;
+  border-radius: 14px;
+  background: #eee7f8;
+  color: #6939a9;
 }
 
 .impresoras-vacio strong {
-  color: var(--text-primary);
-  margin-bottom: 5px;
+  color: #443652;
+  font-size: 13px;
 }
 
-/* MODAL */
+.impresoras-vacio p {
+  margin: 8px 0 18px;
+  color: #898391;
+  font-size: 11px;
+}
+
+/* =========================================
+   FONDO Y CONTENEDOR DEL MODAL
+========================================= */
+
 .impresoras-modal-fondo {
   position: fixed;
   inset: 0;
@@ -233,203 +483,309 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(15, 12, 22, 0.55);
+  background: rgba(35, 22, 49, 0.5);
 }
 
 .impresoras-modal {
   width: 100%;
-  max-width: 540px;
+  max-width: 600px;
   max-height: 90vh;
   overflow-y: auto;
   padding: 25px;
-  border-radius: 14px;
+  border-radius: 13px;
   background: white;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
 }
 
-.impresoras-modal__encabezado {
+/* Encabezado del modal */
+
+.impresoras-modal-encabezado {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 24px;
+  margin-bottom: 25px;
 }
 
-.impresoras-modal__encabezado h3 {
-  font-size: 20px;
-  margin-bottom: 5px;
+.impresoras-modal-encabezado span {
+  color: #7040b9;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 
-.impresoras-modal__encabezado p {
-  color: var(--text-secondary);
-  font-size: 13px;
+.impresoras-modal-encabezado h3 {
+  margin: 7px 0;
+  color: #392b4d;
+  font-size: 19px;
 }
 
-.impresoras-modal__encabezado button {
+.impresoras-modal-encabezado p {
+  margin: 0;
+  color: #898391;
+  font-size: 11px;
+}
+
+.impresoras-modal-encabezado > button {
   display: flex;
-  padding: 7px;
+  padding: 6px;
   border: none;
-  border-radius: 7px;
-  background: #f3f2f5;
-  color: var(--text-secondary);
+  background: transparent;
+  color: #748184;
+  cursor: pointer;
 }
 
-/* FORMULARIO */
+/* =========================================
+   FORMULARIO
+========================================= */
+
 .impresoras-formulario {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 17px;
 }
 
-.impresoras-formulario label {
+.impresoras-formulario label:not(.impresoras-foto-boton) {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  color: var(--text-primary);
-  font-size: 13px;
-  font-weight: 600;
+  color: #51435f;
+  font-size: 11px;
+  font-weight: 700;
 }
 
-.impresoras-formulario input,
-.impresoras-formulario select {
+.impresoras-formulario input:not([type="file"]) {
   width: 100%;
-  height: 42px;
-  padding: 0 11px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  box-sizing: border-box;
+  padding: 11px;
+  border: 1px solid #e1dbe9;
+  border-radius: 7px;
   outline: none;
-  background: white;
-  color: var(--text-primary);
-  font-size: 13px;
+  color: #34484b;
+  font-size: 12px;
 }
 
-.impresoras-formulario input:focus,
-.impresoras-formulario select:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-light);
+.impresoras-formulario input:focus {
+  border-color: #8052bf;
 }
 
-.impresoras-formulario__completo {
+/* =========================================
+   FOTOGRAFÍA EN EL FORMULARIO
+========================================= */
+
+.impresoras-foto-campo {
   grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px;
+  border: 1px dashed #d9c9ec;
+  border-radius: 10px;
+  background: #faf8fd;
 }
 
-/* ACCIONES DEL MODAL */
-.impresoras-modal__acciones {
+.impresoras-foto-preview {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+  overflow: hidden;
+  border: 1px solid #e5dcf0;
+  border-radius: 12px;
+  background: #eee7f8;
+  color: #7040b9;
+}
+
+.impresoras-foto-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.impresoras-foto-opciones {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.impresoras-foto-opciones strong {
+  color: #392653;
+  font-size: 12px;
+}
+
+.impresoras-foto-opciones p {
+  margin: 0 0 3px;
+  color: #85808e;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.impresoras-foto-boton {
+  display: inline-flex !important;
+  align-items: center;
+  flex-direction: row !important;
+  gap: 7px !important;
+  padding: 9px 12px;
+  border: 1px solid #d9c9ec;
+  border-radius: 7px;
+  background: #f0e9fa;
+  color: #6636a5 !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.impresoras-foto-boton:hover {
+  background: #e8dcf6;
+}
+
+.impresoras-foto-boton input {
+  display: none;
+}
+
+.impresoras-foto-quitar {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #ba4c59;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.impresoras-foto-opciones small {
+  color: #8052bf;
+  font-size: 10px;
+}
+
+.impresoras-foto-opciones .impresoras-foto-error {
+  color: #c04450;
+}
+
+/* =========================================
+   AVISO SOBRE EL ESTADO OPERATIVO
+========================================= */
+
+.impresoras-nota-estado {
+  display: flex;
+  align-items: flex-start;
   gap: 10px;
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f4effb;
+  color: #6836a8;
+}
+
+.impresoras-nota-estado svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.impresoras-nota-estado p {
+  margin: 0;
+  color: #69577e;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   ACCIONES DEL MODAL
+========================================= */
+
+.impresoras-modal-acciones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
   margin-top: 25px;
 }
 
+.impresoras-modal-acciones-derecha {
+  display: flex;
+  gap: 9px;
+  margin-left: auto;
+}
+
+.impresoras-boton-baja,
 .impresoras-boton-cancelar {
-  padding: 11px 17px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: white;
-  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 13px;
+  border-radius: 7px;
+  font-size: 11px;
   font-weight: 600;
+  cursor: pointer;
 }
 
-.impresoras-modal__acciones .impresoras-boton-principal {
-  padding: 11px 17px;
+.impresoras-boton-baja {
+  border: 1px solid #f0d4d4;
+  background: #fff7f7;
+  color: #bd4e4e;
 }
 
-/* TABLETAS */
-@media (max-width: 1024px) {
-  .impresoras-resumen {
+.impresoras-boton-cancelar {
+  border: 1px solid #e2e0e8;
+  background: white;
+  color: #6d6575;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .impresoras-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .impresoras-listado {
-    padding: 18px;
-  }
 }
 
-/* CELULARES */
-@media (max-width: 600px) {
-  .impresoras {
-    gap: 18px;
-  }
-
-  .impresoras-encabezado {
+@media (max-width: 700px) {
+  .impresoras-encabezado,
+  .impresoras-inventario-encabezado {
     align-items: stretch;
     flex-direction: column;
   }
 
-  .impresoras-encabezado h2 {
-    font-size: 21px;
-  }
-
-  .impresoras-boton-principal {
-    width: 100%;
-  }
-
-  .impresoras-resumen {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .impresoras-resumen__tarjeta {
-    padding: 14px;
-  }
-
-  .impresoras-resumen__tarjeta strong {
-    font-size: 23px;
-  }
-
-  .impresoras-listado {
-    padding: 15px;
-  }
-
-  .impresoras-listado__encabezado {
-    align-items: stretch;
+  .impresoras-barra-resumen {
+    align-items: flex-start;
     flex-direction: column;
+  }
+
+  .impresoras-resumen-estados {
+    gap: 10px 16px;
   }
 
   .impresoras-busqueda {
-    width: 100%;
+    width: auto;
+  }
+
+  .impresoras-grid {
+    grid-template-columns: 1fr;
   }
 
   .impresoras-formulario {
     grid-template-columns: 1fr;
   }
 
-  .impresoras-formulario__completo {
-    grid-column: auto;
+  .impresoras-foto-campo {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
-  .impresoras-modal {
-    padding: 20px;
+  .impresoras-modal-acciones {
+    align-items: stretch;
+    flex-direction: column;
   }
-}
-.impresoras-modal__acciones {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-}
 
-.impresoras-boton-baja {
-  margin-right: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 10px;
-  border: none;
-  border-radius: 7px;
-  background: transparent;
-  color: #dc5353;
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-}
+  .impresoras-modal-acciones-derecha {
+    margin-left: 0;
+  }
 
-.impresoras-boton-baja:hover {
-  background: #fff0f0;
-  color: #bd3030;
-}
-
-.impresoras-boton-baja:hover {
-  background: #fee2e2;
+  .impresoras-modal-acciones button {
+    flex: 1;
+  }
 }
