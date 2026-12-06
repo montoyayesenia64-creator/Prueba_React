@@ -12,6 +12,8 @@ function App() {
   return (
     <HashRouter>
       <AppProvider>
+        {/* Al integrar el login, pasar user y onLogout desde la capa de autenticación.
+            La ruta protegida debe envolver este panel y gestionar la redirección. */}
         <Administrador />
       </AppProvider>
     </HashRouter>

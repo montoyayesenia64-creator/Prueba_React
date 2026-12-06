@@ -1,5 +1,16 @@
 # Verificación de PrintSmart 3D
 
+## Entrada directa y preparación del login — 2 de diciembre de 2026
+
+Se retiraron la pantalla «Entrar a la demostración» y el control de sesión ficticia basado en `printsmart.signedout`. El panel recibe opcionalmente `user` y `onLogout`; el cierre queda deshabilitado hasta conectar el login.
+
+- `npm test`: **9/9 aprobadas**; `npm run build`: compilación correcta.
+- Edge con perfil aislado: el dashboard abre incluso con el indicador antiguo de sesión cerrada; no se pierde el inventario guardado ni aparece la entrada de demostración.
+- Con un usuario y callback externos de prueba: se actualizan barra/perfil, cancelar no llama al callback, un error permite reintentar, el estado de espera deshabilita el cierre y el éxito permite que la capa externa muestre su login.
+- **Cero errores de consola** en ese recorrido. Evidencias locales: `.qa/login-removed.png` y `.qa/login-result.json`.
+
+La prueba del callback usa un adaptador aislado de QA; todavía no existe una autenticación real conectada al panel. Los resultados históricos de cierre/reentrada de demostración quedaron sustituidos por esta verificación.
+
 ## Retirada de Bootstrap — 26 de noviembre de 2026
 
 Se eliminaron `bootstrap` y `bootstrap-icons` de `package.json`, del lockfile y de `node_modules`. Los controles usan CSS local en `src/styles/native.css`; los 54 iconos se dibujan con SVG en `src/components/Icon.jsx`. No se cargan fuentes ni recursos de esas bibliotecas.
@@ -27,7 +38,7 @@ La historia verificada es: un administrador registra un material, crea o cotiza 
 | Descargas                             | CSV de pedidos, cotización PDF, informe PDF y Excel XML; se comprobó el encabezado `%PDF` del archivo de cotización.                                                       |
 | Informes                              | Cambiar cliente modifica el agregado y la exportación.                                                                                                                     |
 | Configuración                         | Guardado de símbolo, mantenimiento y su vista de visitante, retorno al administrador, optimización.                                                                        |
-| Sesión y almacenamiento               | Cierre/reentrada de demostración; los registros sobreviven a recarga.                                                                                                      |
+| Acceso y almacenamiento               | Entrada directa incluso con el indicador antiguo; los registros sobreviven a recarga. El cierre espera la conexión al login. |
 | Consola del navegador                 | Sin excepciones JavaScript ni errores de consola durante el recorrido.                                                                                                     |
 
 Las capturas y el resultado JSON de la ejecución se guardan en `.qa/`, excluido de Git. Se utilizó Microsoft Edge sin interfaz, con un perfil de prueba independiente. La verificación es local; no se realizó despliegue ni pruebas contra un backend, porque el proyecto no incluye uno. Las capturas se inspeccionaron visualmente; no se afirma equivalencia píxel a píxel con las imágenes de referencia.

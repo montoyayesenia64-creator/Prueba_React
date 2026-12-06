@@ -26,7 +26,7 @@ src/
     export.js                      PDF, CSV y SpreadsheetML
   Pages/
     Administrador/
-      Administrador.jsx            Layout, rutas, sesión y diálogos globales
+      Administrador.jsx            Layout, rutas, conexión al login y diálogos globales
       Administrador.css            Sistema visual y puntos de adaptación
     Dashboard.jsx
     Materials.jsx
@@ -40,6 +40,8 @@ scripts/browser-smoke.mjs          Verificación con navegador mediante CDP
 ```
 
 ## Flujo de estado
+
+El panel ya no simula una sesión con `sessionStorage` ni muestra una entrada de demostración. `Administrador` recibe opcionalmente `user` y `onLogout` de la futura capa de autenticación. Sin callback de cierre, el botón permanece deshabilitado. La ruta protegida y la redirección al login deben implementarse en esa capa; véase [la conexión prevista en el README](../README.md#preparación-para-conectar-el-login).
 
 `Formulario → validación → AppProvider → React + localStorage → tablas / indicadores / historial`.
 

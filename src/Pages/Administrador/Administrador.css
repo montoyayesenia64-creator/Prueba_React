@@ -164,6 +164,10 @@
 .sidebar-link.logout {
   color: #ff3d55;
 }
+.sidebar-link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 /* Cambiar la variable desplaza a la vez el menú y el contenido principal. */
 .menu-collapsed {
   --sidebar-width: 65px;
@@ -1440,7 +1444,7 @@ fieldset legend {
 .profile-modal h3 {
   font-size: 20px;
 }
-/* Pantallas que sustituyen al panel al cerrar sesión o previsualizar mantenimiento. */
+/* Pantalla que sustituye al panel al previsualizar mantenimiento. */
 .session-screen {
   min-height: 100dvh;
   display: grid;

@@ -154,11 +154,15 @@ try {
   assert.equal((await stored('settings')).optimized, true);
   await cdp('Page.reload'); await until(`document.querySelector('h1')`, 'Recarga');
   assert.ok((await stored('materials')).some(item => item.name === 'QA PLA Test'));
-  await click('Cerrar Sesión'); await click('Cerrar sesión');
-  assert.equal(await evaluate('document.querySelector("h1").textContent'), 'PrintSmart 3D');
-  await click('Entrar a la demostración');
+  assert.equal(await evaluate('document.querySelector(".sidebar-link.logout").disabled'), true);
+  // Regresión: un navegador con el indicador antiguo nunca debe quedar en la entrada demo.
+  await evaluate(`sessionStorage.setItem('printsmart.signedout', 'true'); location.hash = '#/dashboard'`);
+  await cdp('Page.reload');
+  await until(`document.querySelector('h1')?.textContent === 'Dashboard Ejecutivo'`, 'Acceso con indicador de sesión antiguo');
+  assert.equal(await evaluate(`document.body.textContent.includes('Entrar a la demostración')`), false);
+  await evaluate(`sessionStorage.removeItem('printsmart.signedout')`);
   await evaluate(`document.querySelector('[aria-label="Cerrar aviso"]')?.click()`);
-  console.log('PASS: filtros de reportes, Excel, mantenimiento, optimización, recarga y sesión');
+  console.log('PASS: filtros de reportes, Excel, mantenimiento, persistencia y entrada directa sin sesión simulada');
 
   await cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   for (const [path, title] of pages) { await route(path, title); assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Overflow móvil: ${path}`); }

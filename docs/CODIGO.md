@@ -24,7 +24,7 @@ El recorrido de una modificación es: **formulario → validación → setter de
 | [usePersistentState.js](../src/hooks/usePersistentState.js) | Lee JSON una vez al inicializar el estado y guarda cambios mediante un efecto. Los comentarios detallan la recuperación de datos y el evento de error de almacenamiento. |
 | [initialData.js](../src/data/initialData.js)                | Documenta los campos, unidades y alcance de las semillas. También contiene la serie fija de informes.                                                                    |
 
-`localStorage` conserva registros al cerrar y abrir el navegador. `sessionStorage` solo guarda el cierre explícito de la sesión de demostración en esa pestaña. Los diálogos, filtros y borradores usan `useState` y no se guardan por sí mismos.
+`localStorage` conserva registros al cerrar y abrir el navegador. El panel no usa `sessionStorage` para simular el acceso ni consulta el indicador antiguo `printsmart.signedout`. Los diálogos, filtros y borradores usan `useState` y no se guardan por sí mismos. La futura capa de login aportará `user` y `onLogout` a `Administrador`.
 
 ## Componentes compartidos
 
@@ -43,7 +43,7 @@ Una **prop** es un dato o función que recibe un componente. Un **callback** per
 
 | Archivo                                                           | Funciones y reglas documentadas                                                                                                                                                                                                        |
 | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Administrador.jsx](../src/Pages/Administrador/Administrador.jsx) | `readSession`, `openSection`, `signIn`, `signOut`, búsquedas por sección, menú móvil y selector de diálogo global. Distingue vista de mantenimiento y sesión de demostración de una autenticación real.                                |
+| [Administrador.jsx](../src/Pages/Administrador/Administrador.jsx) | `openSection`, `handleLogout`, búsquedas por sección, menú móvil y diálogos. Recibe `user` y `onLogout` para conectar el login; no simula una sesión ni renderiza una entrada de demostración. |
 | [Dashboard.jsx](../src/Pages/Dashboard.jsx)                       | Bases históricas de ejemplo, incorporación de pedidos completados, variación de stock en kg, escalado de periodos, búsqueda entre módulos y exportación PDF.                                                                           |
 | [Materials.jsx](../src/Pages/Materials.jsx)                       | `materialStatus` clasifica stock; `change` actualiza el borrador; `submit` valida y guarda; `edit` carga el formulario; `exportData` descarga las filas filtradas. Renombrar también actualiza pedidos asociados.                      |
 | [Orders.jsx](../src/Pages/Orders.jsx)                             | `nextStatus` describe el siguiente paso de la UI. `advance` valida material/stock y descuenta consumo al iniciar impresión. `csv` exporta el subconjunto visible. Se explica la conversión g→kg/L y el alcance local de la transición. |
