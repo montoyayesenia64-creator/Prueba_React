@@ -6,8 +6,8 @@
  */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calculateQuote, parseSTL } from "../src/utils/calculator.js";
-import { csvCell } from "../src/utils/export.js";
+import { calculateQuote, parseSTL } from "../src/js/calculator.js";
+import { csvCell } from "../src/js/export.js";
 // Tetraedro cerrado con vértices sobre cada eje a 10 mm: volumen = 1000/6 mm³.
 // El orden de las caras conserva una orientación consistente para sumar volúmenes.
 const faces = [
