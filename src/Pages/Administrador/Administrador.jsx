@@ -17,13 +17,13 @@ import { Button, Icon, Modal } from "../../components/UI";
 import ActivityList from "../../components/ActivityList";
 import NewJobForm from "../../components/NewJobForm";
 import { useAppData } from "../../context/AppContext";
-import Dashboard from "./Panel";
-import Materials from "./Materiales";
-import Orders from "./Pedidos";
-import Calculator from "./Calculadora";
-import Reports from "./Informes";
-import Users from "./Usuarios";
-import Settings from "./Configuracion";
+import Panel from "./Panel";
+import Materiales from "./Materiales";
+import Pedidos from "./Pedidos";
+import Calculadora from "./Calculadora";
+import Informes from "./Informes";
+import Usuarios from "./Usuarios";
+import Configuracion from "./Configuracion";
 import "./Administrador.css";
 
 /** Lee el cierre explícito de esta pestaña; por defecto la demostración abre iniciada. */
@@ -178,20 +178,20 @@ export default function Administrador() {
             <Route
               path="/dashboard"
               element={
-                <Dashboard
+                <Panel
                   search={search}
                   onHistory={() => setModal("history")}
                 />
               }
             />
-            <Route path="/materiales" element={<Materials search={search} />} />
-            <Route path="/pedidos" element={<Orders search={search} />} />
-            <Route path="/calculos" element={<Calculator search={search} />} />
-            <Route path="/reportes" element={<Reports search={search} />} />
-            <Route path="/usuarios" element={<Users search={search} />} />
+            <Route path="/materiales" element={<Materiales search={search} />} />
+            <Route path="/pedidos" element={<Pedidos search={search} />} />
+            <Route path="/calculos" element={<Calculadora search={search} />} />
+            <Route path="/reportes" element={<Informes search={search} />} />
+            <Route path="/usuarios" element={<Usuarios search={search} />} />
             <Route
               path="/configuracion"
-              element={<Settings search={search} />}
+              element={<Configuracion search={search} />}
             />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>
