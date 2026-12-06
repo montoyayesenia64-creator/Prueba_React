@@ -119,7 +119,7 @@ export default function Usuarios({ search }) {
         />
       </div>
       <div className="dashboard-grid">
-        <section className="surface Usuarios-card">
+        <section className="surface users-card">
           <div
             className="user-tabs"
             role="tablist"
@@ -142,7 +142,7 @@ export default function Usuarios({ search }) {
             role="tabpanel"
             aria-label={`Usuarios: ${tab}`}
           >
-            <table className="table app-table Usuarios-table">
+            <table className="table app-table users-table">
               <thead>
                 <tr>
                   <th>Identidad</th>

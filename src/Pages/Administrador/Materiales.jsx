@@ -202,7 +202,7 @@ export default function Materiales({ search }) {
           </div>
         </StatCard>
       </div>
-      <div className="Materiales-grid">
+      <div className="materials-grid">
         <section className="surface inventory-card">
           <div className="card-heading">
             <h2>

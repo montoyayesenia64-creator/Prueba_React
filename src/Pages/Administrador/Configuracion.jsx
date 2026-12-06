@@ -66,7 +66,7 @@ export default function Configuracion({ search }) {
   return (
     <>
       <PageHeader title="Configuración General" />
-      <div className="Configuracion-top-grid">
+      <div className="settings-top-grid">
         {matches(sections[0]) && (
           <section className="surface currency-card">
             <form onSubmit={saveCurrency}>
@@ -140,7 +140,7 @@ export default function Configuracion({ search }) {
           </section>
         )}
       </div>
-      <div className="Configuracion-bottom-grid">
+      <div className="settings-bottom-grid">
         {matches(sections[2]) && (
           <section className="surface regional-card">
             <h2>

@@ -142,7 +142,7 @@ export default function Pedidos({ search }) {
           Exportar CSV
         </Button>
       </PageHeader>
-      <div className="stats-grid Pedidos-stats">
+      <div className="stats-grid orders-stats">
         <StatCard
           label="Pendientes de aprobación"
           value={pending}
@@ -163,10 +163,10 @@ export default function Pedidos({ search }) {
           }
         />
       </div>
-      <div className="Pedidos-grid">
+      <div className="orders-grid">
         <section className="surface">
           <div className="table-responsive">
-            <table className="table app-table Pedidos-table">
+            <table className="table app-table orders-table">
               <thead>
                 <tr>
                   <th>ID pedido</th>

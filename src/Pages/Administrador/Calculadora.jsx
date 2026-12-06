@@ -151,7 +151,7 @@ export default function Calculadora({ search }) {
         title="Calculadora de Costos de Impresión"
         subtitle="Configure los parámetros técnicos para una cotización industrial precisa."
       />
-      <div className="Calculadora-grid">
+      <div className="calculator-grid">
         <div>
           <section className="surface upload-card">
             <div className="card-heading">
@@ -221,7 +221,7 @@ export default function Calculadora({ search }) {
               </p>
             )}
           </section>
-          <div className="Calculadora-options">
+          <div className="calculator-options">
             <section className="surface">
               <h2 className="eyebrow">Configuración de material</h2>
               <label className="mt-3 d-block">
