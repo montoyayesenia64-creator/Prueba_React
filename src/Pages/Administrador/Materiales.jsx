@@ -26,15 +26,15 @@ const blank = {
   unit: "kg",
 };
 /** Clasifica existencias y devuelve [texto visible, clase de color]. */
-const Materialestatus = (item) =>
+const materialStatus = (item) =>
   item.stock < item.reorder
     ? ["Crítico", "red"]
     : item.stock <= item.reorder * 2
       ? ["Suficiente", "yellow"]
       : ["Óptimo", "green"];
 /** @param {{search: string}} props Texto de búsqueda del inventario y proveedores. */
-export default function Materiales({ search }) {
-  const { Materiales, setMateriales, setOrders, money, notify, logActivity } =
+export default function Materials({ search }) {
+  const { materials, setMaterials, setOrders, money, notify, logActivity } =
     useAppData();
   const [form, setForm] = useState(blank);
   // editing conserva el ID; selected guarda el material del diálogo de detalle.
@@ -44,21 +44,21 @@ export default function Materiales({ search }) {
   const [typeFilter, setTypeFilter] = useState("Todos");
   const [selected, setSelected] = useState(null);
   // Esta misma colección alimenta la tabla y el CSV, respetando todos los filtros.
-  const filtered = Materiales.filter(
+  const filtered = materials.filter(
     (item) =>
       `${item.name} ${item.id} ${item.supplier} ${item.type}`
         .toLowerCase()
         .includes(search.toLowerCase()) &&
-      (statusFilter === "Todos" || Materialestatus(item)[0] === statusFilter) &&
+      (statusFilter === "Todos" || materialStatus(item)[0] === statusFilter) &&
       (typeFilter === "Todos" || item.type === typeFilter),
   );
-  const value = Materiales.reduce(
+  const value = materials.reduce(
     (sum, item) => sum + item.stock * item.price,
     0,
   );
-  const critical = Materiales.filter((item) => item.stock < item.reorder).length;
+  const critical = materials.filter((item) => item.stock < item.reorder).length;
   // Una fecha vencida también cumple remaining <= 30 y se cuenta como alerta.
-  const expiring = Materiales.filter((item) => {
+  const expiring = materials.filter((item) => {
     const remaining =
       (new Date(`${item.expiry}T23:59:59`) - new Date()) / 86400000;
     return item.expiry && remaining <= 30;
@@ -72,7 +72,7 @@ export default function Materiales({ search }) {
     if (!form.name.trim() || !form.supplier.trim())
       return notify("Completa el nombre y el proveedor.", "warning");
     if (
-      Materiales.some(
+      materials.some(
         (item) =>
           item.id !== editing &&
           item.name.toLowerCase() === form.name.trim().toLowerCase(),
@@ -89,7 +89,7 @@ export default function Materiales({ search }) {
       detail: `${form.type} • ${form.unit === "kg" ? "Filamento" : "Resina"}`,
       id: editing || `MAT-${crypto.randomUUID().slice(0, 8)}`,
     };
-    setMateriales((previous) =>
+    setMaterials((previous) =>
       editing
         ? previous.map((material) =>
             material.id === editing ? item : material,
@@ -98,7 +98,7 @@ export default function Materiales({ search }) {
     );
     // Conserva la relación de los pedidos existentes cuando se renombra un material.
     if (editing) {
-      const previousName = Materiales.find(
+      const previousName = materials.find(
         (material) => material.id === editing,
       )?.name;
       setOrders((previous) =>
@@ -155,7 +155,7 @@ export default function Materiales({ search }) {
         item.unit,
         item.reorder,
         item.price,
-        Materialestatus(item)[0],
+        materialStatus(item)[0],
         item.expiry,
       ]),
     );
@@ -246,7 +246,7 @@ export default function Materiales({ search }) {
               </thead>
               <tbody>
                 {filtered.map((item) => {
-                  const [label, tone] = Materialestatus(item);
+                  const [label, tone] = materialStatus(item);
                   return (
                     <tr key={item.id}>
                       <td>
@@ -283,7 +283,7 @@ export default function Materiales({ search }) {
             {!filtered.length && <EmptyState />}
           </div>
           <p className="table-caption">
-            {filtered.length} de {Materiales.length} materiales • Selecciona un
+            {filtered.length} de {materials.length} materiales • Selecciona un
             material para editarlo.
           </p>
         </section>

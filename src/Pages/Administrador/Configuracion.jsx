@@ -6,12 +6,12 @@ import { useState } from "react";
 import { useAppData } from "../../context/AppContext";
 import { PageHeader, Button, Icon, Switch, EmptyState } from "../../components/UI";
 /** @param {{search: string}} props Búsqueda que muestra u oculta tarjetas de ajustes. */
-export default function Configuracion({ search }) {
-  const { Configuracion, setConfiguracion, notify, logActivity } = useAppData();
-  const [currency, setCurrency] = useState(Configuracion.currency);
-  const [symbol, setSymbol] = useState(Configuracion.symbol);
-  const [language, setLanguage] = useState(Configuracion.language);
-  const [timezone, setTimezone] = useState(Configuracion.timezone);
+export default function Settings({ search }) {
+  const { settings, setSettings, notify, logActivity } = useAppData();
+  const [currency, setCurrency] = useState(settings.currency);
+  const [symbol, setSymbol] = useState(settings.symbol);
+  const [language, setLanguage] = useState(settings.language);
+  const [timezone, setTimezone] = useState(settings.timezone);
   const [optimizing, setOptimizing] = useState(false);
   /** Compara la consulta con las palabras clave de cada tarjeta. */
   const matches = (text) => text.toLowerCase().includes(search.toLowerCase());
@@ -19,13 +19,13 @@ export default function Configuracion({ search }) {
   const saveCurrency = (event) => {
     event.preventDefault();
     if (!symbol.trim()) return;
-    setConfiguracion({ ...Configuracion, currency, symbol: symbol.trim() });
+    setSettings({ ...settings, currency, symbol: symbol.trim() });
     notify("Moneda y símbolo guardados.");
   };
   /** Cambia los formatos de números/fechas; no traduce los textos de la interfaz. */
   const saveRegion = (event) => {
     event.preventDefault();
-    setConfiguracion({ ...Configuracion, language, timezone });
+    setSettings({ ...settings, language, timezone });
     notify("Preferencias regionales guardadas.");
   };
   /**
@@ -42,7 +42,7 @@ export default function Configuracion({ search }) {
           .filter((name) => name.startsWith("printsmart-temp-"))
           .map((name) => caches.delete(name)),
       );
-      setConfiguracion((previous) => ({ ...previous, optimized: true }));
+      setSettings((previous) => ({ ...previous, optimized: true }));
       logActivity(
         "Almacenamiento optimizado",
         "Limpieza de cachés temporales de PrintSmart",
@@ -127,9 +127,9 @@ export default function Configuracion({ search }) {
             </p>
             <Switch
               label="Estado del Modo"
-              checked={Configuracion.maintenance}
+              checked={settings.maintenance}
               onChange={(value) => {
-                setConfiguracion({ ...Configuracion, maintenance: value });
+                setSettings({ ...settings, maintenance: value });
                 notify(
                   value
                     ? "Modo mantenimiento activado para la sesión de demostración."
@@ -204,8 +204,8 @@ export default function Configuracion({ search }) {
                 ["Modelos y G-Codes", "125.6 GB / 500 GB", 25, "blue"],
                 [
                   "Logs y Temporales",
-                  Configuracion.optimized ? "0.2 GB / 10 GB" : "1.2 GB / 10 GB",
-                  Configuracion.optimized ? 2 : 12,
+                  settings.optimized ? "0.2 GB / 10 GB" : "1.2 GB / 10 GB",
+                  settings.optimized ? 2 : 12,
                   "green",
                 ],
               ].map(([label, value, percent, tone]) => (

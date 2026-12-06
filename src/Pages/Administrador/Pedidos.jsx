@@ -29,10 +29,10 @@ const nextStatus = {
   "En producción": ["Completar trabajo", "Completado"],
 };
 /** @param {{search: string}} props Búsqueda por ID, cliente, contacto o modelo. */
-export default function Pedidos({ search }) {
+export default function Orders({ search }) {
   const {
-    Pedidos,
-    setPedidos,
+    orders,
+    setOrders,
     materials,
     setMaterials,
     money,
@@ -44,21 +44,21 @@ export default function Pedidos({ search }) {
   const [filterOpen, setFilterOpen] = useState(false);
   const [confirmReject, setConfirmReject] = useState(false);
   // El detalle se deriva del ID para reflejar los cambios de estado del contexto.
-  const selected = Pedidos.find((item) => item.id === selectedId);
-  const filtered = Pedidos.filter(
+  const selected = orders.find((item) => item.id === selectedId);
+  const filtered = orders.filter(
     (item) =>
       `${item.id} ${item.client} ${item.contact} ${item.model}`
         .toLowerCase()
         .includes(search.toLowerCase()) &&
       (status === "Todos" || item.status === status),
   );
-  const pending = Pedidos.filter((item) =>
+  const pending = orders.filter((item) =>
     item.status.startsWith("Pendiente"),
   ).length;
-  const average = Pedidos.length
-    ? Pedidos.reduce((sum, item) => sum + item.margin, 0) / Pedidos.length
+  const average = orders.length
+    ? orders.reduce((sum, item) => sum + item.margin, 0) / orders.length
     : 0;
-  const queue = Pedidos.filter((item) => item.status === "En producción").length;
+  const queue = orders.filter((item) => item.status === "En producción").length;
   /**
    * Actualiza el pedido seleccionado y registra el evento.
    * Al iniciar producción valida el material y descuenta el consumo estimado.
@@ -92,7 +92,7 @@ export default function Pedidos({ search }) {
         ),
       );
     }
-    setPedidos((previous) =>
+    setOrders((previous) =>
       previous.map((item) =>
         item.id === selectedId ? { ...item, status: newStatus } : item,
       ),
@@ -155,7 +155,7 @@ export default function Pedidos({ search }) {
           label="Tiempo estimado"
           value={
             queue
-              ? `${Pedidos
+              ? `${orders
                   .filter((item) => item.status === "En producción")
                   .reduce((sum, item) => sum + item.hours, 0)
                   .toFixed(1)} h`

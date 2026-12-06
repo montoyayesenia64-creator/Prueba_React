@@ -15,7 +15,7 @@ import {
 import BarChart from "../../components/BarChart";
 import { exportExcel, exportPDF } from "../../js/export";
 /** @param {{search: string}} props Texto que se cruza con cliente, mes y tipo de dato. */
-export default function Informes({ search }) {
+export default function Reports({ search }) {
   const { money, notify } = useAppData();
   const [client, setClient] = useState("Todos los Clientes");
   const [period, setPeriod] = useState("Jul–Oct");
