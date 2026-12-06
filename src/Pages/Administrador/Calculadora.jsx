@@ -17,7 +17,7 @@ import { exportPDF } from "../../js/export";
 import NewJobForm from "../../components/NewJobForm";
 
 /** @param {{search: string}} props Búsqueda aplicada a materiales y al modelo de biblioteca. */
-export default function Calculator({ search }) {
+export default function Calculadora({ search }) {
   const { materials, money, notify, logActivity, settings } = useAppData();
   const [materialId, setMaterialId] = useState(
     () =>
@@ -151,7 +151,7 @@ export default function Calculator({ search }) {
         title="Calculadora de Costos de Impresión"
         subtitle="Configure los parámetros técnicos para una cotización industrial precisa."
       />
-      <div className="calculator-grid">
+      <div className="Calculadora-grid">
         <div>
           <section className="surface upload-card">
             <div className="card-heading">
@@ -221,7 +221,7 @@ export default function Calculator({ search }) {
               </p>
             )}
           </section>
-          <div className="calculator-options">
+          <div className="Calculadora-options">
             <section className="surface">
               <h2 className="eyebrow">Configuración de material</h2>
               <label className="mt-3 d-block">

@@ -26,15 +26,15 @@ const blank = {
   unit: "kg",
 };
 /** Clasifica existencias y devuelve [texto visible, clase de color]. */
-const materialStatus = (item) =>
+const Materialestatus = (item) =>
   item.stock < item.reorder
     ? ["Crítico", "red"]
     : item.stock <= item.reorder * 2
       ? ["Suficiente", "yellow"]
       : ["Óptimo", "green"];
 /** @param {{search: string}} props Texto de búsqueda del inventario y proveedores. */
-export default function Materials({ search }) {
-  const { materials, setMaterials, setOrders, money, notify, logActivity } =
+export default function Materiales({ search }) {
+  const { Materiales, setMateriales, setOrders, money, notify, logActivity } =
     useAppData();
   const [form, setForm] = useState(blank);
   // editing conserva el ID; selected guarda el material del diálogo de detalle.
@@ -44,21 +44,21 @@ export default function Materials({ search }) {
   const [typeFilter, setTypeFilter] = useState("Todos");
   const [selected, setSelected] = useState(null);
   // Esta misma colección alimenta la tabla y el CSV, respetando todos los filtros.
-  const filtered = materials.filter(
+  const filtered = Materiales.filter(
     (item) =>
       `${item.name} ${item.id} ${item.supplier} ${item.type}`
         .toLowerCase()
         .includes(search.toLowerCase()) &&
-      (statusFilter === "Todos" || materialStatus(item)[0] === statusFilter) &&
+      (statusFilter === "Todos" || Materialestatus(item)[0] === statusFilter) &&
       (typeFilter === "Todos" || item.type === typeFilter),
   );
-  const value = materials.reduce(
+  const value = Materiales.reduce(
     (sum, item) => sum + item.stock * item.price,
     0,
   );
-  const critical = materials.filter((item) => item.stock < item.reorder).length;
+  const critical = Materiales.filter((item) => item.stock < item.reorder).length;
   // Una fecha vencida también cumple remaining <= 30 y se cuenta como alerta.
-  const expiring = materials.filter((item) => {
+  const expiring = Materiales.filter((item) => {
     const remaining =
       (new Date(`${item.expiry}T23:59:59`) - new Date()) / 86400000;
     return item.expiry && remaining <= 30;
@@ -72,7 +72,7 @@ export default function Materials({ search }) {
     if (!form.name.trim() || !form.supplier.trim())
       return notify("Completa el nombre y el proveedor.", "warning");
     if (
-      materials.some(
+      Materiales.some(
         (item) =>
           item.id !== editing &&
           item.name.toLowerCase() === form.name.trim().toLowerCase(),
@@ -89,7 +89,7 @@ export default function Materials({ search }) {
       detail: `${form.type} • ${form.unit === "kg" ? "Filamento" : "Resina"}`,
       id: editing || `MAT-${crypto.randomUUID().slice(0, 8)}`,
     };
-    setMaterials((previous) =>
+    setMateriales((previous) =>
       editing
         ? previous.map((material) =>
             material.id === editing ? item : material,
@@ -98,7 +98,7 @@ export default function Materials({ search }) {
     );
     // Conserva la relación de los pedidos existentes cuando se renombra un material.
     if (editing) {
-      const previousName = materials.find(
+      const previousName = Materiales.find(
         (material) => material.id === editing,
       )?.name;
       setOrders((previous) =>
@@ -155,7 +155,7 @@ export default function Materials({ search }) {
         item.unit,
         item.reorder,
         item.price,
-        materialStatus(item)[0],
+        Materialestatus(item)[0],
         item.expiry,
       ]),
     );
@@ -202,7 +202,7 @@ export default function Materials({ search }) {
           </div>
         </StatCard>
       </div>
-      <div className="materials-grid">
+      <div className="Materiales-grid">
         <section className="surface inventory-card">
           <div className="card-heading">
             <h2>
@@ -246,7 +246,7 @@ export default function Materials({ search }) {
               </thead>
               <tbody>
                 {filtered.map((item) => {
-                  const [label, tone] = materialStatus(item);
+                  const [label, tone] = Materialestatus(item);
                   return (
                     <tr key={item.id}>
                       <td>
@@ -283,7 +283,7 @@ export default function Materials({ search }) {
             {!filtered.length && <EmptyState />}
           </div>
           <p className="table-caption">
-            {filtered.length} de {materials.length} materiales • Selecciona un
+            {filtered.length} de {Materiales.length} materiales • Selecciona un
             material para editarlo.
           </p>
         </section>

@@ -21,8 +21,8 @@ const blank = { name: "", email: "", role: "Operador", status: "Ausente" };
  * @param {{search: string}} props Búsqueda recibida desde la barra superior.
  * El formulario se reutiliza: editing=null crea un registro; un ID edita ese usuario.
  */
-export default function Users({ search }) {
-  const { users, setUsers, settings, setSettings, notify, logActivity } =
+export default function Usuarios({ search }) {
+  const { Usuarios, setUsuarios, settings, setSettings, notify, logActivity } =
     useAppData();
   // Los usuarios viven en el contexto; pestaña, borrador y diálogo son estado local.
   const [tab, setTab] = useState("Todos");
@@ -30,7 +30,7 @@ export default function Users({ search }) {
   const [editing, setEditing] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
   // La búsqueda y la pestaña se combinan; no modifican la colección original.
-  const filtered = users.filter(
+  const filtered = Usuarios.filter(
     (item) =>
       `${item.name} ${item.email} ${item.role}`
         .toLowerCase()
@@ -47,12 +47,12 @@ export default function Users({ search }) {
     const email = form.email.trim().toLowerCase();
     // Al editar se excluye el propio ID para no detectar su correo como duplicado.
     if (
-      users.some(
+      Usuarios.some(
         (item) => item.id !== editing && item.email.toLowerCase() === email,
       )
     )
       return notify("Este correo ya está registrado.", "warning");
-    const previous = users.find((item) => item.id === editing);
+    const previous = Usuarios.find((item) => item.id === editing);
     const item = {
       ...form,
       name: form.name.trim(),
@@ -61,10 +61,10 @@ export default function Users({ search }) {
       activity: "Ahora mismo",
       color: previous?.color || "#8337f5",
     };
-    setUsers((previousUsers) =>
+    setUsuarios((previousUsuarios) =>
       editing
-        ? previousUsers.map((user) => (user.id === editing ? item : user))
-        : [...previousUsers, item],
+        ? previousUsuarios.map((user) => (user.id === editing ? item : user))
+        : [...previousUsuarios, item],
     );
     logActivity(
       editing ? "Usuario actualizado" : "Usuario registrado",
@@ -99,13 +99,13 @@ export default function Users({ search }) {
       <div className="stats-grid three">
         <StatCard
           label="Total usuarios"
-          value={new Intl.NumberFormat("en").format(1280 + users.length)}
+          value={new Intl.NumberFormat("en").format(1280 + Usuarios.length)}
           icon="people"
           change="+12%"
         />
         <StatCard
           label="En línea"
-          value={40 + users.filter((item) => item.status === "En línea").length}
+          value={40 + Usuarios.filter((item) => item.status === "En línea").length}
           icon="lightning-charge"
           tone="blue"
           change="Estable"
@@ -119,7 +119,7 @@ export default function Users({ search }) {
         />
       </div>
       <div className="dashboard-grid">
-        <section className="surface users-card">
+        <section className="surface Usuarios-card">
           <div
             className="user-tabs"
             role="tablist"
@@ -142,7 +142,7 @@ export default function Users({ search }) {
             role="tabpanel"
             aria-label={`Usuarios: ${tab}`}
           >
-            <table className="table app-table users-table">
+            <table className="table app-table Usuarios-table">
               <thead>
                 <tr>
                   <th>Identidad</th>

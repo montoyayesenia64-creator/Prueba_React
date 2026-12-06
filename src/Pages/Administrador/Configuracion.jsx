@@ -6,12 +6,12 @@ import { useState } from "react";
 import { useAppData } from "../../context/AppContext";
 import { PageHeader, Button, Icon, Switch, EmptyState } from "../../components/UI";
 /** @param {{search: string}} props Búsqueda que muestra u oculta tarjetas de ajustes. */
-export default function Settings({ search }) {
-  const { settings, setSettings, notify, logActivity } = useAppData();
-  const [currency, setCurrency] = useState(settings.currency);
-  const [symbol, setSymbol] = useState(settings.symbol);
-  const [language, setLanguage] = useState(settings.language);
-  const [timezone, setTimezone] = useState(settings.timezone);
+export default function Configuracion({ search }) {
+  const { Configuracion, setConfiguracion, notify, logActivity } = useAppData();
+  const [currency, setCurrency] = useState(Configuracion.currency);
+  const [symbol, setSymbol] = useState(Configuracion.symbol);
+  const [language, setLanguage] = useState(Configuracion.language);
+  const [timezone, setTimezone] = useState(Configuracion.timezone);
   const [optimizing, setOptimizing] = useState(false);
   /** Compara la consulta con las palabras clave de cada tarjeta. */
   const matches = (text) => text.toLowerCase().includes(search.toLowerCase());
@@ -19,13 +19,13 @@ export default function Settings({ search }) {
   const saveCurrency = (event) => {
     event.preventDefault();
     if (!symbol.trim()) return;
-    setSettings({ ...settings, currency, symbol: symbol.trim() });
+    setConfiguracion({ ...Configuracion, currency, symbol: symbol.trim() });
     notify("Moneda y símbolo guardados.");
   };
   /** Cambia los formatos de números/fechas; no traduce los textos de la interfaz. */
   const saveRegion = (event) => {
     event.preventDefault();
-    setSettings({ ...settings, language, timezone });
+    setConfiguracion({ ...Configuracion, language, timezone });
     notify("Preferencias regionales guardadas.");
   };
   /**
@@ -42,7 +42,7 @@ export default function Settings({ search }) {
           .filter((name) => name.startsWith("printsmart-temp-"))
           .map((name) => caches.delete(name)),
       );
-      setSettings((previous) => ({ ...previous, optimized: true }));
+      setConfiguracion((previous) => ({ ...previous, optimized: true }));
       logActivity(
         "Almacenamiento optimizado",
         "Limpieza de cachés temporales de PrintSmart",
@@ -66,7 +66,7 @@ export default function Settings({ search }) {
   return (
     <>
       <PageHeader title="Configuración General" />
-      <div className="settings-top-grid">
+      <div className="Configuracion-top-grid">
         {matches(sections[0]) && (
           <section className="surface currency-card">
             <form onSubmit={saveCurrency}>
@@ -127,9 +127,9 @@ export default function Settings({ search }) {
             </p>
             <Switch
               label="Estado del Modo"
-              checked={settings.maintenance}
+              checked={Configuracion.maintenance}
               onChange={(value) => {
-                setSettings({ ...settings, maintenance: value });
+                setConfiguracion({ ...Configuracion, maintenance: value });
                 notify(
                   value
                     ? "Modo mantenimiento activado para la sesión de demostración."
@@ -140,7 +140,7 @@ export default function Settings({ search }) {
           </section>
         )}
       </div>
-      <div className="settings-bottom-grid">
+      <div className="Configuracion-bottom-grid">
         {matches(sections[2]) && (
           <section className="surface regional-card">
             <h2>
@@ -204,8 +204,8 @@ export default function Settings({ search }) {
                 ["Modelos y G-Codes", "125.6 GB / 500 GB", 25, "blue"],
                 [
                   "Logs y Temporales",
-                  settings.optimized ? "0.2 GB / 10 GB" : "1.2 GB / 10 GB",
-                  settings.optimized ? 2 : 12,
+                  Configuracion.optimized ? "0.2 GB / 10 GB" : "1.2 GB / 10 GB",
+                  Configuracion.optimized ? 2 : 12,
                   "green",
                 ],
               ].map(([label, value, percent, tone]) => (
