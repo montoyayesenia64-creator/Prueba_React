@@ -6,7 +6,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAppData } from "../context/AppContext";
-import { initialMaterials } from "../data/initialData";
+import { initialMaterials } from "../js/initialData";
 import {
   Button,
   PageHeader,
@@ -16,7 +16,7 @@ import {
 } from "../components/UI";
 import ActivityList from "../components/ActivityList";
 import BarChart from "../components/BarChart";
-import { exportPDF } from "../utils/export";
+import { exportPDF } from "../js/export";
 /**
  * @param {{search: string, onHistory: () => void}} props Búsqueda y apertura del historial.
  */

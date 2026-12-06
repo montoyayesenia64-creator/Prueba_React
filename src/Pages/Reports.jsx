@@ -4,7 +4,7 @@
  */
 import { useState } from "react";
 import { useAppData } from "../context/AppContext";
-import { reportData } from "../data/initialData";
+import { reportData } from "../js/initialData";
 import {
   PageHeader,
   StatCard,
@@ -13,7 +13,7 @@ import {
   EmptyState,
 } from "../components/UI";
 import BarChart from "../components/BarChart";
-import { exportExcel, exportPDF } from "../utils/export";
+import { exportExcel, exportPDF } from "../js/export";
 /** @param {{search: string}} props Texto que se cruza con cliente, mes y tipo de dato. */
 export default function Reports({ search }) {
   const { money, notify } = useAppData();

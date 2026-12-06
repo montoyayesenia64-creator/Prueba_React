@@ -12,7 +12,7 @@ import {
   Modal,
   EmptyState,
 } from "../components/UI";
-import { exportCSV } from "../utils/export";
+import { exportCSV } from "../js/export";
 /** Borrador inicial; los campos numéricos se convierten al guardar. */
 const blank = {
   name: "",

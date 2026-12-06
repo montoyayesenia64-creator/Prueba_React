@@ -13,7 +13,7 @@ import {
   initialOrders,
   initialSettings,
   initialUsers,
-} from "../data/initialData";
+} from "../js/initialData";
 /**
  * Proporciona los datos compartidos y renderiza un único aviso global.
  * @param {{children: import('react').ReactNode}} props Contenido del panel.

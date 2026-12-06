@@ -12,8 +12,8 @@ import {
   Modal,
   EmptyState,
 } from "../components/UI";
-import { calculateQuote, parseSTL } from "../utils/calculator";
-import { exportPDF } from "../utils/export";
+import { calculateQuote, parseSTL } from "../js/calculator";
+import { exportPDF } from "../js/export";
 import NewJobForm from "../components/NewJobForm";
 
 /** @param {{search: string}} props Búsqueda aplicada a materiales y al modelo de biblioteca. */

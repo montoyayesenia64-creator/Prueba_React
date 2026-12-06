@@ -13,7 +13,7 @@ import {
   Modal,
   EmptyState,
 } from "../components/UI";
-import { exportCSV } from "../utils/export";
+import { exportCSV } from "../js/export";
 /** Relación entre estados del pedido y colores de sus etiquetas. */
 const tones = {
   "Pendiente técnico": "purple",
