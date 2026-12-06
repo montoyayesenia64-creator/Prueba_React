@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useAppData } from "../../context/AppContext";
 import { PageHeader, Button, Icon, Switch, EmptyState } from "../../components/UI";
 /** @param {{search: string}} props Búsqueda que muestra u oculta tarjetas de ajustes. */
-export default function Settings({ search }) {
+export default function Configuracion({ search }) {
   const { settings, setSettings, notify, logActivity } = useAppData();
   const [currency, setCurrency] = useState(settings.currency);
   const [symbol, setSymbol] = useState(settings.symbol);

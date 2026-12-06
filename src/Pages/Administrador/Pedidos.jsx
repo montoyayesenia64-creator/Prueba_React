@@ -29,7 +29,7 @@ const nextStatus = {
   "En producción": ["Completar trabajo", "Completado"],
 };
 /** @param {{search: string}} props Búsqueda por ID, cliente, contacto o modelo. */
-export default function Orders({ search }) {
+export default function Pedidos({ search }) {
   const {
     orders,
     setOrders,

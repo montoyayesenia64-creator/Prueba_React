@@ -33,7 +33,7 @@ const materialStatus = (item) =>
       ? ["Suficiente", "yellow"]
       : ["Óptimo", "green"];
 /** @param {{search: string}} props Texto de búsqueda del inventario y proveedores. */
-export default function Materials({ search }) {
+export default function Materiales({ search }) {
   const { materials, setMaterials, setOrders, money, notify, logActivity } =
     useAppData();
   const [form, setForm] = useState(blank);

@@ -20,7 +20,7 @@ import { exportPDF } from "../../js/export";
 /**
  * @param {{search: string, onHistory: () => void}} props Búsqueda y apertura del historial.
  */
-export default function Dashboard({ search, onHistory }) {
+export default function Panel({ search, onHistory }) {
   const { orders, materials, activity, money, notify } = useAppData();
   const [days, setDays] = useState(30);
   const [dateOpen, setDateOpen] = useState(false);

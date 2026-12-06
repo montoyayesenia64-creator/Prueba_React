@@ -21,7 +21,7 @@ const blank = { name: "", email: "", role: "Operador", status: "Ausente" };
  * @param {{search: string}} props Búsqueda recibida desde la barra superior.
  * El formulario se reutiliza: editing=null crea un registro; un ID edita ese usuario.
  */
-export default function Users({ search }) {
+export default function Usuarios({ search }) {
   const { users, setUsers, settings, setSettings, notify, logActivity } =
     useAppData();
   // Los usuarios viven en el contexto; pestaña, borrador y diálogo son estado local.

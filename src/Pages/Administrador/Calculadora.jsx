@@ -17,7 +17,7 @@ import { exportPDF } from "../../js/export";
 import NewJobForm from "../../components/NewJobForm";
 
 /** @param {{search: string}} props Búsqueda aplicada a materiales y al modelo de biblioteca. */
-export default function Calculator({ search }) {
+export default function Calculadora({ search }) {
   const { materials, money, notify, logActivity, settings } = useAppData();
   const [materialId, setMaterialId] = useState(
     () =>
