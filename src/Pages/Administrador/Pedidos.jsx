@@ -3,7 +3,7 @@
  * Los pedidos se crean en NewJobForm; aquí se seleccionan, aprueban o rechazan.
  */
 import { useState } from "react";
-import { useAppData } from "../context/AppContext";
+import { useAppData } from "../../context/AppContext";
 import {
   PageHeader,
   StatCard,
@@ -12,8 +12,8 @@ import {
   Icon,
   Modal,
   EmptyState,
-} from "../components/UI";
-import { exportCSV } from "../js/export";
+} from "../../components/UI";
+import { exportCSV } from "../../js/export";
 /** Relación entre estados del pedido y colores de sus etiquetas. */
 const tones = {
   "Pendiente técnico": "purple",

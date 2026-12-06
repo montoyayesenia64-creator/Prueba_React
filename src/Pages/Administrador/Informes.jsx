@@ -3,17 +3,17 @@
  * Búsqueda, cliente y periodo determinan los importes, el gráfico y las exportaciones.
  */
 import { useState } from "react";
-import { useAppData } from "../context/AppContext";
-import { reportData } from "../js/initialData";
+import { useAppData } from "../../context/AppContext";
+import { reportData } from "../../js/initialData";
 import {
   PageHeader,
   StatCard,
   Button,
   Modal,
   EmptyState,
-} from "../components/UI";
-import BarChart from "../components/BarChart";
-import { exportExcel, exportPDF } from "../js/export";
+} from "../../components/UI";
+import BarChart from "../../components/BarChart";
+import { exportExcel, exportPDF } from "../../js/export";
 /** @param {{search: string}} props Texto que se cruza con cliente, mes y tipo de dato. */
 export default function Reports({ search }) {
   const { money, notify } = useAppData();

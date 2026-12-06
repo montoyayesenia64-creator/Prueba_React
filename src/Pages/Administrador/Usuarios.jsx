@@ -4,7 +4,7 @@
  * autenticación, restricciones de red ni autorización sobre las pantallas.
  */
 import { useState } from "react";
-import { useAppData } from "../context/AppContext";
+import { useAppData } from "../../context/AppContext";
 import {
   PageHeader,
   StatCard,
@@ -14,7 +14,7 @@ import {
   Modal,
   Switch,
   EmptyState,
-} from "../components/UI";
+} from "../../components/UI";
 /** Valores que se recuperan cada vez que se abre el formulario de alta. */
 const blank = { name: "", email: "", role: "Operador", status: "Ausente" };
 /**

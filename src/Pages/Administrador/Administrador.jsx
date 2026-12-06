@@ -17,13 +17,13 @@ import { Button, Icon, Modal } from "../../components/UI";
 import ActivityList from "../../components/ActivityList";
 import NewJobForm from "../../components/NewJobForm";
 import { useAppData } from "../../context/AppContext";
-import Dashboard from "../Dashboard";
-import Materials from "../Materials";
-import Orders from "../Orders";
-import Calculator from "../Calculator";
-import Reports from "../Reports";
-import Users from "../Users";
-import Settings from "../Settings";
+import Dashboard from "./Panel";
+import Materials from "./Materiales";
+import Orders from "./Pedidos";
+import Calculator from "./Calculadora";
+import Reports from "./Informes";
+import Users from "./Usuarios";
+import Settings from "./Configuracion";
 import "./Administrador.css";
 
 /** Lee el cierre explícito de esta pestaña; por defecto la demostración abre iniciada. */

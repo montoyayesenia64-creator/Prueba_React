@@ -3,7 +3,7 @@
  * Mantiene el archivo analizado en memoria; no lo sube ni conserva al abandonar la página.
  */
 import { useRef, useState } from "react";
-import { useAppData } from "../context/AppContext";
+import { useAppData } from "../../context/AppContext";
 import {
   PageHeader,
   Badge,
@@ -11,10 +11,10 @@ import {
   Icon,
   Modal,
   EmptyState,
-} from "../components/UI";
-import { calculateQuote, parseSTL } from "../js/calculator";
-import { exportPDF } from "../js/export";
-import NewJobForm from "../components/NewJobForm";
+} from "../../components/UI";
+import { calculateQuote, parseSTL } from "../../js/calculator";
+import { exportPDF } from "../../js/export";
+import NewJobForm from "../../components/NewJobForm";
 
 /** @param {{search: string}} props Búsqueda aplicada a materiales y al modelo de biblioteca. */
 export default function Calculator({ search }) {

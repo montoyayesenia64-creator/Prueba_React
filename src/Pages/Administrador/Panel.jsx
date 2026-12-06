@@ -5,18 +5,18 @@
  */
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useAppData } from "../context/AppContext";
-import { initialMaterials } from "../js/initialData";
+import { useAppData } from "../../context/AppContext";
+import { initialMaterials } from "../../js/initialData";
 import {
   Button,
   PageHeader,
   StatCard,
   Modal,
   EmptyState,
-} from "../components/UI";
-import ActivityList from "../components/ActivityList";
-import BarChart from "../components/BarChart";
-import { exportPDF } from "../js/export";
+} from "../../components/UI";
+import ActivityList from "../../components/ActivityList";
+import BarChart from "../../components/BarChart";
+import { exportPDF } from "../../js/export";
 /**
  * @param {{search: string, onHistory: () => void}} props Búsqueda y apertura del historial.
  */

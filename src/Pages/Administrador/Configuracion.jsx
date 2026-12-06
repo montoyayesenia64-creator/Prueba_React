@@ -3,8 +3,8 @@
  * Los formularios mantienen borradores; solo Guardar aplica esos cambios al contexto.
  */
 import { useState } from "react";
-import { useAppData } from "../context/AppContext";
-import { PageHeader, Button, Icon, Switch, EmptyState } from "../components/UI";
+import { useAppData } from "../../context/AppContext";
+import { PageHeader, Button, Icon, Switch, EmptyState } from "../../components/UI";
 /** @param {{search: string}} props Búsqueda que muestra u oculta tarjetas de ajustes. */
 export default function Settings({ search }) {
   const { settings, setSettings, notify, logActivity } = useAppData();

@@ -3,7 +3,7 @@
  * El precio y el punto de re-pedido usan la unidad del registro, kg o L.
  */
 import { useState } from "react";
-import { useAppData } from "../context/AppContext";
+import { useAppData } from "../../context/AppContext";
 import {
   PageHeader,
   StatCard,
@@ -11,8 +11,8 @@ import {
   Badge,
   Modal,
   EmptyState,
-} from "../components/UI";
-import { exportCSV } from "../js/export";
+} from "../../components/UI";
+import { exportCSV } from "../../js/export";
 /** Borrador inicial; los campos numéricos se convierten al guardar. */
 const blank = {
   name: "",
