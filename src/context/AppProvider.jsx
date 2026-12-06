@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AppContext } from "./AppContext";
 import Icon from "../components/Icon";
-import { usePersistentState } from "../hooks/usePersistentState";
+import { usePersistentState } from "./usePersistentState";
 import {
   initialActivity,
   initialMaterials,
