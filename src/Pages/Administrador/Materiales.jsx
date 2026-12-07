@@ -363,7 +363,7 @@ export default function Materiales({ search }) {
                   name="price"
                   type="number"
                   min="0.01"
-                  max="1000000"
+                  max="100000000"
                   step="0.01"
                   className="form-control"
                   value={form.price}
