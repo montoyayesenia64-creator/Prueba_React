@@ -84,7 +84,7 @@ export default function AppProvider({ children }) {
     );
   };
   /** Formatea símbolo y decimales según las preferencias, sin convertir divisas. */
-  const money = (value, digits = 2) =>
+  const money = (value, digits = settings.currency === "COP" ? 0 : 2) =>
     `${settings.symbol} ${new Intl.NumberFormat(settings.language, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value)}`;
   return (
     <AppContext.Provider
