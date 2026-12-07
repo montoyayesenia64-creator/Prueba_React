@@ -35,12 +35,12 @@ const faces = [
 // Verifica cada rubro y el total de 201.76 tras redondear a dos decimales.
 test("cotización de referencia: costos, recargo y total", () => {
   const quote = calculateQuote({});
-  assert.equal(quote.material.toFixed(2), "52.29");
-  assert.equal(quote.machine.toFixed(2), "18.50");
-  assert.equal(quote.electricity.toFixed(2), "3.12");
-  assert.equal(quote.labor.toFixed(2), "87.50");
-  assert.equal(quote.markup.toFixed(2), "40.35");
-  assert.equal(quote.total.toFixed(2), "201.76");
+  assert.equal(quote.material.toFixed(2), "183015.00");
+  assert.equal(quote.machine.toFixed(2), "64750.00");
+  assert.equal(quote.electricity.toFixed(2), "10920.00");
+  assert.equal(quote.labor.toFixed(2), "306250.00");
+  assert.equal(quote.markup.toFixed(2), "141233.75");
+  assert.equal(quote.total.toFixed(2), "706168.75");
 });
 // Comprueba relaciones físicas del modelo estimado, además de cifras fijas.
 test("el peso escala costos y una capa más gruesa reduce el tiempo", () => {

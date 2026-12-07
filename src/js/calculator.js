@@ -67,7 +67,7 @@ export function parseSTL(buffer) {
  * La interfaz debe validar rangos y finitud antes de generar pedidos o PDF.
  * @param {object} options Parámetros técnicos y económicos.
  * @param {number} [options.grams=124.5] Peso estimado en gramos.
- * @param {number} [options.price=420] Precio por kilogramo, en la moneda elegida.
+ * @param {number} [options.price=1470000] Precio por kilogramo, en la moneda elegida.
  * @param {number} [options.layer=0.1] Altura de capa positiva en milímetros.
  * @param {number} [options.laborHours=2.5] Horas de trabajo posterior a impresión.
  * @param {number} [options.margin=25] Recargo porcentual aplicado al subtotal.
@@ -76,7 +76,7 @@ export function parseSTL(buffer) {
  */
 export function calculateQuote({
   grams = 124.5,
-  price = 420,
+  price = 1470000,
   layer = 0.1,
   laborHours = 2.5,
   margin = 25,
@@ -84,9 +84,9 @@ export function calculateQuote({
   // Referencia: 124.5 g, capa 0.1 mm y duración de 14 h 22 min.
   const printHours = (grams / 124.5) * (14 + 22 / 60) * (0.1 / layer);
   const material = (grams / 1000) * price;
-  const machine = printHours * (18.5 / (14 + 22 / 60));
-  const electricity = printHours * (3.12 / (14 + 22 / 60));
-  const labor = laborHours * 35;
+  const machine = printHours * (64750 / (14 + 22 / 60));
+  const electricity = printHours * (10920 / (14 + 22 / 60));
+  const labor = laborHours * 122500;
   const subtotal = material + machine + electricity + labor;
   const markup = (subtotal * margin) / 100;
   return {
