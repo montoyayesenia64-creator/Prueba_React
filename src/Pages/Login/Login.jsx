@@ -3,93 +3,232 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Login.css";
 
-// Componente de inicio de sesión
+
+// ==========================================
+// COMPONENTE DE INICIO DE SESIÓN
+// ==========================================
+
 function Login() {
 
     // Guardamos el correo ingresado
     const [correo, setCorreo] = useState("");
 
     // Guardamos la contraseña ingresada
-    const [contrasena, setContrasena] = useState("");
+    const [contrasena, setContrasena] =
+        useState("");
 
-    // Controlamos si la contraseña es visible
+    // Controlamos la visibilidad de la contraseña
     const [mostrarContrasena, setMostrarContrasena] =
         useState(false);
 
     // Guardamos los mensajes de validación
     const [mensaje, setMensaje] = useState("");
 
-    // Identificamos si el mensaje es de éxito
+    // Identificamos si el acceso fue correcto
     const [accesoCorrecto, setAccesoCorrecto] =
         useState(false);
 
-    // Usuarios provisionales para realizar pruebas
+
+    // ======================================
+    // USUARIOS PROVISIONALES
+    // ======================================
+
+    // Usuarios utilizados para realizar pruebas
+    // antes de conectar la base de datos
+
     const usuarios = [
+
         {
+            id: 1,
             correo: "cliente@printsmart3d.com",
             contrasena: "12345",
             rol: "Cliente"
         },
+
         {
+            id: 2,
             correo: "administrador@printsmart3d.com",
             contrasena: "12345",
             rol: "Administrador"
         },
+
         {
+            id: 3,
             correo: "operario@printsmart3d.com",
             contrasena: "12345",
             rol: "Operario"
         },
+
         {
+            id: 4,
             correo: "tecnico@printsmart3d.com",
             contrasena: "12345",
             rol: "Técnico"
         }
+
     ];
 
-    // Función para validar el inicio de sesión
+
+    // ======================================
+    // RUTAS PROVISIONALES SEGÚN EL ROL
+    // ======================================
+
+    // Estas rutas se confirmarán cuando se
+    // integren las ramas de los compañeros
+
+    const rutasPorRol = {
+
+        Cliente: "/cliente",
+
+        Administrador: "/administrador",
+
+        Operario: "/operario",
+
+        Técnico: "/tecnico"
+
+    };
+
+
+    // ======================================
+    // VALIDACIÓN DEL INICIO DE SESIÓN
+    // ======================================
+
     const iniciarSesion = (e) => {
 
         // Evitamos que la página se recargue
         e.preventDefault();
 
+        // Reiniciamos los mensajes
         setAccesoCorrecto(false);
+        setMensaje("");
 
-        // Validamos que los campos estén completos
+
+        // Validamos los campos obligatorios
+
         if (
             correo.trim() === "" ||
             contrasena.trim() === ""
         ) {
 
-            setMensaje("Todos los campos son obligatorios.");
+            setMensaje(
+                "Todos los campos son obligatorios."
+            );
+
             return;
 
         }
 
-        // Buscamos un usuario que coincida con los datos
+
+        // Buscamos un usuario que coincida
+        // con el correo y la contraseña
+
         const usuarioEncontrado = usuarios.find(
-            usuario =>
-                usuario.correo === correo.trim().toLowerCase() &&
+
+            (usuario) =>
+
+                usuario.correo ===
+                    correo.trim().toLowerCase() &&
+
                 usuario.contrasena === contrasena
+
         );
 
-        // Verificamos si encontramos al usuario
-        if (usuarioEncontrado) {
 
-            setAccesoCorrecto(true);
+        // ==================================
+        // CREDENCIALES INCORRECTAS
+        // ==================================
+
+        if (!usuarioEncontrado) {
 
             setMensaje(
-                "Inicio de sesión correcto. Rol: " +
-                usuarioEncontrado.rol
+                "Correo o contraseña incorrectos."
             );
 
-        } else {
-
-            setMensaje("Correo o contraseña incorrectos.");
+            return;
 
         }
 
+
+        // ==================================
+        // CREDENCIALES CORRECTAS
+        // ==================================
+
+        // Obtenemos la ruta correspondiente al rol
+
+        const rutaDestino =
+            rutasPorRol[usuarioEncontrado.rol];
+
+
+        // Creamos los datos de la sesión
+        // No almacenamos la contraseña
+
+        const usuarioSesion = {
+
+            id: usuarioEncontrado.id,
+
+            correo: usuarioEncontrado.correo,
+
+            rol: usuarioEncontrado.rol,
+
+            ruta: rutaDestino
+
+        };
+
+
+        // Guardamos provisionalmente la sesión
+
+        localStorage.setItem(
+
+            "usuarioPrintSmart",
+
+            JSON.stringify(usuarioSesion)
+
+        );
+
+
+        // Mostramos el mensaje de éxito
+
+        setAccesoCorrecto(true);
+
+        setMensaje(
+
+            "Inicio de sesión correcto. Rol: " +
+            usuarioEncontrado.rol
+
+        );
+
+
+        // Limpiamos la contraseña ingresada
+
+        setContrasena("");
+
+
+        // ==================================
+        // REDIRECCIÓN PENDIENTE
+        // ==================================
+
+        // Mostramos el rol y la ruta en la consola
+
+        console.log(
+            "Rol identificado:",
+            usuarioEncontrado.rol
+        );
+
+        console.log(
+            "Ruta de destino:",
+            rutaDestino
+        );
+
+
+        // La redirección se realizará cuando
+        // se integren las ramas del proyecto.
+
     };
+
+
+    // ======================================
+    // DISEÑO DEL INICIO DE SESIÓN
+    // ======================================
 
     return (
 
@@ -98,6 +237,7 @@ function Login() {
             <div className="login-tarjeta">
 
                 {/* Sección izquierda de presentación */}
+
                 <div className="login-presentacion">
 
                     <img
@@ -121,23 +261,32 @@ function Login() {
 
                 </div>
 
+
                 {/* Sección derecha del formulario */}
+
                 <div className="login-formulario">
 
                     <h1>¡Bienvenido!</h1>
 
                     <p className="login-subtitulo">
+
                         Inicia sesión en tu cuenta.
+
                     </p>
 
+
                     {/* Formulario de inicio de sesión */}
+
                     <form onSubmit={iniciarSesion}>
 
-                        {/* Campo de correo */}
+                        {/* Campo de correo electrónico */}
+
                         <div className="login-campo">
 
                             <label htmlFor="correo">
+
                                 Correo electrónico
+
                             </label>
 
                             <input
@@ -154,11 +303,15 @@ function Login() {
 
                         </div>
 
+
                         {/* Campo de contraseña */}
+
                         <div className="login-campo">
 
                             <label htmlFor="contrasena">
+
                                 Contraseña
+
                             </label>
 
                             <div className="login-contrasena">
@@ -179,7 +332,9 @@ function Login() {
                                     required
                                 />
 
+
                                 {/* Mostrar u ocultar contraseña */}
+
                                 <button
                                     type="button"
                                     className="login-mostrar"
@@ -200,7 +355,9 @@ function Login() {
 
                         </div>
 
-                        {/* Mensaje de validación */}
+
+                        {/* Mensajes de validación */}
+
                         {mensaje && (
 
                             <p
@@ -218,26 +375,41 @@ function Login() {
 
                         )}
 
-                        {/* Botón principal */}
+
+                        {/* Botón de inicio de sesión */}
+
                         <button
                             type="submit"
                             className="login-btn-ingresar"
                         >
+
                             Iniciar sesión
+
                         </button>
 
                     </form>
 
-                    {/* Información de registro */}
+
+                    {/* Enlace para crear una cuenta */}
+
                     <p className="login-registro">
 
                         ¿No tienes una cuenta?{" "}
 
-                        <span>Regístrate próximamente</span>
+                        <Link
+                            to="/registro"
+                            className="login-enlace-registro"
+                        >
+
+                            Regístrate
+
+                        </Link>
 
                     </p>
 
+
                     {/* Regresar a la página principal */}
+
                     <Link
                         to="/"
                         className="login-volver"
@@ -257,4 +429,5 @@ function Login() {
 
 }
 
+// Exportamos el componente Login
 export default Login;

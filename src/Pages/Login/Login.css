@@ -17,6 +17,7 @@
 }
 
 /* Tarjeta que contiene las dos secciones */
+
 .login-tarjeta {
     width: 900px;
     max-width: 100%;
@@ -52,7 +53,8 @@
     padding: 45px 30px;
 }
 
-/* Logo de PrintSmart 3D */
+/* Tamaño del logo de PrintSmart 3D */
+
 .login-logo {
     width: 150px;
     height: 150px;
@@ -64,6 +66,7 @@
 }
 
 /* Nombre de la empresa */
+
 .login-presentacion h2 {
     font-size: 30px;
     color: #C9A7F5;
@@ -75,6 +78,7 @@
 }
 
 /* Mensaje de presentación */
+
 .login-presentacion h3 {
     color: #FFFFFF;
     font-size: 23px;
@@ -103,6 +107,7 @@
 }
 
 /* Título principal */
+
 .login-formulario h1 {
     color: #7915D5;
     font-size: 30px;
@@ -110,6 +115,7 @@
 }
 
 /* Subtítulo */
+
 .login-subtitulo {
     color: #6B7280;
     font-size: 15px;
@@ -117,6 +123,7 @@
 }
 
 /* Contenedor de cada campo */
+
 .login-campo {
     display: flex;
     flex-direction: column;
@@ -125,7 +132,8 @@
     margin-bottom: 22px;
 }
 
-/* Etiquetas */
+/* Etiquetas de los campos */
+
 .login-campo label {
     font-size: 14px;
     font-weight: 600;
@@ -133,6 +141,7 @@
 }
 
 /* Campos de texto */
+
 .login-campo input {
     width: 100%;
     height: 46px;
@@ -150,6 +159,7 @@
 }
 
 /* Borde morado al seleccionar un campo */
+
 .login-campo input:focus {
     border-color: #7915D5;
     box-shadow: 0 0 0 3px rgba(121, 21, 213, 0.08);
@@ -166,11 +176,13 @@
 }
 
 /* Espacio para el botón Mostrar */
+
 .login-contrasena input {
     padding-right: 80px;
 }
 
 /* Botón mostrar u ocultar contraseña */
+
 .login-mostrar {
     position: absolute;
     right: 12px;
@@ -210,6 +222,8 @@
     transition: background-color 0.3s;
 }
 
+/* Efecto al pasar el cursor */
+
 .login-btn-ingresar:hover {
     background-color: #A855F7;
 }
@@ -220,6 +234,7 @@
 ========================================== */
 
 /* Mensaje cuando los datos son incorrectos */
+
 .login-error {
     background-color: #FEE2E2;
     color: #B91C1C;
@@ -232,6 +247,7 @@
 }
 
 /* Mensaje cuando los datos son correctos */
+
 .login-exito {
     background-color: #DCFCE7;
     color: #166534;
@@ -261,7 +277,21 @@
     font-weight: 600;
 }
 
+/* Nuevo enlace para crear una cuenta */
+
+.login-enlace-registro {
+    color: #7915D5;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-enlace-registro:hover {
+    color: #A855F7;
+    text-decoration: underline;
+}
+
 /* Enlace para regresar al inicio */
+
 .login-volver {
     display: block;
 
