@@ -1,0 +1,374 @@
+
+/* ==========================================
+   CONTENEDOR PRINCIPAL DEL REGISTRO
+========================================== */
+
+.registro-contenedor {
+    width: 100%;
+    min-height: calc(100vh - 75px);
+
+    background-color: #100B19;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+/* Tarjeta principal del registro */
+
+.registro-tarjeta {
+    width: 900px;
+    max-width: 100%;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    border-radius: 18px;
+    overflow: hidden;
+
+    border: 1px solid #543474;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ==========================================
+   SECCIÓN IZQUIERDA DE PRESENTACIÓN
+========================================== */
+
+.registro-presentacion {
+    background: linear-gradient(
+        145deg,
+        #160D24,
+        #32164D
+    );
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 45px 30px;
+}
+
+/* Logo de la empresa */
+
+.registro-logo {
+    width: 150px;
+    height: 150px;
+
+    object-fit: contain;
+    border-radius: 15px;
+
+    margin-bottom: 20px;
+}
+
+/* Nombre de la empresa */
+
+.registro-presentacion h2 {
+    font-size: 30px;
+    color: #C9A7F5;
+
+    margin: 0 0 25px;
+}
+
+.registro-presentacion h2 span {
+    color: #A855F7;
+}
+
+/* Título de presentación */
+
+.registro-presentacion h3 {
+    color: #FFFFFF;
+
+    font-size: 23px;
+    line-height: 1.4;
+
+    margin: 0 0 15px;
+}
+
+/* Descripción de presentación */
+
+.registro-presentacion p {
+    color: #C5A7E8;
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    margin: 0;
+}
+
+
+/* ==========================================
+   SECCIÓN DERECHA DEL FORMULARIO
+========================================== */
+
+.registro-formulario {
+    background-color: #FFFFFF;
+    color: #241A30;
+
+    padding: 35px;
+    box-sizing: border-box;
+}
+
+/* Título principal */
+
+.registro-formulario h1 {
+    color: #7915D5;
+
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+/* Subtítulo del formulario */
+
+.registro-subtitulo {
+    color: #6B7280;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    margin: 0 0 25px;
+}
+
+
+/* ==========================================
+   CAMPOS DEL FORMULARIO
+========================================== */
+
+.registro-campo {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+    margin-bottom: 16px;
+}
+
+/* Etiquetas de los campos */
+
+.registro-campo label {
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #374151;
+}
+
+/* Diseño de los campos de texto */
+
+.registro-campo input {
+    width: 100%;
+    height: 44px;
+
+    padding: 12px;
+
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+
+    background-color: #FFFFFF;
+    color: #241A30;
+
+    font-size: 14px;
+
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Efecto al seleccionar un campo */
+
+.registro-campo input:focus {
+    border-color: #7915D5;
+
+    box-shadow:
+        0 0 0 3px rgba(121, 21, 213, 0.08);
+}
+
+
+/* ==========================================
+   CAMPO DE CONTRASEÑA
+========================================== */
+
+.registro-contrasena {
+    position: relative;
+    width: 100%;
+}
+
+/* Espacio para el botón Mostrar */
+
+.registro-contrasena input {
+    padding-right: 80px;
+}
+
+/* Botón mostrar u ocultar contraseña */
+
+.registro-mostrar {
+    position: absolute;
+
+    right: 12px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    background-color: transparent;
+    border: none;
+
+    color: #7915D5;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    padding: 0;
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   BOTÓN CREAR CUENTA
+========================================== */
+
+.registro-btn-crear {
+    width: 100%;
+    height: 46px;
+
+    background-color: #7915D5;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    margin-top: 5px;
+
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* Efecto al pasar el cursor */
+
+.registro-btn-crear:hover {
+    background-color: #A855F7;
+}
+
+
+/* ==========================================
+   MENSAJES DE VALIDACIÓN
+========================================== */
+
+/* Mensaje de error */
+
+.registro-error {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+
+    padding: 12px;
+    border-radius: 8px;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    margin-bottom: 15px;
+}
+
+/* Mensaje de registro correcto */
+
+.registro-exito {
+    background-color: #DCFCE7;
+    color: #166534;
+
+    padding: 12px;
+    border-radius: 8px;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    margin-bottom: 15px;
+}
+
+
+/* ==========================================
+   ENLACES INFERIORES
+========================================== */
+
+.registro-login {
+    text-align: center;
+
+    font-size: 13px;
+    color: #6B7280;
+
+    margin: 20px 0 15px;
+}
+
+/* Enlace para iniciar sesión */
+
+.registro-login a {
+    color: #7915D5;
+
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.registro-login a:hover {
+    text-decoration: underline;
+}
+
+/* Enlace para volver al inicio */
+
+.registro-volver {
+    display: block;
+
+    text-align: center;
+    text-decoration: none;
+
+    color: #7915D5;
+    font-size: 14px;
+}
+
+.registro-volver:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   ADAPTACIÓN PARA CELULARES Y TABLETS
+========================================== */
+
+@media (max-width: 750px) {
+
+    .registro-tarjeta {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+
+    .registro-presentacion {
+        padding: 25px;
+    }
+
+    .registro-logo {
+        width: 90px;
+        height: 90px;
+
+        margin-bottom: 10px;
+    }
+
+    .registro-presentacion h2 {
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+
+    .registro-presentacion h3 {
+        font-size: 19px;
+    }
+
+    .registro-formulario {
+        padding: 30px 25px;
+    }
+
+    .registro-contenedor {
+        padding: 25px 15px;
+    }
+
+}
