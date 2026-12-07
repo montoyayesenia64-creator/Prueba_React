@@ -1,201 +1,572 @@
 
 /* ==========================================
-   ESTILOS GENERALES DE PRINTSMART 3D
+   ESTILOS GENERALES
 ========================================== */
 
-/* Contenedor principal de Inicio */
 .pagina-inicio {
     width: 100%;
-    background-color: #15121D;
+    background-color: #0D0816;
     color: white;
+}
+
+/* Mantiene las medidas correctas */
+.pagina-inicio * {
+    box-sizing: border-box;
+}
+
+/* Espacio al navegar entre secciones */
+.pagina-inicio section {
+    scroll-margin-top: 25px;
 }
 
 
 /* ==========================================
-   SECCIÓN DE PRESENTACIÓN
-==========================================  */
+   PRESENTACIÓN PRINCIPAL
+========================================== */
 
-/* Organiza el texto y el logo */
 .presentacion {
+    position: relative;
+
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 40px;
-    padding: 60px 8%;
-    min-height: 500px;
+    justify-content: space-between;
+
+    gap: 65px;
+
+    min-height: 620px;
+    padding: 65px 7%;
+
+    /* Fondo con degradados y cuadrícula */
+    background:
+        linear-gradient(
+            rgba(168, 85, 247, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(168, 85, 247, 0.025) 1px,
+            transparent 1px
+        ),
+        radial-gradient(
+            ellipse at 15% 65%,
+            #251044,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 85% 20%,
+            #21103D,
+            transparent 50%
+        ),
+        #0D0816;
+
+    background-size:
+        65px 65px,
+        65px 65px,
+        auto,
+        auto,
+        auto;
+
+    overflow: hidden;
 }
 
-/* Contenedor del texto de bienvenida */
+
+/* ==========================================
+   ELEMENTOS DECORATIVOS
+========================================== */
+
+.circulo-decorativo {
+    position: absolute;
+    border-radius: 50%;
+    background-color: rgba(121, 21, 213, 0.06);
+    pointer-events: none;
+}
+
+.circulo-uno {
+    width: 250px;
+    height: 250px;
+    left: -70px;
+    bottom: 40px;
+}
+
+.circulo-dos {
+    width: 350px;
+    height: 350px;
+    right: -80px;
+    top: -80px;
+}
+
+
+/* ==========================================
+   INFORMACIÓN PRINCIPAL
+========================================== */
+
 .informacion-inicio {
-    width: 55%;
+    width: 48%;
     min-width: 0;
+    position: relative;
+    z-index: 1;
     text-align: left;
+}
+
+/* Etiqueta de PrintSmart 3D */
+.etiqueta-inicio {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+    padding: 8px 18px;
+
+    border: 1px solid #543474;
+    border-radius: 30px;
+
+    background-color: #211239;
+    color: #C4B5FD;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    margin-bottom: 25px;
+}
+
+.punto-morado {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background-color: #A855F7;
+
+    flex-shrink: 0;
 }
 
 /* Título principal */
 .informacion-inicio h1 {
     color: white;
-    font-size: 36px;
-    line-height: 1.3;
-    margin: 0 0 20px;
+
+    font-size: clamp(38px, 4.1vw, 64px);
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+
+    margin: 0 0 25px;
 }
 
-/* Nombre de la empresa en morado */
+/* Degradado de la segunda parte del título */
 .informacion-inicio h1 span {
-    color: #B66AFF;
+    display: block;
+
+    background: linear-gradient(
+        135deg,
+        #E9D5FF,
+        #A855F7,
+        #6524C7
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    margin-top: 8px;
 }
 
-/* Eslogan */
-.informacion-inicio h2 {
-    color: #C084FC;
-    font-size: 24px;
-    margin-bottom: 20px;
-}
-
-/* Descripción */
 .informacion-inicio p {
-    color: #E5E1EB;
-    font-size: 16px;
-    line-height: 1.7;
-    margin-bottom: 30px;
-}
+    color: #BCA5E5;
 
-/* Botón para explorar el catálogo */
-.btn-catalogo {
-    display: inline-block;
-    background-color: #7915D5;
-    color: white;
-    text-decoration: none;
-    padding: 12px 22px;
-    border-radius: 8px;
-    font-size: 15px;
-    cursor: pointer;
-}
+    font-size: 18px;
+    line-height: 1.8;
 
-/* Cambio de color al pasar el mouse */
-.btn-catalogo:hover {
-    background-color: #A855F7;
+    max-width: 570px;
+
+    margin: 0 0 30px;
 }
 
 
 /* ==========================================
-   LOGO DE LA EMPRESA
+   BOTONES PRINCIPALES
 ========================================== */
 
-/* Contenedor del logo */
-.imagen-presentacion {
-    width: 40%;
+.botones-inicio {
     display: flex;
-    justify-content: center;
     align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
-/* Tamaño del logo */
-.imagen-presentacion img {
-    width: 100%;
-    max-width: 350px;
-    height: auto;
-    object-fit: contain;
-    border-radius: 12px;
+.btn-catalogo,
+.btn-cotizar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 50px;
+    padding: 13px 25px;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+.btn-catalogo {
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #6021BE,
+        #8B35F2
+    );
+
+    border: 1px solid #7915D5;
+
+    box-shadow: 0 8px 25px rgba(121, 21, 213, 0.25);
+}
+
+.btn-catalogo:hover {
+    background: #A855F7;
+    transform: translateY(-2px);
+}
+
+.btn-cotizar {
+    color: #C4B5FD;
+    background-color: #211431;
+    border: 1px solid #543474;
+}
+
+.btn-cotizar:hover {
+    background-color: #352247;
+    color: white;
 }
 
 
 /* ==========================================
-   SECCIÓN DEL CATÁLOGO
+   IMAGEN PRINCIPAL
 ========================================== */
 
-/* Contenedor del catálogo */
-.catalogo {
-    background-color: #100D17;
-    padding: 60px 5%;
+.imagen-presentacion {
+    position: relative;
+    width: 46%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 1;
+}
+
+/* Evita que la imagen se deforme */
+.imagen-presentacion img {
+    display: block;
+
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+
+    object-fit: contain;
+
+    border-radius: 22px;
+
+    box-shadow: 0 15px 60px rgba(121, 21, 213, 0.18);
+}
+
+
+/* ==========================================
+   FRANJA INFORMATIVA
+========================================== */
+
+.franja-informativa {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    align-items: center;
+
+    gap: 0;
+    padding: 25px 7%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #211337,
+        #130D23 75%
+    );
+
+    border-top: 1px solid #43265F;
+    border-bottom: 1px solid #43265F;
+
     text-align: center;
 }
 
-/* Título */
-.catalogo h2 {
-    color: #B66AFF;
-    font-size: 30px;
-    margin-bottom: 15px;
+.dato-informativo {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+    padding: 15px 20px;
+
+    min-height: 85px;
+
+    transition: transform 0.3s;
 }
 
-/* Descripción del catálogo */
-.catalogo > p {
-    color: #E5E1EB;
-    font-size: 16px;
-    margin-bottom: 35px;
+/* Líneas divisorias */
+.dato-informativo:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    top: 15%;
+
+    width: 1px;
+    height: 70%;
+
+    background: linear-gradient(
+        transparent,
+        #79529C,
+        transparent
+    );
 }
 
-/* Organiza los productos en tres columnas */
-.productos {
-    display: grid;
+/* Títulos de la franja */
+.dato-informativo h3 {
+    font-size: clamp(19px, 2vw, 26px);
+    font-weight: 700;
 
-    /* Tres productos por fila */
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
 
-    /* Separación entre tarjetas */
-    gap: 25px;
+    background: linear-gradient(
+        135deg,
+        #E9D5FF,
+        #B69AF5,
+        #8B5CF6
+    );
 
-    width: 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
 
-    /* Iguala la altura de las tarjetas de cada fila */
-    align-items: stretch;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    transition: filter 0.3s;
+}
+
+/* Línea decorativa inferior */
+.dato-informativo h3::after {
+    content: "";
+    display: block;
+
+    width: 30px;
+    height: 2px;
+
+    margin: 10px auto 0;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        90deg,
+        #7915D5,
+        #C084FC
+    );
+
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.4);
+
+    transition: width 0.3s;
+}
+
+.dato-informativo p {
+    color: #BCA5E5;
+    font-size: 15px;
+    line-height: 1.5;
+
+    margin: 0;
+}
+
+.dato-informativo:hover {
+    transform: translateY(-4px);
+}
+
+.dato-informativo:hover h3 {
+    filter: brightness(1.2);
+}
+
+.dato-informativo:hover h3::after {
+    width: 60px;
 }
 
 
 /* ==========================================
-   TARJETAS DE PRODUCTOS
+   TÍTULOS Y ETIQUETAS DE LAS SECCIONES
 ========================================== */
 
-/* Diseño de cada tarjeta */
-.tarjeta-producto {
-    background-color: #211A2D;
-    border: 1px solid #543474;
-    border-radius: 12px;
+.etiqueta-seccion {
+    display: inline-block;
 
-    /* Oculta contenido que sobresalga */
-    overflow: hidden;
+    color: #B69AE8;
+    background-color: #211239;
+
+    border: 1px solid #543474;
+    border-radius: 25px;
+
+    padding: 7px 16px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 12px;
+}
+
+/* Mantiene el mismo estilo en todos los títulos */
+.catalogo h2,
+.beneficios-inicio h2,
+.como-funciona h2,
+.materiales-inicio h2,
+.nosotros h2,
+.contacto h2 {
+    color: white;
+
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 900;
+    line-height: 1.3;
+
+    margin: 10px 0 18px;
+}
+
+/* Degradado morado de los títulos */
+.catalogo h2 span,
+.beneficios-inicio h2 span,
+.como-funciona h2 span,
+.materiales-inicio h2 span,
+.nosotros h2 span,
+.contacto h2 span {
+    background: linear-gradient(
+        135deg,
+        #E9D5FF,
+        #A855F7,
+        #7C3AED
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* ==========================================
+   CATÁLOGO
+========================================== */
+
+.catalogo {
+    background-color: #100D17;
+    padding: 80px 5% 60px;
+    text-align: center;
+}
+
+.catalogo > p {
+    color: #BCA5E5;
+
+    font-size: 17px;
+    line-height: 1.7;
+
+    max-width: 650px;
+
+    margin: 0 auto 45px;
+}
+
+
+/* ==========================================
+   DISTRIBUCIÓN DE LOS PRODUCTOS
+========================================== */
+
+.productos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+
+    gap: 20px;
+
+    width: 100%;
+    max-width: 1400px;
+
+    margin: 0 auto;
+}
+
+
+/* ==========================================
+   TARJETAS DEL CATÁLOGO
+========================================== */
+
+.tarjeta-producto {
+    /* Cuatro tarjetas por fila */
+    flex: 0 0 calc((100% - 60px) / 4);
 
     min-width: 0;
 
-    /* Organiza imagen e información verticalmente */
+    background-color: #211A2D;
+
+    border: 1px solid #543474;
+    border-radius: 12px;
+
+    overflow: hidden;
+
     display: flex;
     flex-direction: column;
 
     text-align: left;
+
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s,
+        transform 0.3s;
+}
+
+.tarjeta-producto:hover {
+    border-color: #A855F7;
+
+    box-shadow: 0 8px 25px rgba(168, 85, 247, 0.15);
+
+    transform: translateY(-4px);
 }
 
 
 /* ==========================================
-   FOTOGRAFÍAS DE LOS PRODUCTOS
+   FOTOGRAFÍAS DEL CATÁLOGO
 ========================================== */
 
-/* Contenedor de imagen y controles */
 .carrusel-producto {
     width: 100%;
     background-color: #191321;
 
-    /* Imagen arriba y controles abajo */
     display: flex;
     flex-direction: column;
 
     overflow: hidden;
 }
 
-/* Fotografías del catálogo */
+/* Muestra las imágenes completas sin recortarlas */
 .carrusel-producto img {
     display: block;
 
-    /* Mismo espacio para todas las fotografías */
     width: 100%;
-    height: 340px;
+    height: 260px;
 
-    /* Muestra toda la fotografía sin recortarla */
     object-fit: contain;
-
-    /* Centra la fotografía */
     object-position: center;
 
-    /* Evita que se comprima */
     flex-shrink: 0;
 
     background-color: #191321;
@@ -206,45 +577,47 @@
    CONTROLES DEL CARRUSEL
 ========================================== */
 
-/* Organiza las flechas y el contador */
 .controles-carrusel {
     display: flex;
-
-    /* Flechas a los extremos */
     justify-content: space-between;
-
-    /* Elementos centrados verticalmente */
     align-items: center;
 
     width: 100%;
-    padding: 12px 15px;
-    box-sizing: border-box;
+
+    padding: 8px 12px;
+    min-height: 50px;
+
     flex-shrink: 0;
 
     background-color: #191321;
 }
 
-/* Botones de las flechas */
 .controles-carrusel button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
     background-color: #7915D5;
     color: white;
+
     border: none;
-    border-radius: 7px;
-    padding: 9px 14px;
-    font-size: 17px;
+    border-radius: 6px;
+
     cursor: pointer;
 }
 
-/* Efecto al pasar el mouse */
 .controles-carrusel button:hover {
     background-color: #A855F7;
 }
 
-/* Número de fotografía */
 .controles-carrusel span {
     color: white;
-    font-size: 14px;
-    text-align: center;
+    font-size: 13px;
 }
 
 
@@ -252,163 +625,830 @@
    INFORMACIÓN DEL PRODUCTO
 ========================================== */
 
-/* Contenedor de nombre, descripción y precio */
 .informacion-producto {
-    padding: 20px;
+    padding: 16px;
 
     display: flex;
     flex-direction: column;
 
-    /* Ocupa el espacio disponible */
     flex: 1;
 }
 
-/* Nombre del producto */
 .informacion-producto h3 {
     color: white;
-    font-size: 20px;
-    margin: 0 0 12px;
+
+    font-size: 18px;
+    line-height: 1.3;
+
+    margin: 0 0 10px;
+    min-height: 47px;
 }
 
-/* Descripción */
 .informacion-producto p {
     color: #D0D0D8;
-    font-size: 14px;
-    line-height: 1.6;
-    margin: 0 0 18px;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    margin: 0 0 14px;
+    min-height: 59px;
 }
 
-/* Precio */
 .informacion-producto h4 {
     color: #C084FC;
-    font-size: 20px;
+    font-size: 19px;
 
-    /* Mantiene el precio cerca de los botones */
-    margin: auto 0 18px;
+    margin: auto 0 14px;
 }
 
 
 /* ==========================================
-   BOTONES DE COMPRA Y CARRITO
+   BOTONES DEL CATÁLOGO
 ========================================== */
 
-/* Organiza los dos botones en una fila */
 .botones-producto {
     display: flex;
-
-    /* Separación entre los botones */
-    gap: 10px;
-
+    gap: 8px;
     width: 100%;
 }
 
-/* Estilos que comparten los dos botones */
 .btn-carrito,
 .btn-comprar {
-    /* Cada botón ocupa la mitad del espacio */
     flex: 1;
 
-    /* Evita que el texto desborde la tarjeta */
     min-width: 0;
+    min-height: 38px;
 
-    /* Mantiene ambos botones del mismo alto */
-    min-height: 45px;
+    padding: 8px 5px;
 
-    padding: 10px 8px;
     border-radius: 7px;
 
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 500;
 
     cursor: pointer;
 
-    /* Centra el texto de los botones */
     display: flex;
     align-items: center;
     justify-content: center;
+
+    gap: 5px;
+
     text-align: center;
+    text-decoration: none;
+
+    transition: background-color 0.3s;
 }
 
-/* Botón Agregar al carrito */
 .btn-carrito {
     background-color: #352247;
     color: white;
 
-    /* Borde morado */
     border: 1px solid #79529C;
 }
 
-/* Efecto del botón Agregar */
 .btn-carrito:hover {
     background-color: #543474;
 }
 
-/* Botón Comprar ahora */
 .btn-comprar {
     background-color: #7915D5;
     color: white;
+
     border: 1px solid #7915D5;
 }
 
-/* Efecto del botón Comprar */
 .btn-comprar:hover {
     background-color: #A855F7;
 }
 
 
 /* ==========================================
-   SECCIÓN ¿QUIÉNES SOMOS?
+   ¿POR QUÉ ELEGIRNOS?
 ========================================== */
 
-/* Contenedor de información de la empresa */
-.nosotros {
-    background-color: #15121D;
-    padding: 60px 10%;
+.beneficios-inicio {
+    padding: 80px 7%;
     text-align: center;
+
+    /* Iluminación morada en el fondo */
+    background: radial-gradient(
+        ellipse at top,
+        #21133A,
+        #130D23 65%
+    );
+
+    border-top: 1px solid #43265F;
+    border-bottom: 1px solid #43265F;
 }
 
-/* Título */
-.nosotros h2 {
-    color: #B66AFF;
-    font-size: 30px;
-    margin-bottom: 20px;
-}
+.descripcion-beneficios {
+    color: #BCA5E5;
 
-/* Descripción */
-.nosotros p {
-    color: #E5E1EB;
     font-size: 16px;
-    line-height: 1.8;
-    max-width: 800px;
+    line-height: 1.7;
+
+    max-width: 650px;
+
+    margin: 0 auto 40px;
+}
+
+/* Cuatro tarjetas del mismo tamaño */
+.lista-beneficios {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 22px;
+
+    max-width: 1250px;
+
     margin: 0 auto;
 }
 
 
 /* ==========================================
-   SECCIÓN DE CONTACTO
+   TARJETAS DE BENEFICIOS
 ========================================== */
 
-/* Contenedor de contacto */
-.contacto {
-    background-color: #100D17;
-    padding: 60px 10%;
+.tarjeta-beneficio {
+    position: relative;
+
+    background: linear-gradient(
+        145deg,
+        #211631,
+        #171022
+    );
+
+    border: 1px solid #493164;
+    border-radius: 15px;
+
+    padding: 30px 22px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s,
+        border-color 0.3s,
+        box-shadow 0.3s;
+}
+
+/* Línea de color superior */
+.tarjeta-beneficio::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 25%;
+
+    width: 50%;
+    height: 2px;
+
+    background: var(--color-beneficio);
+
+    box-shadow: 0 0 15px var(--color-beneficio);
+
+    opacity: 0.65;
+}
+
+/* Efecto al pasar el mouse */
+.tarjeta-beneficio:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--color-beneficio);
+
+    box-shadow: 0 8px 30px var(--brillo-beneficio);
+}
+
+
+/* ==========================================
+   COLORES DE LOS BENEFICIOS
+========================================== */
+
+/* Variables para cambiar los colores de cada tarjeta */
+.beneficio-morado {
+    --color-beneficio: #C084FC;
+    --fondo-beneficio: #301A49;
+    --brillo-beneficio: rgba(192, 132, 252, 0.18);
+}
+
+.beneficio-verde {
+    --color-beneficio: #4ADE80;
+    --fondo-beneficio: #153429;
+    --brillo-beneficio: rgba(74, 222, 128, 0.15);
+}
+
+.beneficio-azul {
+    --color-beneficio: #60A5FA;
+    --fondo-beneficio: #172C46;
+    --brillo-beneficio: rgba(96, 165, 250, 0.15);
+}
+
+.beneficio-dorado {
+    --color-beneficio: #FBBF24;
+    --fondo-beneficio: #39291C;
+    --brillo-beneficio: rgba(251, 191, 36, 0.15);
+}
+
+
+/* ==========================================
+   ICONOS DE LOS BENEFICIOS
+========================================== */
+
+.icono-beneficio {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Cada icono utiliza su propio color */
+    background-color: var(--fondo-beneficio);
+    color: var(--color-beneficio);
+
+    border: 1px solid var(--color-beneficio);
+    border-radius: 14px;
+
+    box-shadow: 0 0 20px var(--brillo-beneficio);
+
+    margin-bottom: 20px;
+
+    transition: 0.3s;
+}
+
+.tarjeta-beneficio:hover .icono-beneficio {
+    transform: scale(1.1);
+}
+
+.tarjeta-beneficio h3 {
+    color: #F5EEFF;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    margin: 0 0 12px;
+}
+
+.tarjeta-beneficio p {
+    color: #C4B5D9;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin: 0;
+}
+
+
+/* ==========================================
+   ¿CÓMO FUNCIONA?
+========================================== */
+
+.como-funciona {
+    background-color: #0D0816;
+
+    padding: 80px 7%;
+
     text-align: center;
 }
 
-/* Título */
-.contacto h2 {
-    color: #B66AFF;
-    font-size: 30px;
-    margin-bottom: 20px;
+.descripcion-proceso {
+    color: #BCA5E5;
+
+    font-size: 16px;
+    line-height: 1.7;
+
+    margin: 0 0 50px;
 }
 
-/* Información de contacto */
-.contacto p {
-    color: #E5E1EB;
+
+/* ==========================================
+   DISTRIBUCIÓN DE LOS PASOS
+========================================== */
+
+.pasos-proceso {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 25px;
+
+    max-width: 1200px;
+
+    margin: 0 auto;
+}
+
+/* Línea que conecta los cuatro pasos */
+.pasos-proceso::before {
+    content: "";
+
+    position: absolute;
+
+    top: 30px;
+    left: 12.5%;
+    right: 12.5%;
+
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        #43265F,
+        #A855F7,
+        #43265F
+    );
+}
+
+
+/* ==========================================
+   DISEÑO DE CADA PASO
+========================================== */
+
+.tarjeta-paso {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 0 12px;
+}
+
+/* Número circular con degradado */
+.numero-paso {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 62px;
+    height: 62px;
+
+    background: linear-gradient(
+        135deg,
+        #6021BE,
+        #A855F7
+    );
+
+    color: white;
+
+    border: 3px solid #382057;
+    border-radius: 50%;
+
+    font-size: 22px;
+    font-weight: 800;
+
+    box-shadow:
+        0 0 0 6px #171024,
+        0 0 25px rgba(168, 85, 247, 0.35);
+
+    transition: 0.3s;
+}
+
+.tarjeta-paso:hover .numero-paso {
+    transform: scale(1.12);
+
+    box-shadow:
+        0 0 0 6px #211337,
+        0 0 35px rgba(168, 85, 247, 0.55);
+}
+
+.tarjeta-paso h3 {
+    color: white;
+
+    font-size: 18px;
+
+    margin: 25px 0 12px;
+}
+
+.tarjeta-paso p {
+    color: #BCA5E5;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    max-width: 240px;
+
+    margin: 0;
+}
+
+
+/* ==========================================
+   SECCIÓN DE MATERIALES
+========================================== */
+
+.materiales-inicio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 80px;
+
+    padding: 80px 10%;
+
+    background: radial-gradient(
+        ellipse at right,
+        #211337,
+        #130D23 70%
+    );
+
+    border-top: 1px solid #43265F;
+    border-bottom: 1px solid #43265F;
+}
+
+/* Información de la izquierda */
+.informacion-materiales {
+    flex: 1;
+
+    max-width: 520px;
+
+    text-align: left;
+}
+
+.informacion-materiales p {
+    color: #BCA5E5;
+
     font-size: 16px;
     line-height: 1.8;
-    max-width: 800px;
+
+    margin: 0 0 25px;
+}
+
+/* Materiales de la derecha */
+.lista-materiales {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    max-width: 600px;
+}
+
+
+/* ==========================================
+   TARJETAS DE LOS MATERIALES
+========================================== */
+
+.tarjeta-material {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 22px;
+
+    background: linear-gradient(
+        120deg,
+        #21172F,
+        #191124
+    );
+
+    border: 1px solid #543474;
+    border-radius: 12px;
+
+    text-align: left;
+
+    transition: 0.3s;
+}
+
+.tarjeta-material:hover {
+    border-color: #A855F7;
+
+    transform: translateX(5px);
+
+    box-shadow: 0 5px 25px rgba(168, 85, 247, 0.15);
+}
+
+.tarjeta-material h3 {
+    color: #F5EEFF;
+
+    font-size: 18px;
+
+    margin: 0 0 8px;
+}
+
+.tarjeta-material p {
+    color: #C5B4D9;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    margin: 0;
+}
+
+
+/* ==========================================
+   COLORES DE LOS MATERIALES
+========================================== */
+
+.punto-material {
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+}
+
+/* Identificador del PLA clásico */
+.material-amarillo {
+    background-color: #FBBF24;
+
+    box-shadow:
+        0 0 0 6px rgba(251, 191, 36, 0.1),
+        0 0 18px rgba(251, 191, 36, 0.4);
+}
+
+/* Identificador del PETG */
+.material-azul {
+    background-color: #60A5FA;
+
+    box-shadow:
+        0 0 0 6px rgba(96, 165, 250, 0.1),
+        0 0 18px rgba(96, 165, 250, 0.4);
+}
+
+/* Identificador del material camaleón */
+.material-camaleon {
+    background: linear-gradient(
+        135deg,
+        #F472B6,
+        #A855F7,
+        #38BDF8
+    );
+
+    box-shadow:
+        0 0 0 6px rgba(168, 85, 247, 0.1),
+        0 0 18px rgba(168, 85, 247, 0.4);
+}
+
+
+/* ==========================================
+   SECCIÓN NOSOTROS
+========================================== */
+
+.nosotros {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 70px;
+
+    padding: 80px 10%;
+
+    background-color: #100D17;
+}
+
+/* Contenedor de la imagen */
+.imagen-nosotros {
+    flex: 1;
+
+    max-width: 480px;
+}
+
+.imagen-nosotros img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+
+    border: 1px solid #543474;
+    border-radius: 20px;
+
+    box-shadow: 0 10px 40px rgba(121, 21, 213, 0.2);
+}
+
+/* Información de la empresa */
+.informacion-nosotros {
+    flex: 1;
+
+    max-width: 600px;
+
+    text-align: left;
+}
+
+.informacion-nosotros p {
+    color: #C5B4D9;
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    margin: 0 0 18px;
+}
+
+/* Enlace para regresar al catálogo */
+.enlace-nosotros {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: #C084FC;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    margin-top: 8px;
+
+    transition: 0.3s;
+}
+
+.enlace-nosotros:hover {
+    color: white;
+
+    transform: translateX(4px);
+}
+
+
+/* ==========================================
+   SECCIÓN CONTACTO
+========================================== */
+
+.contacto {
+    padding: 85px 10%;
+
+    text-align: center;
+
+    /* Degradado e iluminación central */
+    background: radial-gradient(
+        ellipse at center,
+        #32165B,
+        #1A102C 45%,
+        #130D23 80%
+    );
+
+    border-top: 1px solid #543474;
+    border-bottom: 1px solid #543474;
+}
+
+.contacto p {
+    color: #D1BFEA;
+
+    font-size: 17px;
+    line-height: 1.8;
+
+    max-width: 680px;
+
+    margin: 0 auto 30px;
+}
+
+.contacto .btn-catalogo {
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.35);
+}
+
+
+/* ==========================================
+   PIE DE PÁGINA
+========================================== */
+
+.footer-inicio {
+    background-color: #0D0816;
+
+    padding: 45px 8% 0;
+}
+
+/* Distribución de las columnas */
+.contenido-footer {
+    display: grid;
+
+    grid-template-columns:
+        1.5fr
+        1fr
+        1fr
+        1fr;
+
+    gap: 40px;
+
+    max-width: 1400px;
+
+    margin: 0 auto 35px;
+}
+
+
+/* ==========================================
+   LOGO DEL FOOTER
+========================================== */
+
+.logo-footer {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 15px;
+}
+
+.logo-footer img {
+    width: 45px;
+    height: 45px;
+
+    object-fit: contain;
+
+    border-radius: 8px;
+}
+
+.logo-footer h3 {
+    color: #D8B4FE;
+
+    font-size: 21px;
+
+    margin: 0;
+}
+
+.logo-footer h3 span {
+    color: #A855F7;
+}
+
+.empresa-footer p {
+    color: #BCA5E5;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    max-width: 280px;
+
+    margin: 0;
+}
+
+
+/* ==========================================
+   ENLACES DEL FOOTER
+========================================== */
+
+.columna-footer {
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+}
+
+.columna-footer h4 {
+    color: #C084FC;
+
+    font-size: 15px;
+
+    margin: 0 0 5px;
+}
+
+.columna-footer a {
+    color: #BCA5E5;
+
+    font-size: 14px;
+
+    text-decoration: none;
+
+    transition: color 0.3s;
+}
+
+.columna-footer a:hover {
+    color: white;
+}
+
+
+/* ==========================================
+   PARTE INFERIOR DEL FOOTER
+========================================== */
+
+.footer-inferior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    border-top: 1px solid #352247;
+
+    padding: 22px 0;
+
+    max-width: 1400px;
+
     margin: 0 auto;
+}
+
+.footer-inferior p {
+    color: #A99ABD;
+
+    font-size: 12px;
+
+    margin: 0;
 }
 
 
@@ -416,17 +1456,28 @@
    PANTALLAS MEDIANAS
 ========================================== */
 
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
 
-    /* Dos productos por fila */
-    .productos {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .presentacion {
+        padding: 60px 6%;
+        gap: 45px;
     }
 
-    /* Ajusta el espacio de las fotografías */
+    /* Tres productos por fila */
+    .tarjeta-producto {
+        flex: 0 0 calc((100% - 40px) / 3);
+    }
+
     .carrusel-producto img {
-        height: 300px;
+        height: 250px;
     }
+
+    .materiales-inicio,
+    .nosotros {
+        gap: 45px;
+        padding: 65px 7%;
+    }
+
 }
 
 
@@ -434,34 +1485,119 @@
    TABLETAS
 ========================================== */
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
 
-    /* Presentación en columna */
-    .presentacion {
-        flex-direction: column;
-        padding: 40px 5%;
-        gap: 30px;
+    .franja-informativa {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        padding: 25px 5%;
+
+        gap: 20px 0;
     }
 
-    /* Centra la bienvenida */
+    .dato-informativo:nth-child(2)::after {
+        display: none;
+    }
+
+    /* Dos productos por fila */
+    .tarjeta-producto {
+        flex: 0 0 calc((100% - 20px) / 2);
+    }
+
+    .lista-beneficios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pasos-proceso {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 40px 25px;
+    }
+
+    /* Oculta la línea cuando los pasos cambian de fila */
+    .pasos-proceso::before {
+        display: none;
+    }
+
+    /* Organiza los materiales verticalmente */
+    .materiales-inicio {
+        flex-direction: column;
+    }
+
+    .informacion-materiales {
+        max-width: 650px;
+        text-align: center;
+    }
+
+    .lista-materiales {
+        width: 100%;
+        max-width: 650px;
+    }
+
+    /* Dos columnas en el footer */
+    .contenido-footer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==========================================
+   PANTALLAS PEQUEÑAS
+========================================== */
+
+@media (max-width: 768px) {
+
+    .presentacion {
+        flex-direction: column;
+
+        padding: 45px 6% 60px;
+
+        gap: 40px;
+
+        min-height: auto;
+    }
+
     .informacion-inicio {
         width: 100%;
         text-align: center;
     }
 
-    /* Reduce el título */
     .informacion-inicio h1 {
-        font-size: 30px;
+        font-size: 43px;
     }
 
-    /* Ajusta el logo */
+    .informacion-inicio p {
+        font-size: 16px;
+
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .botones-inicio {
+        justify-content: center;
+    }
+
     .imagen-presentacion {
-        width: 100%;
+        width: 90%;
+        max-width: 500px;
     }
 
-    .imagen-presentacion img {
-        max-width: 280px;
+    /* Organiza Nosotros verticalmente */
+    .nosotros {
+        flex-direction: column;
+
+        gap: 35px;
     }
+
+    .imagen-nosotros {
+        width: 90%;
+    }
+
+    .informacion-nosotros {
+        text-align: center;
+    }
+
 }
 
 
@@ -471,36 +1607,138 @@
 
 @media (max-width: 600px) {
 
-    /* Un producto por fila */
+    .informacion-inicio h1 {
+        font-size: 36px;
+    }
+
+    .btn-catalogo,
+    .btn-cotizar {
+        font-size: 14px;
+        padding: 12px 18px;
+    }
+
+    .imagen-presentacion {
+        width: 95%;
+    }
+
+    .franja-informativa {
+        padding: 20px 4%;
+        gap: 15px 0;
+    }
+
+    .dato-informativo {
+        padding: 10px;
+        min-height: 85px;
+    }
+
+    .dato-informativo h3 {
+        font-size: 18px;
+    }
+
+    .dato-informativo p {
+        font-size: 12px;
+    }
+
+    .dato-informativo h3::after {
+        width: 25px;
+    }
+
     .productos {
-        grid-template-columns: 1fr;
+        max-width: 350px;
     }
 
-    /* Reduce espacios del catálogo */
-    .catalogo {
-        padding: 40px 5%;
+    /* Un producto por fila */
+    .tarjeta-producto {
+        flex: 0 0 100%;
     }
 
-    /* Ajusta las fotografías */
     .carrusel-producto img {
-        height: 300px;
+        height: 250px;
     }
 
-    /* Ajusta los títulos */
-    .catalogo h2,
-    .nosotros h2,
-    .contacto h2 {
-        font-size: 25px;
+    .informacion-producto h3,
+    .informacion-producto p {
+        min-height: auto;
     }
 
-    /* Reduce espacios de las secciones */
+    /* Una tarjeta de beneficio por fila */
+    .lista-beneficios {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+    }
+
+    .tarjeta-beneficio {
+        padding: 25px 20px;
+    }
+
+    /* Pasos organizados verticalmente */
+    .pasos-proceso {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .tarjeta-paso p {
+        max-width: 300px;
+    }
+
+    /* Ajusta las tarjetas de materiales */
+    .tarjeta-material {
+        padding: 18px;
+        gap: 15px;
+    }
+
+    .tarjeta-material h3 {
+        font-size: 16px;
+    }
+
+    /* Espaciado de todas las secciones */
+    .catalogo,
+    .beneficios-inicio,
+    .como-funciona,
+    .materiales-inicio,
     .nosotros,
     .contacto {
-        padding: 40px 5%;
+        padding: 45px 5%;
     }
 
-    /* Ajusta la información del producto */
-    .informacion-producto {
-        padding: 20px;
+    .catalogo > p,
+    .descripcion-beneficios,
+    .descripcion-proceso,
+    .informacion-materiales p,
+    .informacion-nosotros p,
+    .contacto p {
+        font-size: 15px;
     }
+
+    /* Tamaño de los títulos */
+    .catalogo h2,
+    .beneficios-inicio h2,
+    .como-funciona h2,
+    .materiales-inicio h2,
+    .nosotros h2,
+    .contacto h2 {
+        font-size: 27px;
+    }
+
+    .contenido-footer {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+        text-align: center;
+    }
+
+    .logo-footer {
+        justify-content: center;
+    }
+
+    .empresa-footer p {
+        margin: 0 auto;
+    }
+
+    .footer-inferior {
+        justify-content: center;
+        text-align: center;
+    }
+
 }
