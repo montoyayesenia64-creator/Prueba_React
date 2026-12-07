@@ -226,16 +226,16 @@ export const initialSettings = {
 export const reportData = [
   {
     month: "Jul",
-    income: 117000,
-    expenses: 44000,
+    income: 23400000,
+    expenses: 8800000,
     client: "Industrial Tech S.A.",
   },
-  { month: "Ago", income: 142000, expenses: 57000, client: "BioLab Medical" },
-  { month: "Sep", income: 95200, expenses: 37000, client: "AutoParts Nord" },
+  { month: "Ago", income: 28400000, expenses: 11400000, client: "BioLab Medical" },
+  { month: "Sep", income: 19040000, expenses: 7400000, client: "AutoParts Nord" },
   {
     month: "Oct",
-    income: 183000,
-    expenses: 71000,
+    income: 36600000,
+    expenses: 14200000,
     client: "Industrial Tech S.A.",
   },
 ];

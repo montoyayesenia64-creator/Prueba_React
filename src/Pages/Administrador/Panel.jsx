@@ -161,19 +161,19 @@ export default function Panel({ search, onHistory }) {
         <BarChart
           title="Crecimiento de Ingresos"
           labels={["ENE", "FEB", "MAR", "ABR", "MAY", "JUN"]}
-          max={160000}
+          max={32000000}
           series={[
             {
               label: "Ingresos 2024",
               color: "#3e0969",
-              values: [38000, 52000, 95000, 72000, 110000, 142000].map(
+              values: [7600000, 10400000, 19000000, 14400000, 22000000, 28400000].map(
                 (value) => value * factor,
               ),
             },
             {
               label: "Proyección",
               color: "#c5b4ff",
-              values: [42000, 58000, 88000, 80000, 125000, 155000].map(
+              values: [8400000, 11600000, 17600000, 16000000, 25000000, 31000000].map(
                 (value) => value * factor,
               ),
             },

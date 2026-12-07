@@ -147,7 +147,7 @@ export default function Informes({ search }) {
         <BarChart
           title="Ingresos vs Gastos de Material"
           labels={filtered.map((item) => item.month)}
-          max={200000}
+          max={40000000}
           series={[
             {
               label: "Ingresos",
