@@ -70,7 +70,7 @@ export default function Administrador() {
     }
     setSignedIn(true);
     setPreviewRole("Admin");
-    navigate("/administrador");
+    navigate("/dashboard");
   };
   /** Cierra solo la sesión de esta pestaña; los registros de localStorage se conservan. */
   const signOut = () => {

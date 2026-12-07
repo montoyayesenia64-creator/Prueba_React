@@ -2,7 +2,7 @@
 import { Icon } from "./UI";
 // Ayudas del buscador según la sección; el filtrado se realiza en cada página.
 const placeholders = {
-  administrador: "Buscar pedidos, materiales o telemetría...",
+  dashboard: "Buscar pedidos, materiales o telemetría...",
   materiales: "Buscar materiales, lotes o proveedores...",
   pedidos: "Buscar pedidos, clientes o ID...",
   calculos: "Buscar proyectos o cálculos...",
