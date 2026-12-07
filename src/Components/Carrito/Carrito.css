@@ -1,0 +1,489 @@
+
+/* ==========================================
+   FONDO DEL CARRITO
+========================================== */
+
+.fondo-carrito {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    /* Oscurece la página principal */
+    background-color: rgba(0, 0, 0, 0.65);
+
+    display: flex;
+    justify-content: flex-end;
+
+    /* Ubica el carrito sobre los demás elementos */
+    z-index: 2000;
+}
+
+
+/* ==========================================
+   PANEL LATERAL
+========================================== */
+
+.panel-carrito {
+    width: 440px;
+    max-width: 100%;
+
+    height: 100%;
+
+    background-color: #15121D;
+
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+
+    box-sizing: border-box;
+
+    border-left: 1px solid #543474;
+
+    box-shadow: -5px 0 30px rgba(0, 0, 0, 0.4);
+
+    /* Animación de entrada */
+    animation: entradaCarrito 0.3s ease;
+}
+
+/* Desplazamiento desde la derecha */
+@keyframes entradaCarrito {
+
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+
+}
+
+
+/* ==========================================
+   ENCABEZADO DEL CARRITO
+========================================== */
+
+.encabezado-carrito {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 25px 22px 10px;
+}
+
+/* Título e icono */
+.titulo-carrito {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    color: #B66AFF;
+}
+
+.titulo-carrito h2 {
+    color: white;
+
+    font-size: 24px;
+
+    margin: 0;
+}
+
+/* Botón para cerrar */
+.cerrar-carrito {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+
+    background-color: transparent;
+
+    border: none;
+
+    color: #C9A7F5;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.cerrar-carrito:hover {
+    background-color: #30213E;
+
+    color: white;
+}
+
+/* Cantidad de productos */
+.cantidad-carrito {
+    color: #B7A7C8;
+
+    font-size: 14px;
+
+    margin: 0;
+
+    padding: 0 22px 20px;
+
+    border-bottom: 1px solid #382B49;
+}
+
+
+/* ==========================================
+   LISTA DE PRODUCTOS
+========================================== */
+
+.lista-carrito {
+    flex: 1;
+
+    /* Permite desplazarse si hay muchos productos */
+    overflow-y: auto;
+
+    min-height: 0;
+
+    padding: 20px;
+
+    box-sizing: border-box;
+}
+
+/* Tarjeta de cada producto */
+.producto-carrito {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 13px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid #382B49;
+}
+
+/* Imagen del producto */
+.imagen-producto-carrito {
+    width: 85px;
+    height: 95px;
+
+    /* Evita recortar o deformar las imágenes */
+    object-fit: contain;
+
+    background-color: #211A2C;
+
+    border-radius: 10px;
+
+    flex-shrink: 0;
+}
+
+/* Información del producto */
+.informacion-carrito {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.informacion-carrito h3 {
+    font-size: 15px;
+
+    color: white;
+
+    margin: 0 0 8px;
+
+    overflow-wrap: anywhere;
+}
+
+/* Precio individual */
+.precio-carrito {
+    color: #C9A7F5;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    margin: 0 0 12px;
+}
+
+/* Subtotal del producto */
+.subtotal-carrito {
+    color: #B7A7C8;
+
+    font-size: 12px;
+
+    margin: 10px 0 0;
+}
+
+
+/* ==========================================
+   CONTROLES DE CANTIDAD
+========================================== */
+
+.controles-cantidad {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+/* Botones de aumentar y disminuir */
+.controles-cantidad button {
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #281C38;
+
+    color: #C9A7F5;
+
+    border: 1px solid #543474;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+.controles-cantidad button:hover {
+    background-color: #7915D5;
+
+    color: white;
+}
+
+.controles-cantidad span {
+    color: white;
+
+    font-size: 14px;
+
+    min-width: 18px;
+
+    text-align: center;
+}
+
+/* Botón para eliminar productos */
+.eliminar-producto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: transparent;
+
+    border: none;
+
+    color: #F87171;
+
+    padding: 5px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+.eliminar-producto:hover {
+    background-color: rgba(248, 113, 113, 0.15);
+}
+
+
+/* ==========================================
+   CARRITO VACÍO
+========================================== */
+
+.carrito-vacio {
+    min-height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 25px;
+
+    box-sizing: border-box;
+}
+
+/* Círculo decorativo del icono */
+.icono-carrito-vacio {
+    width: 105px;
+    height: 105px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #281C38;
+
+    border: 1px solid #543474;
+
+    border-radius: 50%;
+
+    color: #B66AFF;
+
+    margin-bottom: 20px;
+}
+
+.carrito-vacio h3 {
+    font-size: 21px;
+
+    color: white;
+
+    margin: 0 0 12px;
+}
+
+.carrito-vacio p {
+    color: #B7A7C8;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    margin: 0 0 25px;
+}
+
+/* Botón para regresar al catálogo */
+.btn-explorar-carrito {
+    background-color: #7915D5;
+
+    color: white;
+
+    padding: 12px 22px;
+
+    border-radius: 9px;
+
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.btn-explorar-carrito:hover {
+    background-color: #A855F7;
+}
+
+
+/* ==========================================
+   RESUMEN DE LA COMPRA
+========================================== */
+
+.resumen-carrito {
+    padding: 22px;
+
+    background-color: #100C18;
+
+    border-top: 1px solid #543474;
+}
+
+/* Organiza el título y el precio total */
+.total-carrito {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 22px;
+}
+
+.total-carrito h3 {
+    font-size: 19px;
+
+    color: white;
+
+    margin: 0;
+}
+
+.total-carrito span {
+    color: #B66AFF;
+
+    font-size: 23px;
+    font-weight: 700;
+}
+
+/* Botón para continuar con la compra */
+.btn-continuar-compra {
+    display: block;
+
+    width: 100%;
+
+    background-color: #7915D5;
+
+    color: white;
+
+    padding: 14px;
+
+    box-sizing: border-box;
+
+    border-radius: 9px;
+
+    text-align: center;
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.btn-continuar-compra:hover {
+    background-color: #A855F7;
+}
+
+/* Botón para seguir explorando */
+.btn-seguir-comprando {
+    display: block;
+
+    text-align: center;
+    text-decoration: none;
+
+    color: #C9A7F5;
+
+    font-size: 14px;
+
+    margin-top: 17px;
+}
+
+.btn-seguir-comprando:hover {
+    color: white;
+}
+
+
+/* ==========================================
+   ADAPTACIÓN A CELULARES
+========================================== */
+
+@media (max-width: 480px) {
+
+    .panel-carrito {
+        width: 100%;
+    }
+
+    .encabezado-carrito {
+        padding: 20px 16px 10px;
+    }
+
+    .titulo-carrito h2 {
+        font-size: 21px;
+    }
+
+    .lista-carrito {
+        padding: 15px;
+    }
+
+    .imagen-producto-carrito {
+        width: 70px;
+        height: 85px;
+    }
+
+    .resumen-carrito {
+        padding: 18px;
+    }
+
+    .total-carrito span {
+        font-size: 21px;
+    }
+
+}
