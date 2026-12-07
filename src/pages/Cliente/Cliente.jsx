@@ -92,33 +92,33 @@ const CATALOGO = [
   { nombre: "Soporte play4", precio: 45000, cat: "Tecnología", badge: "Tecnología", sub: "Tech · Electrónica", img: "Soporte play.jpeg" },
   { nombre: "Soporte de Escritorio", precio: 55000, cat: "Tecnología", badge: "Oficina", sub: "Oficina · Ergonomía", img: "soporte computador.png" },
   { nombre: "Engranaje", precio: 85000, cat: "Industrial", badge: "Mecánica", sub: "Mecánica · Repuestos", img: "Engranaje.png" },
-  { nombre: "Soporte de celular ajustable", precio: 18000, cat: "Tecnología", badge: "Oficina", sub: "Oficina · Accesorios", icono: "bi-phone" },
-  { nombre: "Organizador de escritorio", precio: 35000, cat: "Hogar", badge: "Oficina", sub: "Oficina · Organización", icono: "bi-inboxes" },
-  { nombre: "Soporte de audífonos gamer", precio: 28000, cat: "Tecnología", badge: "Gamer", sub: "Gamer · Escritorio", icono: "bi-headphones" },
-  { nombre: "Base para control de consola", precio: 25000, cat: "Tecnología", badge: "Gamer", sub: "Gamer · Accesorios", icono: "bi-controller" },
-  { nombre: "Porta cables y cargadores", precio: 12000, cat: "Tecnología", badge: "Oficina", sub: "Oficina · Organización", icono: "bi-plug" },
-  { nombre: "Llavero con nombre personalizado", precio: 8000, cat: "Arte", badge: "Regalos", sub: "Regalos · Personalizado", icono: "bi-key" },
-  { nombre: "Maceta geométrica low poly", precio: 22000, cat: "Hogar", badge: "Hogar", sub: "Hogar · Plantas", icono: "bi-flower2" },
-  { nombre: "Lámpara de luna LED", precio: 45000, cat: "Hogar", badge: "Hogar", sub: "Decoración · Luminoso", icono: "bi-moon-stars" },
-  { nombre: "Portarretratos calado", precio: 30000, cat: "Hogar", badge: "Hogar", sub: "Hogar · Decoración", icono: "bi-image" },
-  { nombre: "Reloj de pared geométrico", precio: 55000, cat: "Decorativo", badge: "Decorativo", sub: "Hogar · Decoración", icono: "bi-clock" },
-  { nombre: "Set de posavasos x4", precio: 20000, cat: "Hogar", badge: "Hogar", sub: "Hogar · Cocina", icono: "bi-cup-hot" },
-  { nombre: "Porta velas hexagonal x3", precio: 24000, cat: "Decorativo", badge: "Decorativo", sub: "Decoración · Ambiente", icono: "bi-fire" },
-  { nombre: "Placa decorativa con nombre", precio: 26000, cat: "Arte", badge: "Regalos", sub: "Regalos · Personalizado", icono: "bi-card-text" },
-  { nombre: "Topper de torta personalizado", precio: 15000, cat: "Arte", badge: "Fiestas", sub: "Fiestas · Personalizado", icono: "bi-cake2" },
-  { nombre: "Trofeo personalizado", precio: 38000, desde: true, cat: "Arte", badge: "Eventos", sub: "Eventos · Premiación", icono: "bi-trophy" },
-  { nombre: "Caja de regalo grabada", precio: 32000, cat: "Arte", badge: "Regalos", sub: "Regalos · Detalle", icono: "bi-gift" },
-  { nombre: "Rompecabezas 3D articulado", precio: 30000, cat: "Juguete", badge: "Educativo", sub: "Educativo · Juguete", icono: "bi-puzzle" },
-  { nombre: "Modelo anatómico educativo", precio: 50000, desde: true, cat: "Industrial", badge: "Educativo", sub: "Educativo · Ciencia", icono: "bi-heart-pulse" },
-  { nombre: "Carcasa para electrónica", precio: 35000, desde: true, cat: "Tecnología", badge: "Industrial", sub: "Ingeniería · Prototipado", icono: "bi-cpu" },
-  { nombre: "Robot articulado para armar", precio: 48000, cat: "Juguete", badge: "Juguetes", sub: "Colección · Juguete", icono: "bi-robot" },
+  { nombre: "Soporte de celular ajustable", precio: 18000, cat: "Tecnología", badge: "Oficina", sub: "Oficina · Accesorios", icono: "icono-phone" },
+  { nombre: "Organizador de escritorio", precio: 35000, cat: "Hogar", badge: "Oficina", sub: "Oficina · Organización", icono: "icono-inboxes" },
+  { nombre: "Soporte de audífonos gamer", precio: 28000, cat: "Tecnología", badge: "Gamer", sub: "Gamer · Escritorio", icono: "icono-headphones" },
+  { nombre: "Base para control de consola", precio: 25000, cat: "Tecnología", badge: "Gamer", sub: "Gamer · Accesorios", icono: "icono-controller" },
+  { nombre: "Porta cables y cargadores", precio: 12000, cat: "Tecnología", badge: "Oficina", sub: "Oficina · Organización", icono: "icono-plug" },
+  { nombre: "Llavero con nombre personalizado", precio: 8000, cat: "Arte", badge: "Regalos", sub: "Regalos · Personalizado", icono: "icono-key" },
+  { nombre: "Maceta geométrica low poly", precio: 22000, cat: "Hogar", badge: "Hogar", sub: "Hogar · Plantas", icono: "icono-flower2" },
+  { nombre: "Lámpara de luna LED", precio: 45000, cat: "Hogar", badge: "Hogar", sub: "Decoración · Luminoso", icono: "icono-moon-stars" },
+  { nombre: "Portarretratos calado", precio: 30000, cat: "Hogar", badge: "Hogar", sub: "Hogar · Decoración", icono: "icono-image" },
+  { nombre: "Reloj de pared geométrico", precio: 55000, cat: "Decorativo", badge: "Decorativo", sub: "Hogar · Decoración", icono: "icono-clock" },
+  { nombre: "Set de posavasos x4", precio: 20000, cat: "Hogar", badge: "Hogar", sub: "Hogar · Cocina", icono: "icono-cup-hot" },
+  { nombre: "Porta velas hexagonal x3", precio: 24000, cat: "Decorativo", badge: "Decorativo", sub: "Decoración · Ambiente", icono: "icono-fire" },
+  { nombre: "Placa decorativa con nombre", precio: 26000, cat: "Arte", badge: "Regalos", sub: "Regalos · Personalizado", icono: "icono-card-text" },
+  { nombre: "Topper de torta personalizado", precio: 15000, cat: "Arte", badge: "Fiestas", sub: "Fiestas · Personalizado", icono: "icono-cake2" },
+  { nombre: "Trofeo personalizado", precio: 38000, desde: true, cat: "Arte", badge: "Eventos", sub: "Eventos · Premiación", icono: "icono-trophy" },
+  { nombre: "Caja de regalo grabada", precio: 32000, cat: "Arte", badge: "Regalos", sub: "Regalos · Detalle", icono: "icono-gift" },
+  { nombre: "Rompecabezas 3D articulado", precio: 30000, cat: "Juguete", badge: "Educativo", sub: "Educativo · Juguete", icono: "icono-puzzle" },
+  { nombre: "Modelo anatómico educativo", precio: 50000, desde: true, cat: "Industrial", badge: "Educativo", sub: "Educativo · Ciencia", icono: "icono-heart-pulse" },
+  { nombre: "Carcasa para electrónica", precio: 35000, desde: true, cat: "Tecnología", badge: "Industrial", sub: "Ingeniería · Prototipado", icono: "icono-cpu" },
+  { nombre: "Robot articulado para armar", precio: 48000, cat: "Juguete", badge: "Juguetes", sub: "Colección · Juguete", icono: "icono-robot" },
 ];
 
 const ETAPAS_PEDIDO = [
-  { clave: "recibido", label: "Recibido", clase: "recibido", icono: "bi-check" },
-  { clave: "imprimiendo", label: "Imprimiendo", clase: "imprimiendo", icono: "bi-printer" },
-  { clave: "listo", label: "Listo", clase: "listo", icono: "bi-box-seam" },
-  { clave: "entregado", label: "Entregado", clase: "entregado", icono: "bi-truck" },
+  { clave: "recibido", label: "Recibido", clase: "recibido", icono: "icono-check" },
+  { clave: "imprimiendo", label: "Imprimiendo", clase: "imprimiendo", icono: "icono-printer" },
+  { clave: "listo", label: "Listo", clase: "listo", icono: "icono-box-seam" },
+  { clave: "entregado", label: "Entregado", clase: "entregado", icono: "icono-truck" },
 ];
 
 const indiceEtapa = (pedido) => Math.max(0, ETAPAS_PEDIDO.findIndex((etapa) => etapa.clave === pedido.estado));
@@ -138,12 +138,12 @@ const PEDIDOS_ACTIVOS = [
     nombre: "Prototipo Brazo Robótico",
     id: "#SP-9824",
     material: "Resina Industrial",
-    icono: "bi-printer",
+    icono: "icono-printer",
     badge: { clase: "imprimiendo", texto: "Imprimiendo" },
     activo: 1,
     pasos: [
       { label: "Recibido" },
-      { label: "Imprimiendo", icono: "bi-printer" },
+      { label: "Imprimiendo", icono: "icono-printer" },
       { label: "Finalizado" },
       { label: "Enviado" },
     ],
@@ -153,11 +153,11 @@ const PEDIDOS_ACTIVOS = [
     nombre: "Engranajes de Transmisión",
     id: "#SP-9827",
     material: "Nylon Carbono",
-    icono: "bi-gear",
+    icono: "icono-gear",
     badge: { clase: "recibido", texto: "Recibido" },
     activo: 0,
     pasos: [
-      { label: "Recibido", icono: "bi-check" },
+      { label: "Recibido", icono: "icono-check" },
       { label: "Imprimiendo" },
       { label: "Finalizado" },
       { label: "Enviado" },
@@ -173,10 +173,10 @@ const HISTORIAL_PEDIDOS = [
 ];
 
 const NOTIFICACIONES = [
-  { ico: "bi-printer", texto: "Pedido #SP-9824 al 68% de impresión", tiempo: "Hace 2 min", bg: "#EDE9FE", color: "#5B21B6" },
-  { ico: "bi-check-circle", texto: "Pedido #SP-9412 entregado exitosamente", tiempo: "Hace 1 hora", bg: "#DCFCE7", color: "#16A34A" },
-  { ico: "bi-star", texto: "¡Evalúa tu último pedido y obtén 5% de descuento!", tiempo: "Hace 3 horas", bg: "#FEF3C7", color: "#D97706" },
-  { ico: "bi-info-circle", texto: "Nuevo material disponible: Carbono SLS", tiempo: "Hace 1 día", bg: "#EFF6FF", color: "#2563EB" },
+  { ico: "icono-printer", texto: "Pedido #SP-9824 al 68% de impresión", tiempo: "Hace 2 min", bg: "#EDE9FE", color: "#5B21B6" },
+  { ico: "icono-check-circle", texto: "Pedido #SP-9412 entregado exitosamente", tiempo: "Hace 1 hora", bg: "#DCFCE7", color: "#16A34A" },
+  { ico: "icono-star", texto: "¡Evalúa tu último pedido y obtén 5% de descuento!", tiempo: "Hace 3 horas", bg: "#FEF3C7", color: "#D97706" },
+  { ico: "icono-info-circle", texto: "Nuevo material disponible: Carbono SLS", tiempo: "Hace 1 día", bg: "#EFF6FF", color: "#2563EB" },
 ];
 
 const TOGGLES_INICIALES = [
@@ -513,7 +513,7 @@ export default function ClientePortal() {
         irA(id);
       }}
     >
-      <i className={`bi ${icono}`}></i> {children}
+      <i aria-hidden="true" className={`icono-ui ${icono}`}></i> {children}
     </button>
   );
 
@@ -527,22 +527,22 @@ export default function ClientePortal() {
         </a>
 
         <nav className="cl-nav">
-          <NavItem id="dashboard" icono="bi-grid-1x2">Dashboard</NavItem>
-          <NavItem id="catalogo" icono="bi-shop">Catálogo</NavItem>
-          <NavItem id="realizar" icono="bi-cart-plus">Realizar Pedido</NavItem>
-          <NavItem id="pedidos" icono="bi-clock-history">Mis Pedidos</NavItem>
-          <NavItem id="estado" icono="bi-broadcast">Estado del Pedido</NavItem>
+          <NavItem id="dashboard" icono="icono-grid-1x2">Dashboard</NavItem>
+          <NavItem id="catalogo" icono="icono-shop">Catálogo</NavItem>
+          <NavItem id="realizar" icono="icono-cart-plus">Realizar Pedido</NavItem>
+          <NavItem id="pedidos" icono="icono-clock-history">Mis Pedidos</NavItem>
+          <NavItem id="estado" icono="icono-broadcast">Estado del Pedido</NavItem>
           <div className="cl-nav-sep">Cuenta</div>
-          <NavItem id="config" icono="bi-gear">Configuración</NavItem>
+          <NavItem id="config" icono="icono-gear">Configuración</NavItem>
         </nav>
 
         <button className="btn-nuevo-pedido" onClick={() => irA("realizar")}>
-          <i className="bi bi-plus-lg"></i> Nuevo Pedido
+          <i aria-hidden="true" className="icono-ui icono-plus-lg"></i> Nuevo Pedido
         </button>
 
         <div className="cl-sidebar-footer">
           <button className="cl-nav-item peligro" onClick={cerrarSesion}>
-            <i className="bi bi-box-arrow-left"></i> Cerrar Sesión
+            <i aria-hidden="true" className="icono-ui icono-box-arrow-left"></i> Cerrar Sesión
           </button>
         </div>
       </aside>
@@ -557,13 +557,13 @@ export default function ClientePortal() {
         title={sidebarOculto ? "Mostrar menú" : "Ocultar menú"}
         style={{ left: sidebarOculto ? 20 : "var(--sidebar-w, 260px)" }}
       >
-        <i className={`bi ${sidebarOculto ? "bi-chevron-right" : "bi-chevron-left"}`}></i>
+        <i aria-hidden="true" className={`icono-ui ${sidebarOculto ? "icono-chevron-right" : "icono-chevron-left"}`}></i>
       </button>
 
       {/* TOPBAR */}
       <header className="cl-topbar">
         <div className="cl-buscador">
-          <i className="bi bi-search cl-buscador-ico"></i>
+          <i aria-hidden="true" className="icono-ui icono-search cl-buscador-ico"></i>
           <input
             type="text"
             className="cl-buscador-input"
@@ -580,7 +580,7 @@ export default function ClientePortal() {
             title="Notificaciones"
             onClick={() => setNotifAbiertas((v) => !v)}
           >
-            <i className="bi bi-bell"></i>
+            <i aria-hidden="true" className="icono-ui icono-bell"></i>
             <div className="cl-notif-dot"></div>
           </button>
 
@@ -704,7 +704,7 @@ function NotifPanel({ onCerrar, toast }) {
               fontSize: 16, color: n.color, flexShrink: 0,
             }}
           >
-            <i className={`bi ${n.ico}`}></i>
+            <i aria-hidden="true" className={`icono-ui ${n.ico}`}></i>
           </div>
           <div>
             <div style={{ fontSize: 12.5, fontWeight: 600, color: "#1F2937", lineHeight: 1.4, marginBottom: 3 }}>
@@ -747,7 +747,7 @@ function Dashboard({ primerNombre, irA, toast, pedidos, onVer }) {
           <p className="cl-sec-sub">Bienvenido a tu panel de control de impresión 3D.</p>
         </div>
         <button className="cl-btn-p" onClick={() => irA("realizar")}>
-          <i className="bi bi-rocket-takeoff"></i> Realizar Nuevo Pedido
+          <i aria-hidden="true" className="icono-ui icono-rocket-takeoff"></i> Realizar Nuevo Pedido
         </button>
       </div>
 
@@ -768,7 +768,7 @@ function Dashboard({ primerNombre, irA, toast, pedidos, onVer }) {
           <div>
             <div className="cl-pedido-nombre">Prototipo Brazo Robótico V2</div>
             <div className="cl-pedido-fecha">
-              <i className="bi bi-calendar3"></i> Estimado: 14 de Octubre, 17:30
+              <i aria-hidden="true" className="icono-ui icono-calendar3"></i> Estimado: 14 de Octubre, 17:30
             </div>
 
             <div className="cl-progreso-label">
@@ -793,13 +793,13 @@ function Dashboard({ primerNombre, irA, toast, pedidos, onVer }) {
 
           <div className="cl-pedido-preview">
             <div className="cl-pedido-preview-ph">
-              <i className="bi bi-robot"></i>
+              <i aria-hidden="true" className="icono-ui icono-robot"></i>
             </div>
             <button
               className="cl-live-btn"
               onClick={() => toast("Conectando con cámara en vivo...", "info")}
             >
-              <i className="bi bi-camera-video"></i> Vista en vivo de cámara
+              <i aria-hidden="true" className="icono-ui icono-camera-video"></i> Vista en vivo de cámara
             </button>
           </div>
         </div>
@@ -846,13 +846,13 @@ function Dashboard({ primerNombre, irA, toast, pedidos, onVer }) {
             <div className="cl-tip-tag">Guía de Preparación</div>
             <div className="cl-tip-titulo">Optimiza tus archivos STL</div>
             <div className="cl-tip-item">
-              <i className="bi bi-check-circle"></i> Verifica que el modelo sea &quot;manifold&quot; (estanco).
+              <i aria-hidden="true" className="icono-ui icono-check-circle"></i> Verifica que el modelo sea &quot;manifold&quot; (estanco).
             </div>
             <div className="cl-tip-item">
-              <i className="bi bi-check-circle"></i> Espesor mínimo de pared: 0.8mm.
+              <i aria-hidden="true" className="icono-ui icono-check-circle"></i> Espesor mínimo de pared: 0.8mm.
             </div>
             <div className="cl-tip-item">
-              <i className="bi bi-check-circle"></i> Usa formatos .STEP para mayor precisión.
+              <i aria-hidden="true" className="icono-ui icono-check-circle"></i> Usa formatos .STEP para mayor precisión.
             </div>
             <button className="cl-tip-btn" onClick={() => toast("Abriendo centro de ayuda...", "info")}>
               Ver Centro de Ayuda
@@ -866,7 +866,7 @@ function Dashboard({ primerNombre, irA, toast, pedidos, onVer }) {
               Resistencia mecánica extrema con nuestra nueva serie de materiales compuestos.
             </div>
             <button className="cl-btn-o cl-btn-sm" style={{ marginTop: 12 }} onClick={() => irA("catalogo")}>
-              <i className="bi bi-arrow-right-circle"></i> Ver en catálogo
+              <i aria-hidden="true" className="icono-ui icono-arrow-right-circle"></i> Ver en catálogo
             </button>
           </div>
         </div>
@@ -906,7 +906,7 @@ function Catalogo({ busqueda, irA, pedirProducto, toast }) {
           <p className="cl-sec-sub">Escoge el modelo que necesitas o sube uno personalizado.</p>
         </div>
         <button className="cl-btn-p" onClick={() => irA("realizar")}>
-          <i className="bi bi-upload"></i> Subir mi diseño
+          <i aria-hidden="true" className="icono-ui icono-upload"></i> Subir mi diseño
         </button>
       </div>
 
@@ -929,7 +929,7 @@ function Catalogo({ busqueda, irA, pedirProducto, toast }) {
               {p.img ? (
                 <img src={`/src/assets/img/${p.img}`} alt={p.nombre} style={{ width: "100%", height: "100%" }} />
               ) : (
-                <i className={`bi ${p.icono}`}></i>
+                <i aria-hidden="true" className={`icono-ui ${p.icono}`}></i>
               )}
               <span className="cl-cat-badge">{p.badge}</span>
             </div>
@@ -1013,7 +1013,7 @@ function Paso1({ form }) {
         <div>
           <div className="cl-card">
             <div className="cl-card-titulo">
-              <i className="bi bi-pencil-square text-morado" style={{ marginRight: 8 }}></i>
+              <i aria-hidden="true" className="icono-ui icono-pencil-square text-morado" style={{ marginRight: 8 }}></i>
               Detalles del Proyecto
             </div>
             <div className="cl-card-sub">Cuéntanos qué necesitas imprimir.</div>
@@ -1098,7 +1098,7 @@ function Paso1({ form }) {
           {/* Zona de carga */}
           <div className="cl-card" style={{ marginTop: 16 }}>
             <div className="cl-card-titulo">
-              <i className="bi bi-cloud-upload text-morado" style={{ marginRight: 8 }}></i>
+              <i aria-hidden="true" className="icono-ui icono-cloud-upload text-morado" style={{ marginRight: 8 }}></i>
               Carga tu referencia
             </div>
             <div className="cl-card-sub">Sube una imagen PNG/JPG o archivo STL de referencia.</div>
@@ -1113,7 +1113,7 @@ function Paso1({ form }) {
                 onDrop={onDrop}
               >
                 <div className="cl-upload-ico">
-                  <i className="bi bi-image"></i>
+                  <i aria-hidden="true" className="icono-ui icono-image"></i>
                 </div>
                 <div className="cl-upload-titulo">Carga tu referencia (PNG / JPG / STL)</div>
                 <div className="cl-upload-desc">
@@ -1129,7 +1129,7 @@ function Paso1({ form }) {
                     fileInput.current?.click();
                   }}
                 >
-                  <i className="bi bi-folder2-open"></i> Seleccionar Archivo
+                  <i aria-hidden="true" className="icono-ui icono-folder2-open"></i> Seleccionar Archivo
                 </button>
               </div>
             )}
@@ -1152,7 +1152,7 @@ function Paso1({ form }) {
                 <div className="cl-upload-preview-bar">
                   <span className="cl-preview-nombre">{archivo.nombre}</span>
                   <button className="cl-btn-o cl-btn-sm" onClick={form.eliminarArchivo}>
-                    <i className="bi bi-trash"></i> Eliminar
+                    <i aria-hidden="true" className="icono-ui icono-trash"></i> Eliminar
                   </button>
                 </div>
               </div>
@@ -1175,12 +1175,12 @@ function Paso1({ form }) {
 
           <div className="cl-preview-ref-card">
             <div className="cl-preview-ref-header">
-              <i className="bi bi-eye" style={{ fontSize: 14 }}></i> Vista Previa de Referencia
+              <i aria-hidden="true" className="icono-ui icono-eye" style={{ fontSize: 14 }}></i> Vista Previa de Referencia
             </div>
             <div className="cl-preview-ref-body" id="previewRefBody">
               {!archivo && (
                 <>
-                  <i className="bi bi-image-fill"></i>
+                  <i aria-hidden="true" className="icono-ui icono-image-fill"></i>
                   <span>Sin imagen cargada</span>
                 </>
               )}
@@ -1193,7 +1193,7 @@ function Paso1({ form }) {
               )}
               {archivo?.tipo === "stl" && (
                 <>
-                  <i className="bi bi-file-earmark-code" style={{ fontSize: 40, color: "#8B5CF6", opacity: 0.7 }}></i>
+                  <i aria-hidden="true" className="icono-ui icono-file-earmark-code" style={{ fontSize: 40, color: "#8B5CF6", opacity: 0.7 }}></i>
                   <span style={{ fontSize: 13, color: "#374151", fontWeight: 600 }}>{archivo.nombre}</span>
                   <span style={{ fontSize: 11, color: "#9CA3AF" }}>{archivo.mb} MB · Archivo STL</span>
                 </>
@@ -1202,7 +1202,7 @@ function Paso1({ form }) {
           </div>
 
           <button className="btn-confirmar" onClick={form.siguiente}>
-            Confirmar Pedido &nbsp;<i className="bi bi-arrow-right"></i>
+            Confirmar Pedido &nbsp;<i aria-hidden="true" className="icono-ui icono-arrow-right"></i>
           </button>
         </div>
       </div>
@@ -1239,17 +1239,17 @@ function Paso2({ form }) {
             ))}
           </div>
           <div className="cl-card" style={{ marginTop: 16 }}>
-            <div className="cl-card-titulo"><i className="bi bi-bank text-morado"></i> Método de pago</div>
+            <div className="cl-card-titulo"><i aria-hidden="true" className="icono-ui icono-bank text-morado"></i> Método de pago</div>
             <div className="cl-metodo-pago" role="group" aria-label="Método de pago" style={{ flexWrap: "wrap" }}>
               <button type="button" className={`cl-metodo-btn ${metodoPago === "transferencia" ? "activo" : ""}`}
                 aria-pressed={metodoPago === "transferencia"} onClick={() => setMetodoPago("transferencia")} style={{ textAlign: "left" }}>
-                <i className="bi bi-bank text-morado" aria-hidden="true"></i>
+                <i className="icono-ui icono-bank text-morado" aria-hidden="true"></i>
                 <span><span className="cl-metodo-nombre d-block">Transferencia</span><span className="cl-metodo-sub d-block">PSE / Banco</span></span>
                 <span className="cl-radio" aria-hidden="true"></span>
               </button>
               <button type="button" className={`cl-metodo-btn ${metodoPago === "efectivo" ? "activo" : ""}`}
                 aria-pressed={metodoPago === "efectivo"} onClick={() => setMetodoPago("efectivo")} style={{ textAlign: "left" }}>
-                <i className="bi bi-cash-stack text-morado" aria-hidden="true"></i>
+                <i className="icono-ui icono-cash-stack text-morado" aria-hidden="true"></i>
                 <span><span className="cl-metodo-nombre d-block">Efectivo</span><span className="cl-metodo-sub d-block">Pago contra entrega</span></span>
                 <span className="cl-radio" aria-hidden="true"></span>
               </button>
@@ -1294,7 +1294,7 @@ function Paso2({ form }) {
 
           <div className="cl-resumen-item">
             <div className="cl-resumen-img">
-              <i className="bi bi-box"></i>
+              <i aria-hidden="true" className="icono-ui icono-box"></i>
             </div>
             <div>
               <div className="cl-resumen-nombre">{pedido.nombre || "Mi Pedido 3D"}</div>
@@ -1358,10 +1358,10 @@ function Paso3({ idPedido, irA }) {
         </p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
           <button className="cl-btn-p" onClick={() => irA("estado")}>
-            <i className="bi bi-broadcast"></i> Ver Estado del Pedido
+            <i aria-hidden="true" className="icono-ui icono-broadcast"></i> Ver Estado del Pedido
           </button>
           <button className="cl-btn-o" onClick={() => irA("pedidos")}>
-            <i className="bi bi-clock-history"></i> Mis Pedidos
+            <i aria-hidden="true" className="icono-ui icono-clock-history"></i> Mis Pedidos
           </button>
         </div>
       </div>
@@ -1379,8 +1379,8 @@ function Tracker({ pasos, activo }) {
       {pasos.map((p, i) => {
         const clase = i < activo ? "completado" : i === activo ? "activo" : "";
         const contenido =
-          i < activo ? <i className="bi bi-check"></i>
-          : i === activo && p.icono ? <i className={`bi ${p.icono}`}></i>
+          i < activo ? <i aria-hidden="true" className="icono-ui icono-check"></i>
+          : i === activo && p.icono ? <i aria-hidden="true" className={`icono-ui ${p.icono}`}></i>
           : i + 1;
         return (
           <div key={p.label} className={`cl-tracker-step ${clase}`}>
@@ -1421,7 +1421,7 @@ function MisPedidos({ busqueda, irA, toast, onEvaluar, pedidos, onVer }) {
           <h1 className="cl-sec-titulo">Mis Pedidos</h1>
         </div>
         <button className="cl-btn-p" onClick={() => irA("realizar")}>
-          <i className="bi bi-plus-lg"></i> Nuevo Pedido
+          <i aria-hidden="true" className="icono-ui icono-plus-lg"></i> Nuevo Pedido
         </button>
       </div>
 
@@ -1441,7 +1441,7 @@ function MisPedidos({ busqueda, irA, toast, onEvaluar, pedidos, onVer }) {
             <div className="cl-pedido-activo-header">
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <div className="cl-pedido-activo-ico">
-                  <i className={`bi ${p.icono}`}></i>
+                  <i aria-hidden="true" className={`icono-ui ${p.icono}`}></i>
                 </div>
                 <div>
                   <div className="cl-pedido-activo-nombre">{p.nombre}</div>
@@ -1500,11 +1500,11 @@ function MisPedidos({ busqueda, irA, toast, onEvaluar, pedidos, onVer }) {
                     </button>
                   ) : p.estado === "entregado" ? (
                     <button className="cl-tabla-accion" onClick={() => onEvaluar(p.producto, p.id)}>
-                      <i className="bi bi-star"></i> Evaluar
+                      <i aria-hidden="true" className="icono-ui icono-star"></i> Evaluar
                     </button>
                   ) : (
                     <button className="cl-tabla-accion" onClick={() => toast("Reintentando pedido...", "info")}>
-                      <i className="bi bi-arrow-clockwise"></i> Reintentar
+                      <i aria-hidden="true" className="icono-ui icono-arrow-clockwise"></i> Reintentar
                     </button>
                   )}
                 </td>
@@ -1535,10 +1535,10 @@ function MisPedidos({ busqueda, irA, toast, onEvaluar, pedidos, onVer }) {
 ═══════════════════════════════════════════════ */
 
 const FLUJO = [
-  { estado: "done", nombre: "Pedido Recibido", hora: "12 Oct · 09:15", icono: "bi-check-lg" },
-  { estado: "active", nombre: "En Proceso", hora: "En curso (45%)", icono: "bi-printer" },
-  { estado: "", nombre: "Finalizado", hora: "Pendiente", icono: "bi-check2-all" },
-  { estado: "", nombre: "Enviado", hora: "Por confirmar", icono: "bi-truck" },
+  { estado: "done", nombre: "Pedido Recibido", hora: "12 Oct · 09:15", icono: "icono-check-lg" },
+  { estado: "active", nombre: "En Proceso", hora: "En curso (45%)", icono: "icono-printer" },
+  { estado: "", nombre: "Finalizado", hora: "Pendiente", icono: "icono-check2-all" },
+  { estado: "", nombre: "Enviado", hora: "Por confirmar", icono: "icono-truck" },
 ];
 
 const ACTUALIZACIONES = [
@@ -1645,7 +1645,7 @@ function EstadoPedido({ perfil, irA, toast }) {
               {FLUJO.map((f) => (
                 <div key={f.nombre} className={`cl-flujo-step ${f.estado}`}>
                   <div className="cl-flujo-circulo">
-                    <i className={`bi ${f.icono}`}></i>
+                    <i aria-hidden="true" className={`icono-ui ${f.icono}`}></i>
                   </div>
                   <div className="cl-flujo-nombre">{f.nombre}</div>
                   <div className="cl-flujo-hora">{f.hora}</div>
@@ -1668,7 +1668,7 @@ function EstadoPedido({ perfil, irA, toast }) {
           <div className="cl-grid-2" style={{ gap: 12 }}>
             <div className="cl-detalle-card">
               <div className="cl-detalle-titulo">
-                <i className="bi bi-geo-alt text-morado"></i> Destino de Envío
+                <i aria-hidden="true" className="icono-ui icono-geo-alt text-morado"></i> Destino de Envío
               </div>
               <div className="cl-detalle-fila">
                 <strong>{perfil.nombre}</strong>
@@ -1680,7 +1680,7 @@ function EstadoPedido({ perfil, irA, toast }) {
             </div>
             <div className="cl-detalle-card">
               <div className="cl-detalle-titulo">
-                <i className="bi bi-bank text-morado"></i> Método de Pago
+                <i aria-hidden="true" className="icono-ui icono-bank text-morado"></i> Método de Pago
               </div>
               <div className="cl-detalle-fila">
                 Método no registrado (pedido de ejemplo)
@@ -1688,7 +1688,7 @@ function EstadoPedido({ perfil, irA, toast }) {
             </div>
             <div className="cl-detalle-card">
               <div className="cl-detalle-titulo">
-                <i className="bi bi-headset text-morado"></i> ¿Necesitas ayuda?
+                <i aria-hidden="true" className="icono-ui icono-headset text-morado"></i> ¿Necesitas ayuda?
               </div>
               <div className="cl-detalle-fila">
                 Contacta con soporte técnico
@@ -1699,11 +1699,11 @@ function EstadoPedido({ perfil, irA, toast }) {
             <div className="cl-entrega-card">
               <div>
                 <div className="cl-entrega-label">
-                  <i className="bi bi-calendar3"></i> Entrega Estimada
+                  <i aria-hidden="true" className="icono-ui icono-calendar3"></i> Entrega Estimada
                 </div>
                 <div className="cl-entrega-fecha">18 Oct, 2024</div>
               </div>
-              <i className="bi bi-clock" style={{ fontSize: 28, opacity: 0.6 }}></i>
+              <i aria-hidden="true" className="icono-ui icono-clock" style={{ fontSize: 28, opacity: 0.6 }}></i>
             </div>
           </div>
         </div>
@@ -1719,7 +1719,7 @@ function EstadoPedido({ perfil, irA, toast }) {
                 position: "relative", overflow: "hidden",
               }}
             >
-              <i className="bi bi-robot"></i>
+              <i aria-hidden="true" className="icono-ui icono-robot"></i>
               <button
                 onClick={() => toast("Abriendo vista ampliada...", "info")}
                 style={{
@@ -1728,7 +1728,7 @@ function EstadoPedido({ perfil, irA, toast }) {
                   cursor: "pointer", fontSize: 14,
                 }}
               >
-                <i className="bi bi-zoom-in"></i>
+                <i aria-hidden="true" className="icono-ui icono-zoom-in"></i>
               </button>
             </div>
 
@@ -1791,7 +1791,7 @@ function Configuracion({ perfil, avatarUrl, onGuardar, onAvatar, onCerrarSesion,
             <div className="cl-avatar-big" id="avatarBig">
               {avatarUrl ? <img src={avatarUrl} alt="" /> : iniciales(perfil.nombre)}
               <div className="cl-avatar-overlay" onClick={() => avatarInput.current?.click()}>
-                <i className="bi bi-camera"></i>
+                <i aria-hidden="true" className="icono-ui icono-camera"></i>
               </div>
             </div>
             <input
@@ -1805,7 +1805,7 @@ function Configuracion({ perfil, avatarUrl, onGuardar, onAvatar, onCerrarSesion,
               <div className="cl-perfil-big-nombre">{perfil.nombre}</div>
               <div className="cl-perfil-big-email">{perfil.email}</div>
               <div className="cl-perfil-big-badge">
-                <i className="bi bi-star-fill"></i> Cliente Premium
+                <i aria-hidden="true" className="icono-ui icono-star-fill"></i> Cliente Premium
               </div>
             </div>
           </div>
@@ -1831,7 +1831,7 @@ function Configuracion({ perfil, avatarUrl, onGuardar, onAvatar, onCerrarSesion,
               value={draft.empresa} onChange={setD("empresa")} />
           </div>
           <button className="cl-btn-p" onClick={() => onGuardar(draft)}>
-            <i className="bi bi-floppy"></i> Guardar Cambios
+            <i aria-hidden="true" className="icono-ui icono-floppy"></i> Guardar Cambios
           </button>
         </div>
 
@@ -1855,7 +1855,7 @@ function Configuracion({ perfil, avatarUrl, onGuardar, onAvatar, onCerrarSesion,
               className="cl-btn-o"
               onClick={() => toast("Contraseña actualizada correctamente", "success")}
             >
-              <i className="bi bi-shield-lock"></i> Cambiar Contraseña
+              <i aria-hidden="true" className="icono-ui icono-shield-lock"></i> Cambiar Contraseña
             </button>
           </div>
 
@@ -1883,7 +1883,7 @@ function Configuracion({ perfil, avatarUrl, onGuardar, onAvatar, onCerrarSesion,
             style={{ color: "#ef4444", borderColor: "#ef4444", justifyContent: "center" }}
             onClick={onCerrarSesion}
           >
-            <i className="bi bi-box-arrow-left"></i> Cerrar Sesión
+            <i aria-hidden="true" className="icono-ui icono-box-arrow-left"></i> Cerrar Sesión
           </button>
         </div>
       </div>
@@ -1937,7 +1937,7 @@ function ModalEvaluacion({ producto, id, onCerrar, toast }) {
     >
       <div className="cl-modal-box">
         <button className="cl-modal-close" onClick={onCerrar}>
-          <i className="bi bi-x"></i>
+          <i aria-hidden="true" className="icono-ui icono-x"></i>
         </button>
 
         <div className="cl-breadcrumb" style={{ marginBottom: 14 }}>
@@ -1966,7 +1966,7 @@ function ModalEvaluacion({ producto, id, onCerrar, toast }) {
               fontSize: 22, color: "#7c3aed", flexShrink: 0,
             }}
           >
-            <i className="bi bi-box"></i>
+            <i aria-hidden="true" className="icono-ui icono-box"></i>
           </div>
           <div>
             <div style={{ fontSize: 14, fontWeight: 700 }}>{producto}</div>
@@ -2007,7 +2007,7 @@ function ModalEvaluacion({ producto, id, onCerrar, toast }) {
           style={{ width: "100%", justifyContent: "center", padding: 13 }}
           onClick={enviar}
         >
-          <i className="bi bi-send"></i> Enviar Evaluación
+          <i aria-hidden="true" className="icono-ui icono-send"></i> Enviar Evaluación
         </button>
         <p style={{ fontSize: 11, color: "#9ca3af", textAlign: "center", marginTop: 10 }}>
           Al enviar, confirmas que esta es una opinión genuina basada en tu pedido.
@@ -2016,15 +2016,15 @@ function ModalEvaluacion({ producto, id, onCerrar, toast }) {
         <div className="cl-por-que-card" style={{ marginTop: 16 }}>
           <div className="cl-card-titulo" style={{ marginBottom: 12 }}>¿Por qué evaluarnos?</div>
           <div className="cl-por-que-item">
-            <i className="bi bi-check-circle-fill"></i>
+            <i aria-hidden="true" className="icono-ui icono-check-circle-fill"></i>
             Optimizamos la calibración de nuestras impresoras según tu feedback.
           </div>
           <div className="cl-por-que-item">
-            <i className="bi bi-check-circle-fill"></i>
+            <i aria-hidden="true" className="icono-ui icono-check-circle-fill"></i>
             Ajustamos las rutas de logística para reducir los tiempos de entrega.
           </div>
           <div className="cl-por-que-item">
-            <i className="bi bi-check-circle-fill"></i>
+            <i aria-hidden="true" className="icono-ui icono-check-circle-fill"></i>
             Recibe un cupón del 5% de descuento en tu próximo pedido al completar esta encuesta.
           </div>
         </div>
