@@ -173,6 +173,16 @@ const TOGGLES_INICIALES = [
   { titulo: "Alertas de entrega", sub: "Notificación al salir el pedido", on: true },
 ];
 
+function leerJSON(clave, inicial) {
+  try { return JSON.parse(localStorage.getItem(clave)) ?? inicial; }
+  catch { return inicial; }
+}
+
+function guardarJSON(clave, valor) {
+  try { localStorage.setItem(clave, JSON.stringify(valor)); return true; }
+  catch { return false; }
+}
+
 const PEDIDO_INICIAL = {
   nombre: "",
   material: "pla",
@@ -205,20 +215,16 @@ function useToasts() {
 }
 
 // Estado completo del flujo "Realizar pedido" (pasos 1-3)
-function usePedidoForm(usuario, toast) {
+function usePedidoForm(usuario, toast, guardarPedido) {
   const [paso, setPaso] = useState(1);
   const [pedido, setPedido] = useState(PEDIDO_INICIAL);
   const [archivo, setArchivo] = useState(null); // { nombre, tipo: "img" | "stl", url, mb }
-  const [envio, setEnvio] = useState({
-    nombre: usuario.nombre,
-    email: usuario.email,
-    direccion: "",
-    ciudad: "",
-    codigo: "",
-  });
-  const [metodo, setMetodo] = useState("tarjeta");
-  const [tarjeta, setTarjeta] = useState({ numero: "", venc: "", cvv: "" });
-  const [idPedido, setIdPedido] = useState("#SP-0045");
+  const [datosEnvio, setDatosEnvio] = useState({ direccion: "", ciudad: "", codigo: "" });
+  const envio = { nombre: usuario.nombre, email: usuario.email, ...datosEnvio };
+  const [metodoPago, setMetodoPago] = useState("transferencia");
+  const [banco, setBanco] = useState("Bancolombia");
+  const [tipoCuenta, setTipoCuenta] = useState("Ahorros");
+  const [idPedido, setIdPedido] = useState("");
 
   const setCampo = (campo, valor) => setPedido((p) => ({ ...p, [campo]: valor }));
 
@@ -288,11 +294,32 @@ function usePedidoForm(usuario, toast) {
     if (!envio.email.trim().includes("@")) return toast("Ingresa un correo válido", "error");
     if (!envio.direccion.trim()) return toast("Ingresa tu dirección de entrega", "error");
 
-    const id = "#SP-" + Math.floor(1000 + Math.random() * 9000);
+    const id = "#SP-" + Date.now().toString(36).toUpperCase();
+    const registro = {
+      id, nombre: pedido.nombre.trim(), material: materialTexto,
+      color: pedido.color, cantidad: Number(pedido.cantidad) || 1,
+      densidad: pedido.densidad, notas: pedido.notas.trim(),
+      archivo: archivo?.nombre ?? "", total, fecha: new Date().toISOString(),
+      envio: Object.fromEntries(Object.entries(envio).map(([clave, valor]) => [clave, valor.trim()])),
+      pago: metodoPago === "efectivo"
+        ? { metodo: "Efectivo contra entrega" }
+        : { metodo: "Transferencia", banco, tipoCuenta },
+    };
+    if (!guardarPedido(registro)) return;
     setIdPedido(id);
     setPaso(3);
     toast("¡Pedido confirmado! " + id, "success");
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const prepararPedido = () => {
+    if (paso !== 3) return;
+    if (archivo?.url) URL.revokeObjectURL(archivo.url);
+    setArchivo(null);
+    setDatosEnvio({ direccion: "", ciudad: "", codigo: "" });
+    setMetodoPago("transferencia");
+    setPedido(PEDIDO_INICIAL);
+    setPaso(1);
   };
 
   // Desde el catálogo (pedirProducto)
@@ -304,8 +331,8 @@ function usePedidoForm(usuario, toast) {
   return {
     paso, pedido, setCampo, setCampoPrecio, precio, iva, total, materialTexto,
     archivo, cargarArchivo, eliminarArchivo,
-    envio, setEnvio, metodo, setMetodo, tarjeta, setTarjeta,
-    idPedido, siguiente, anterior, finalizar, precargarProducto,
+    envio, setDatosEnvio, metodoPago, setMetodoPago, banco, setBanco, tipoCuenta, setTipoCuenta,
+    idPedido, siguiente, anterior, finalizar, precargarProducto, prepararPedido,
   };
 }
 
@@ -320,14 +347,28 @@ export default function ClientePortal() {
   const [busqueda, setBusqueda] = useState("");
   const [notifAbiertas, setNotifAbiertas] = useState(false);
   const [avatarUrl, setAvatarUrl] = useState(null);
-  const [perfil, setPerfil] = useState({
-    nombre: sesion?.nombre || "Juan Pérez",
-    email: sesion?.email || "juan@correo.com",
+  const clave = "ps3d_cliente_v1:" + (sesion?.email || "demo");
+  const [perfil, setPerfil] = useState(() => ({
+    nombre: sesion?.nombre || "Cliente", email: sesion?.email || "",
+    telefono: "", empresa: "", ...leerJSON(clave + ":perfil", {}),
+  }));
+  const [pedidos, setPedidos] = useState(() => {
+    const datos = leerJSON(clave + ":pedidos", []);
+    return Array.isArray(datos) ? datos : [];
   });
-  const [evalModal, setEvalModal] = useState(null); // { producto, id } | null
-
+  const [pedidoActivo, setPedidoActivo] = useState(null);
+  const [evalModal, setEvalModal] = useState(null);
   const { toasts, toast } = useToasts();
-  const form = usePedidoForm(perfil, toast);
+  const form = usePedidoForm(perfil, toast, (nuevo) => {
+    const lista = [nuevo, ...pedidos];
+    if (!guardarJSON(clave + ":pedidos", lista)) {
+      toast("No se pudo guardar el pedido en este navegador", "error");
+      return false;
+    }
+    setPedidos(lista);
+    setPedidoActivo(nuevo);
+    return true;
+  });
 
   // Verificar sesión (Auth.protegerRuta + chequeo de rol)
   useEffect(() => {
@@ -387,14 +428,15 @@ export default function ClientePortal() {
   if (!sesion || sesion.rol !== "Cliente") return null;
 
   const irA = (destino) => {
+    if (destino === "realizar") form.prepararPedido();
     setSeccion(destino);
     setBusqueda("");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const pedirProducto = (p) => {
-    form.precargarProducto(p.nombre, p.precio);
     irA("realizar");
+    form.precargarProducto(p.nombre, p.precio);
     toast("Producto añadido al formulario de pedido", "success");
   };
 
@@ -404,12 +446,12 @@ export default function ClientePortal() {
     setTimeout(() => { window.location.href = "index.html"; }, 1200);
   };
 
-  const guardarPerfil = ({ nombre, email }) => {
+  const guardarPerfil = ({ nombre, email, telefono, empresa }) => {
     if (!nombre.trim()) return toast("El nombre es obligatorio", "error");
     if (!email.trim().includes("@")) return toast("Ingresa un correo válido", "error");
-    sessionStorage.setItem("clienteNombre", nombre.trim());
-    sessionStorage.setItem("clienteEmail", email.trim());
-    setPerfil({ nombre: nombre.trim(), email: email.trim() });
+    const nuevo = { nombre: nombre.trim(), email: email.trim(), telefono: telefono.trim(), empresa: empresa.trim() };
+    if (!guardarJSON(clave + ":perfil", nuevo)) return toast("No se pudo guardar el perfil", "error");
+    setPerfil(nuevo);
     toast("Perfil actualizado correctamente", "success");
   };
 
@@ -424,7 +466,10 @@ export default function ClientePortal() {
     <button
       className={`cl-nav-item ${seccion === id ? "activo" : ""}`}
       id={`nav-${id}`}
-      onClick={() => irA(id)}
+      onClick={() => {
+        if (id === "estado") setPedidoActivo(null);
+        irA(id);
+      }}
     >
       <i className={`bi ${icono}`}></i> {children}
     </button>
@@ -516,7 +561,7 @@ export default function ClientePortal() {
       {/* CONTENIDO */}
       <main className="cl-main">
         {seccion === "dashboard" && (
-          <Dashboard primerNombre={primerNombre} irA={irA} toast={toast} />
+          <Dashboard primerNombre={primerNombre} irA={irA} toast={toast} ultimoPedido={pedidos[0]} />
         )}
         {seccion === "catalogo" && (
           <Catalogo busqueda={busqueda} irA={irA} pedirProducto={pedirProducto} toast={toast} />
@@ -524,13 +569,15 @@ export default function ClientePortal() {
         {seccion === "realizar" && <RealizarPedido form={form} toast={toast} irA={irA} />}
         {seccion === "pedidos" && (
           <MisPedidos
+            pedidos={pedidos}
+            onVer={(pedido) => { setPedidoActivo(pedido); irA("estado"); }}
             busqueda={busqueda}
             irA={irA}
             toast={toast}
             onEvaluar={(producto, id) => setEvalModal({ producto, id })}
           />
         )}
-        {seccion === "estado" && <EstadoPedido perfil={perfil} irA={irA} toast={toast} />}
+        {seccion === "estado" && (pedidoActivo || pedidos[0] ? <DetalleGuardado pedido={pedidoActivo || pedidos[0]} irA={irA} /> : <EstadoPedido perfil={perfil} irA={irA} toast={toast} />)}
         {seccion === "config" && (
           <Configuracion
             perfil={perfil}
@@ -642,7 +689,7 @@ function NotifPanel({ onCerrar, toast }) {
    SECCIÓN: DASHBOARD
 ═══════════════════════════════════════════════ */
 
-function Dashboard({ primerNombre, irA, toast }) {
+function Dashboard({ primerNombre, irA, toast, ultimoPedido }) {
   return (
     <section id="sec-dashboard">
       <div className="cl-sec-header">
@@ -656,7 +703,13 @@ function Dashboard({ primerNombre, irA, toast }) {
       </div>
 
       {/* Pedido en curso */}
-      <div className="cl-pedido-curso">
+      {ultimoPedido ? (
+        <div className="cl-card">
+          <div className="cl-card-titulo">Último pedido: {ultimoPedido.nombre}</div>
+          <p>{ultimoPedido.id} | Recibido | {fmtCOP(ultimoPedido.total)}</p>
+          <button className="cl-btn-o" onClick={() => irA("pedidos")}>Ver mis pedidos</button>
+        </div>
+      ) : <div className="cl-pedido-curso">
         <div className="cl-pedido-curso-tag">
           <div className="cl-pedido-curso-tag-dot"></div>
           Pedido en Curso
@@ -708,7 +761,7 @@ function Dashboard({ primerNombre, irA, toast }) {
             Ver detalles completos →
           </span>
         </div>
-      </div>
+      </div>}
 
       {/* Historial + cards laterales */}
       <div className="cl-grid-3-1" style={{ gap: 16 }}>
@@ -1102,9 +1155,6 @@ function Paso1({ form }) {
           <button className="btn-confirmar" onClick={form.siguiente}>
             Confirmar Pedido &nbsp;<i className="bi bi-arrow-right"></i>
           </button>
-          <div className="cl-seguro-txt">
-            <i className="bi bi-shield-lock-fill text-morado"></i> Pago seguro y entrega garantizada
-          </div>
         </div>
       </div>
     </div>
@@ -1112,172 +1162,81 @@ function Paso1({ form }) {
 }
 
 function Paso2({ form }) {
-  const { envio, setEnvio, metodo, setMetodo, tarjeta, setTarjeta, pedido, precio, iva, total, materialTexto } = form;
-
-  const setEnv = (campo) => (e) => setEnvio((v) => ({ ...v, [campo]: e.target.value }));
-
-  const formatearTarjeta = (valor) =>
-    valor.replace(/\D/g, "").slice(0, 16).replace(/(.{4})/g, "$1 ").trim();
-
-  const formatearVenc = (valor) => {
-    let v = valor.replace(/\D/g, "").slice(0, 4);
-    if (v.length >= 2) v = v.slice(0, 2) + "/" + v.slice(2);
-    return v;
+  const { envio, setDatosEnvio, metodoPago, setMetodoPago, banco, setBanco, tipoCuenta, setTipoCuenta, pedido, precio, iva, total, materialTexto } = form;
+  const cambiarEnvio = (campo) => (e) => {
+    const valor = e.target.value;
+    setDatosEnvio((actual) => ({ ...actual, [campo]: valor }));
   };
+  const campos = [
+    ["nombre", "Nombre completo", "text", "Tu nombre"],
+    ["email", "Correo electrónico", "email", "correo@ejemplo.com"],
+    ["direccion", "Dirección de entrega", "text", "Calle y número"],
+    ["ciudad", "Ciudad", "text", "Ciudad"],
+    ["codigo", "Código postal (opcional)", "text", "Código postal"],
+  ];
 
   return (
     <div id="paso2">
-      <div className="cl-grid-2" style={{ alignItems: "start", gap: 16 }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          {/* Envío */}
+      <div className="cl-grid-2" style={{ alignItems: "start" }}>
+        <div>
           <div className="cl-card">
-            <div className="cl-card-titulo">
-              <i className="bi bi-truck text-morado" style={{ marginRight: 8 }}></i>
-              Información de Envío
-            </div>
-            <div className="cl-grid-2" style={{ gap: 12 }}>
-              <div className="cl-form-group">
-                <label className="cl-form-label">Nombre Completo</label>
-                <input type="text" className="cl-form-input" placeholder="Juan Pérez"
-                  value={envio.nombre} onChange={setEnv("nombre")} />
+            <div className="cl-card-titulo">Datos de envío</div>
+            {campos.map(([campo, etiqueta, tipo, ejemplo]) => (
+              <div key={campo} className="cl-form-group">
+                <label className="cl-form-label" htmlFor={"envio-" + campo}>{etiqueta}</label>
+                <input id={"envio-" + campo} className="cl-form-input" type={tipo} placeholder={ejemplo}
+                  value={envio[campo]} onChange={cambiarEnvio(campo)} />
               </div>
-              <div className="cl-form-group">
-                <label className="cl-form-label">Correo Electrónico</label>
-                <input type="email" className="cl-form-input" placeholder="juan@ejemplo.com"
-                  value={envio.email} onChange={setEnv("email")} />
-              </div>
-            </div>
-            <div className="cl-form-group">
-              <label className="cl-form-label">Dirección de Entrega</label>
-              <input type="text" className="cl-form-input" placeholder="Calle Principal #123, Bogotá"
-                value={envio.direccion} onChange={setEnv("direccion")} />
-            </div>
-            <div className="cl-grid-2" style={{ gap: 12 }}>
-              <div className="cl-form-group">
-                <label className="cl-form-label">Ciudad</label>
-                <input type="text" className="cl-form-input" placeholder="Bogotá"
-                  value={envio.ciudad} onChange={setEnv("ciudad")} />
-              </div>
-              <div className="cl-form-group">
-                <label className="cl-form-label">Código Postal</label>
-                <input type="text" className="cl-form-input" placeholder="110111"
-                  value={envio.codigo} onChange={setEnv("codigo")} />
-              </div>
-            </div>
+            ))}
           </div>
-
-          {/* Pago */}
-          <div className="cl-card">
-            <div className="cl-card-titulo">
-              <i className="bi bi-credit-card text-morado" style={{ marginRight: 8 }}></i>
-              Método de Pago
+          <div className="cl-card" style={{ marginTop: 16 }}>
+            <div className="cl-card-titulo"><i className="bi bi-bank text-morado"></i> Método de pago</div>
+            <div className="cl-metodo-pago" role="group" aria-label="Método de pago" style={{ flexWrap: "wrap" }}>
+              <button type="button" className={`cl-metodo-btn ${metodoPago === "transferencia" ? "activo" : ""}`}
+                aria-pressed={metodoPago === "transferencia"} onClick={() => setMetodoPago("transferencia")} style={{ textAlign: "left" }}>
+                <i className="bi bi-bank text-morado" aria-hidden="true"></i>
+                <span><span className="cl-metodo-nombre d-block">Transferencia</span><span className="cl-metodo-sub d-block">PSE / Banco</span></span>
+                <span className="cl-radio" aria-hidden="true"></span>
+              </button>
+              <button type="button" className={`cl-metodo-btn ${metodoPago === "efectivo" ? "activo" : ""}`}
+                aria-pressed={metodoPago === "efectivo"} onClick={() => setMetodoPago("efectivo")} style={{ textAlign: "left" }}>
+                <i className="bi bi-cash-stack text-morado" aria-hidden="true"></i>
+                <span><span className="cl-metodo-nombre d-block">Efectivo</span><span className="cl-metodo-sub d-block">Pago contra entrega</span></span>
+                <span className="cl-radio" aria-hidden="true"></span>
+              </button>
             </div>
-
-            <div className="cl-metodo-pago">
-              <div
-                className={`cl-metodo-btn ${metodo === "tarjeta" ? "activo" : ""}`}
-                onClick={() => setMetodo("tarjeta")}
-              >
-                <i className="bi bi-credit-card" style={{ fontSize: 22, color: "#5b21b6" }}></i>
-                <div>
-                  <div className="cl-metodo-nombre">Tarjeta Débito/Crédito</div>
-                  <div className="cl-metodo-sub">Visa, Mastercard, AMEX</div>
-                </div>
-                <div className="cl-radio"></div>
+            {metodoPago === "transferencia" ? (
+              <>
+              <div className="cl-form-group">
+                <label className="cl-form-label" htmlFor="banco">Banco</label>
+                <select id="banco" className="cl-form-select" value={banco} onChange={(e) => setBanco(e.target.value)}>
+                  <option>Bancolombia</option>
+                  <option>Davivienda</option>
+                  <option>BBVA Colombia</option>
+                  <option>Banco de Bogotá</option>
+                  <option>Nequi / PSE</option>
+                </select>
               </div>
-              <div
-                className={`cl-metodo-btn ${metodo === "transferencia" ? "activo" : ""}`}
-                onClick={() => setMetodo("transferencia")}
-              >
-                <i className="bi bi-bank" style={{ fontSize: 22, color: "#6b7280" }}></i>
-                <div>
-                  <div className="cl-metodo-nombre">Transferencia</div>
-                  <div className="cl-metodo-sub">PSE / Banco</div>
-                </div>
-                <div className="cl-radio"></div>
+              <div className="cl-form-group">
+                <label className="cl-form-label" htmlFor="tipoCuenta">Tipo de cuenta</label>
+                <select id="tipoCuenta" className="cl-form-select" value={tipoCuenta} onChange={(e) => setTipoCuenta(e.target.value)}>
+                  <option>Ahorros</option>
+                  <option>Corriente</option>
+                </select>
               </div>
-            </div>
-
-            {metodo === "tarjeta" ? (
-              <div>
-                <div className="cl-form-group">
-                  <label className="cl-form-label">Número de Tarjeta</label>
-                  <div style={{ position: "relative" }}>
-                    <i
-                      className="bi bi-credit-card"
-                      style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: "#9ca3af" }}
-                    ></i>
-                    <input
-                      type="text"
-                      className="cl-form-input"
-                      placeholder="0000 0000 0000 0000"
-                      maxLength={19}
-                      style={{ paddingLeft: 38 }}
-                      value={tarjeta.numero}
-                      onChange={(e) => setTarjeta((t) => ({ ...t, numero: formatearTarjeta(e.target.value) }))}
-                    />
-                  </div>
-                </div>
-                <div className="cl-grid-2" style={{ gap: 12 }}>
-                  <div className="cl-form-group">
-                    <label className="cl-form-label">Vencimiento</label>
-                    <input
-                      type="text"
-                      className="cl-form-input"
-                      placeholder="MM/YY"
-                      maxLength={5}
-                      value={tarjeta.venc}
-                      onChange={(e) => setTarjeta((t) => ({ ...t, venc: formatearVenc(e.target.value) }))}
-                    />
-                  </div>
-                  <div className="cl-form-group">
-                    <label className="cl-form-label">CVV</label>
-                    <input
-                      type="text"
-                      className="cl-form-input"
-                      placeholder="123"
-                      maxLength={4}
-                      value={tarjeta.cvv}
-                      onChange={(e) => setTarjeta((t) => ({ ...t, cvv: e.target.value.replace(/\D/g, "") }))}
-                    />
-                  </div>
-                </div>
-              </div>
+              </>
             ) : (
-              <div>
-                <div className="cl-form-group">
-                  <label className="cl-form-label">Banco</label>
-                  <select className="cl-form-select">
-                    <option>Bancolombia</option>
-                    <option>Davivienda</option>
-                    <option>BBVA Colombia</option>
-                    <option>Banco de Bogotá</option>
-                    <option>Nequi / PSE</option>
-                  </select>
-                </div>
-                <div className="cl-form-group">
-                  <label className="cl-form-label">Tipo de Cuenta</label>
-                  <select className="cl-form-select">
-                    <option>Ahorros</option>
-                    <option>Corriente</option>
-                  </select>
-                </div>
-              </div>
+              <p>Pagas en efectivo cuando recibas tu pedido.</p>
             )}
+            <p className="alert alert-warning mb-0">
+              <strong>Pedidos personalizados:</strong> se solicitará un abono antes de iniciar la producción.
+            </p>
           </div>
-
-          <div style={{ display: "flex", gap: 10 }}>
-            <button className="cl-btn-o" onClick={form.anterior}>
-              <i className="bi bi-arrow-left"></i> Anterior
-            </button>
-            <button className="btn-confirmar" style={{ flex: 1 }} onClick={form.finalizar}>
-              <i className="bi bi-check-circle"></i> Finalizar Pedido →
-            </button>
+          <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
+            <button className="cl-btn-o" onClick={form.anterior}>Anterior</button>
+            <button className="btn-confirmar" style={{ flex: 1 }} onClick={form.finalizar}>Finalizar pedido</button>
           </div>
-          <div className="cl-seguro-txt">
-            <i className="bi bi-shield-lock-fill text-morado"></i> Secure SSL &nbsp;·&nbsp;
-            <i className="bi bi-credit-card-2-back text-morado"></i> PCI Compliant
-          </div>
+          <div className="cl-seguro-txt">Este prototipo no cobra ni realiza transferencias.</div>
         </div>
 
         {/* Resumen */}
@@ -1290,7 +1249,8 @@ function Paso2({ form }) {
             </div>
             <div>
               <div className="cl-resumen-nombre">{pedido.nombre || "Mi Pedido 3D"}</div>
-              <div className="cl-resumen-mat">{materialTexto}</div>
+              <div className="cl-resumen-mat">{materialTexto} | {pedido.color} | {pedido.cantidad} unidad(es)</div>
+              {pedido.notas && <div className="cl-resumen-mat">{pedido.notas}</div>}
             </div>
             <div className="cl-resumen-precio">{fmtCOP(precio)}</div>
           </div>
@@ -1345,7 +1305,7 @@ function Paso3({ idPedido, irA }) {
           Tu pedido <strong className="text-morado">{idPedido}</strong> ha sido recibido exitosamente.
         </p>
         <p style={{ fontSize: 14, color: "#9ca3af", marginBottom: 30 }}>
-          Recibirás actualizaciones por correo en cada etapa del proceso.
+          Puedes consultar el pedido en este navegador.
         </p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
           <button className="cl-btn-p" onClick={() => irA("estado")}>
@@ -1384,15 +1344,26 @@ function Tracker({ pasos, activo }) {
   );
 }
 
-function MisPedidos({ busqueda, irA, toast, onEvaluar }) {
+function MisPedidos({ busqueda, irA, toast, onEvaluar, pedidos, onVer }) {
   const [pagina, setPagina] = useState(1);
+  const termino = busqueda.toLowerCase().trim();
+  const registrados = pedidos.filter((p) =>
+    [p.id, p.nombre, p.material].some((v) => v.toLowerCase().includes(termino)),
+  );
 
-  const filas = useMemo(() => {
-    const term = busqueda.toLowerCase().trim();
-    return HISTORIAL_PEDIDOS.filter(
-      (p) => !term || Object.values(p).join(" ").toLowerCase().includes(term),
-    );
-  }, [busqueda]);
+  const soloEjemplos = pedidos.length === 0;
+  const filas = soloEjemplos
+    ? HISTORIAL_PEDIDOS.filter((p) => !termino || Object.values(p).join(" ").toLowerCase().includes(termino))
+    : registrados.map((p) => ({
+        ...p, guardado: p, producto: p.nombre,
+        fecha: new Date(p.fecha).toLocaleDateString("es-CO"),
+        precio: fmtCOP(p.total), estado: "recibido", etiqueta: "Recibido",
+      }));
+  const porPagina = 8;
+  const totalPaginas = Math.max(1, Math.ceil(filas.length / porPagina));
+  const paginaActual = Math.min(pagina, totalPaginas);
+  const desde = (paginaActual - 1) * porPagina;
+  const visibles = filas.slice(desde, desde + porPagina);
 
   return (
     <section id="sec-pedidos">
@@ -1408,7 +1379,15 @@ function MisPedidos({ busqueda, irA, toast, onEvaluar }) {
       <h2 style={{ fontSize: 14, fontWeight: 700, color: "#374151", marginBottom: 12 }}>Pedidos Activos</h2>
 
       <div className="cl-grid-2" style={{ marginBottom: 24 }}>
-        {PEDIDOS_ACTIVOS.map((p) => (
+        {registrados.filter((p) => p.id === pedidos[0]?.id).map((p) => (
+          <div key={p.id} className="cl-pedido-activo-card">
+            <div className="cl-pedido-activo-nombre">{p.nombre}</div>
+            <p>{p.id} | {p.material} | {fmtCOP(p.total)}</p>
+            <span className="cl-badge recibido">Recibido</span>{" "}
+            <button className="cl-btn-o" onClick={() => onVer(p)}>Ver detalles</button>
+          </div>
+        ))}
+        {pedidos.length === 0 && PEDIDOS_ACTIVOS.map((p) => (
           <div key={p.id} className="cl-pedido-activo-card">
             <div className="cl-pedido-activo-header">
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -1439,10 +1418,11 @@ function MisPedidos({ busqueda, irA, toast, onEvaluar }) {
 
       <div className="cl-card">
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-          <div className="cl-card-titulo">Historial de Pedidos</div>
+          <h2 className="cl-card-titulo" id="titulo-historial">Historial de pedidos</h2>
         </div>
 
-        <table className="cl-tabla">
+        {soloEjemplos && <p className="cl-card-sub">Aún no tienes pedidos guardados. Estas filas son ejemplos.</p>}
+        <table className="cl-tabla" aria-labelledby="titulo-historial">
           <thead>
             <tr>
               <th>Pedido ID</th>
@@ -1455,7 +1435,8 @@ function MisPedidos({ busqueda, irA, toast, onEvaluar }) {
             </tr>
           </thead>
           <tbody>
-            {filas.map((p) => (
+            {visibles.length === 0 && <tr><td colSpan={7}>No se encontraron pedidos.</td></tr>}
+            {visibles.map((p) => (
               <tr key={p.id}>
                 <td className="fw-700">{p.id}</td>
                 <td>{p.fecha}</td>
@@ -1464,7 +1445,11 @@ function MisPedidos({ busqueda, irA, toast, onEvaluar }) {
                 <td className="fw-700">{p.precio}</td>
                 <td><span className={`cl-badge ${p.estado}`}>{p.etiqueta}</span></td>
                 <td>
-                  {p.estado === "entregado" ? (
+                  {p.guardado ? (
+                    <button type="button" className="cl-tabla-accion" onClick={() => onVer(p.guardado)}>
+                      Ver detalles
+                    </button>
+                  ) : p.estado === "entregado" ? (
                     <button className="cl-tabla-accion" onClick={() => onEvaluar(p.producto, p.id)}>
                       <i className="bi bi-star"></i> Evaluar
                     </button>
@@ -1480,20 +1465,16 @@ function MisPedidos({ busqueda, irA, toast, onEvaluar }) {
         </table>
 
         <div className="cl-tabla-footer">
-          <span>Mostrando 1–{filas.length} de 24 pedidos</span>
-          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <button className="cl-btn-pag">‹</button>
-            {[1, 2].map((n) => (
-              <button
-                key={n}
-                className={`cl-btn-pag ${pagina === n ? "activo" : ""}`}
-                onClick={() => setPagina(n)}
-              >
-                {n}
-              </button>
-            ))}
-            <button className="cl-btn-pag">›</button>
-          </div>
+          <span>{filas.length ? `Mostrando ${desde + 1} a ${desde + visibles.length} de ${filas.length}` : "0 pedidos"}</span>
+          {totalPaginas > 1 && (
+            <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <button type="button" className="cl-btn-pag" disabled={paginaActual <= 1}
+                aria-label="Página anterior" onClick={() => setPagina(paginaActual - 1)}>&lt;</button>
+              <span>Página {paginaActual} de {totalPaginas}</span>
+              <button type="button" className="cl-btn-pag" disabled={paginaActual >= totalPaginas}
+                aria-label="Página siguiente" onClick={() => setPagina(paginaActual + 1)}>&gt;</button>
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -1521,6 +1502,39 @@ const etiquetaMini = {
   fontSize: 10, fontWeight: 700, textTransform: "uppercase",
   letterSpacing: 1, color: "#9ca3af", marginBottom: 4,
 };
+
+function DetalleGuardado({ pedido, irA }) {
+  const { envio, pago } = pedido;
+  return (
+    <section id="sec-estado">
+      <div className="cl-sec-header">
+        <div>
+          <h1 className="cl-sec-titulo">{pedido.nombre}</h1>
+          <p className="cl-sec-sub">{pedido.id} | {new Date(pedido.fecha).toLocaleDateString("es-CO")}</p>
+        </div>
+        <span className="cl-badge recibido">Recibido</span>
+      </div>
+      <div className="cl-grid-2">
+        <div className="cl-card">
+          <div className="cl-card-titulo">Datos del proyecto</div>
+          <p>{pedido.material} | {pedido.color} | {pedido.cantidad} unidad(es)</p>
+          <p>Densidad: {pedido.densidad}%</p>
+          {pedido.notas && <p>Notas: {pedido.notas}</p>}
+          {pedido.archivo && <p>Archivo de referencia: {pedido.archivo}</p>}
+          <strong>Total: {fmtCOP(pedido.total)}</strong>
+        </div>
+        <div className="cl-card">
+          <div className="cl-card-titulo">Envío y método de pago</div>
+          <p>{envio.nombre} | {envio.email}</p>
+          <p>{[envio.direccion, envio.ciudad, envio.codigo].filter(Boolean).join(", ")}</p>
+          <p>{[pago.metodo, pago.banco, pago.tipoCuenta].filter(Boolean).join(" | ")}</p>
+          <p>Pedido local de prueba. No se ha realizado ningún cobro.</p>
+        </div>
+      </div>
+      <button className="cl-btn-o" style={{ marginTop: 16 }} onClick={() => irA("pedidos")}>Volver a Mis Pedidos</button>
+    </section>
+  );
+}
 
 function EstadoPedido({ perfil, irA, toast }) {
   return (
@@ -1587,21 +1601,10 @@ function EstadoPedido({ perfil, irA, toast }) {
             </div>
             <div className="cl-detalle-card">
               <div className="cl-detalle-titulo">
-                <i className="bi bi-credit-card text-morado"></i> Método de Pago
+                <i className="bi bi-bank text-morado"></i> Método de Pago
               </div>
               <div className="cl-detalle-fila">
-                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                  <div
-                    style={{
-                      background: "#1a1f71", color: "white", borderRadius: 4,
-                      padding: "2px 7px", fontSize: 11, fontWeight: 800,
-                    }}
-                  >
-                    VISA
-                  </div>
-                  Tarjeta Crédito **** 4242
-                </div>
-                Pagado el 12/10/2024
+                Método no registrado (pedido de ejemplo)
               </div>
             </div>
             <div className="cl-detalle-card">
@@ -1656,7 +1659,7 @@ function EstadoPedido({ perfil, irA, toast }) {
                 <div style={{ fontSize: 12, color: "#9ca3af", marginTop: 3 }}>Referencia: ENG-2024-X1</div>
               </div>
               <div style={{ textAlign: "right" }}>
-                <div style={{ fontSize: 20, fontWeight: 900, color: "#5b21b6" }}>$50.000</div>
+                <div style={{ fontSize: 20, fontWeight: 900, color: "#5b21b6" }}>$45.000</div>
                 <div style={{ fontSize: 10.5, color: "#9ca3af" }}>IVA Incluido</div>
               </div>
             </div>
@@ -1685,7 +1688,7 @@ function EstadoPedido({ perfil, irA, toast }) {
 ═══════════════════════════════════════════════ */
 
 function Configuracion({ perfil, avatarUrl, onGuardar, onAvatar, onCerrarSesion, toast }) {
-  const [draft, setDraft] = useState({ nombre: perfil.nombre, email: perfil.email, telefono: "", empresa: "" });
+  const [draft, setDraft] = useState({ ...perfil });
   const [toggles, setToggles] = useState(TOGGLES_INICIALES);
   const avatarInput = useRef(null);
 
