@@ -20,7 +20,8 @@ const options = [
  * @param {() => void} props.onToggle Alterna el menú contraído.
  * @param {() => void} props.onNewJob Abre el formulario global de trabajo.
  * @param {() => void} props.onHelp Abre el centro de ayuda.
- * @param {() => void} props.onLogout Solicita el cierre de sesión de demostración.
+ * @param {() => void} props.onLogout Abre la confirmación de cierre de sesión.
+ * @param {boolean} [props.logoutDisabled=false] Deshabilita la acción sin login conectado.
  * @param {() => void} props.onNavigate Cierra el menú móvil tras navegar.
  */
 export default function Sidebar({
@@ -29,6 +30,7 @@ export default function Sidebar({
   onNewJob,
   onHelp,
   onLogout,
+  logoutDisabled = false,
   onNavigate,
 }) {
   return (
@@ -93,7 +95,8 @@ export default function Sidebar({
             type="button"
             className="sidebar-link logout"
             onClick={onLogout}
-            title="Cerrar sesión"
+            disabled={logoutDisabled}
+            title={logoutDisabled ? "Disponible al conectar el login" : "Cerrar sesión"}
           >
             <Icon name="box-arrow-left" />
             <span className="nav-label">Cerrar Sesión</span>

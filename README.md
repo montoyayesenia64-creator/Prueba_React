@@ -33,7 +33,19 @@ Los estilos de base están en `src/styles/native.css` y los iconos SVG locales e
 | Usuarios | `/#/usuarios` | Añadir y editar usuarios, roles, estado, búsqueda, pestañas de operadores/clientes y preferencias de seguridad. El administrador principal conserva su rol y estado. |
 | Configuración | `/#/configuracion` | Moneda/símbolo, formato regional, zona horaria, modo mantenimiento con vista de visitante y limpieza de cachés temporales de PrintSmart. |
 
-La barra superior permite buscar dentro del módulo, consultar notificaciones, historial y perfil. El menú se puede contraer en escritorio y abrir como panel en móvil. El botón **Nuevo Trabajo de Impresión** abre un formulario desde cualquier pantalla. Cerrar sesión muestra la entrada a la demostración y conserva los registros.
+La barra superior permite buscar dentro del módulo, consultar notificaciones, historial y perfil. El menú se puede contraer en escritorio y abrir como panel en móvil. El botón **Nuevo Trabajo de Impresión** abre un formulario desde cualquier pantalla. El panel abre directamente, sin una pantalla de entrada de demostración. **Cerrar sesión** permanece deshabilitado hasta conectar el login.
+
+## Preparación para conectar el login
+
+`Administrador` admite dos propiedades opcionales: `user` y `onLogout`. Cuando exista la capa de autenticación, se conectará desde `App.jsx` o desde una ruta protegida:
+
+```jsx
+<Administrador user={session.user} onLogout={logout} />
+```
+
+`user` debe aportar `name`, `email` y `role`; se mostrará en la barra y en el perfil. `logout` puede ser asíncrona: debe cerrar la sesión real y gestionar la redirección al login desde la capa de autenticación. El panel muestra una confirmación, evita repetir la acción mientras espera y permite reintentar si la función falla.
+
+Por ahora no se crean credenciales ni una sesión simulada. Si no se reciben estas propiedades, se usa el perfil visual existente y se entra directamente al dashboard. El indicador antiguo `printsmart.signedout` ya no se lee ni se escribe, por lo que no puede bloquear el acceso. Los datos del inventario y pedidos se conservan. Al conectar el login también habrá que proteger las rutas y validar la sesión con el backend.
 
 ## Recorrido de uso
 
@@ -46,7 +58,7 @@ La barra superior permite buscar dentro del módulo, consultar notificaciones, h
 
 ## Datos y alcance
 
-- Los registros se guardan con claves `printsmart.*.v1` en `localStorage`. La sesión de demostración usa `sessionStorage`. No se necesita configurar un `.env`.
+- Los registros se guardan con claves `printsmart.*.v1` en `localStorage`. El panel no almacena una sesión de acceso en `sessionStorage`; esa responsabilidad queda para el futuro login. No se necesita configurar un `.env`.
 - Los datos pertenecen a **ese navegador y origen**; `localhost` y `127.0.0.1`, o puertos diferentes, tienen almacenamientos distintos. No se sincronizan entre dispositivos ni pestañas abiertas.
 - Las capturas contienen cifras agregadas e históricas. Se conservaron como datos de demostración cuando no dependen de los registros visibles: telemetría, variaciones porcentuales, ROI, eficiencia, consumo proyectado y capacidad del servidor. El inventario, las alertas, el estado de pedidos y los totales de informes sí se calculan desde sus registros. Los valores pueden diferir de las capturas para conservar coherencia con los datos.
 - El dashboard parte de un agregado histórico de ingresos, 25 trabajos previos y stock base. Incorpora los pedidos completados y variaciones de inventario de esta demostración. El selector de días escala la serie de ejemplo proporcionalmente; no consulta una API histórica.

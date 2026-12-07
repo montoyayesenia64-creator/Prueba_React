@@ -1,7 +1,7 @@
 /**
  * @file Layout del panel: barra lateral/superior, rutas y diálogos de alcance global.
- * Coordina la sesión de demostración y la vista previa de mantenimiento.
- * No verifica credenciales ni aplica permisos reales de administrador.
+ * Recibe el usuario y el cierre de sesión desde la futura integración del login.
+ * Mientras no se conecte, abre el panel sin simular una sesión autenticada.
  */
 import { useState } from "react";
 import {
@@ -26,17 +26,15 @@ import Usuarios from "./Usuarios";
 import Configuracion from "./Configuracion";
 import "./Administrador.css";
 
-/** Lee el cierre explícito de esta pestaña; por defecto la demostración abre iniciada. */
-function readSession() {
-  try {
-    return sessionStorage.getItem("printsmart.signedout") !== "true";
-  } catch {
-    return true;
-  }
-}
-
-/** Contenedor que distribuye búsqueda, preferencias y eventos a las siete páginas. */
-export default function Administrador() {
+/**
+ * Contenedor que distribuye búsqueda, preferencias y eventos a las siete páginas.
+ * @param {object} props Puntos de conexión con el login, todavía opcionales.
+ * @param {{name: string, email: string, role: string}} [props.user] Usuario del login.
+ * @param {() => (void | Promise<void>)} [props.onLogout] Debe cerrar la sesión real
+ * y redirigir al login desde la capa de autenticación. Si falta, la acción se deshabilita.
+ * La protección de rutas y la validación de sesión pertenecen a esa integración.
+ */
+export default function Administrador({ user: authenticatedUser, onLogout }) {
   const { activity, users, settings, notify } = useAppData();
   const location = useLocation();
   const navigate = useNavigate();
@@ -48,63 +46,36 @@ export default function Administrador() {
   const [mobileOpen, setMobileOpen] = useState(false);
   // Una única clave (newJob, help, history, etc.) selecciona el diálogo global abierto.
   const [modal, setModal] = useState(null);
-  const [signedIn, setSignedIn] = useState(readSession);
+  const [loggingOut, setLoggingOut] = useState(false);
   // Solo sirve para visualizar mantenimiento como visitante, no como rol autenticado.
   const [previewRole, setPreviewRole] = useState("Admin");
-  const user = users.find((item) => item.id === "USR-001") || {
-    name: "Camilo Zambrano",
-    email: "camilo@printsmart3d.com",
-    role: "Admin",
-  };
+  // Sin login conectado, se conserva el perfil visual del panel; no es una sesión.
+  const user = authenticatedUser ||
+    users.find((item) => item.id === "USR-001") || {
+      name: "Camilo Zambrano",
+      email: "camilo@printsmart3d.com",
+      role: "Admin",
+    };
   /** Navega desde un diálogo y lo cierra para dejar visible la pantalla de destino. */
   const openSection = (path) => {
     navigate(path);
     setModal(null);
   };
-  /** Restaura la demostración como administrador y vuelve al dashboard. */
-  const signIn = () => {
+  const canLogout = typeof onLogout === "function";
+  /** Delega el cierre real al login y mantiene el diálogo abierto si ocurre un error. */
+  const handleLogout = async () => {
+    if (!canLogout || loggingOut) return;
+    setLoggingOut(true);
     try {
-      sessionStorage.removeItem("printsmart.signedout");
+      await onLogout();
+      setModal(null);
     } catch {
-      /* La sesión continúa en memoria. */
+      notify("No se pudo cerrar la sesión. Inténtalo de nuevo.", "warning");
+    } finally {
+      setLoggingOut(false);
     }
-    setSignedIn(true);
-    setPreviewRole("Admin");
-    navigate("/dashboard");
   };
-  /** Cierra solo la sesión de esta pestaña; los registros de localStorage se conservan. */
-  const signOut = () => {
-    try {
-      sessionStorage.setItem("printsmart.signedout", "true");
-    } catch {
-      /* La sesión continúa en memoria. */
-    }
-    setSignedIn(false);
-    setModal(null);
-  };
-  // Estas vistas sustituyen al panel completo antes de renderizar menú y rutas.
-  if (!signedIn)
-    return (
-      <div className="session-screen">
-        <section className="surface session-card">
-          <span className="brand-symbol large">
-            <Icon name="printer" />
-          </span>
-          <h1>PrintSmart 3D</h1>
-          <p className="muted">Gestión inteligente de impresión 3D</p>
-          <p>
-            La sesión de demostración está cerrada. Tus datos siguen guardados
-            en este navegador.
-          </p>
-          <Button className="w-100" icon="box-arrow-in-right" onClick={signIn}>
-            Entrar a la demostración
-          </Button>
-          <small className="field-help">
-            Entorno local de demostración, sin credenciales de acceso.
-          </small>
-        </section>
-      </div>
-    );
+  // Solo la vista previa de mantenimiento puede sustituir al panel en este módulo.
   if (settings.maintenance && previewRole !== "Admin")
     return (
       <div className="session-screen">
@@ -146,6 +117,7 @@ export default function Administrador() {
         onNewJob={() => setModal("newJob")}
         onHelp={() => setModal("help")}
         onLogout={() => setModal("logout")}
+        logoutDisabled={!canLogout}
       />
       <div className="admin-main">
         <Topbar
@@ -197,8 +169,7 @@ export default function Administrador() {
           </Routes>
           <footer className="content-footer">
             <span>
-              PrintSmart 3D <span className="footer-divider">/</span> Entorno de
-              demostración · Datos locales
+              PrintSmart 3D <span className="footer-divider">/</span> Panel de gestión
             </span>
             <span>
               {new Intl.DateTimeFormat(settings.language, {
@@ -271,10 +242,17 @@ export default function Administrador() {
       {modal === "profile" && (
         <Modal title="Mi perfil" onClose={() => setModal(null)}>
           <div className="profile-modal">
-            <span className="avatar">CZ</span>
+            <span className="avatar">
+              {user.name
+                .split(" ")
+                .map((word) => word[0])
+                .slice(0, 2)
+                .join("")
+                .toUpperCase()}
+            </span>
             <h3>{user.name}</h3>
             <p className="muted">{user.email}</p>
-            <span className="status-badge purple">Administrador</span>
+            <span className="status-badge purple">{user.role}</span>
           </div>
           <Button
             className="w-100 mt-4"
@@ -286,24 +264,30 @@ export default function Administrador() {
           </Button>
         </Modal>
       )}
-      {modal === "logout" && (
-        <Modal title="Cerrar sesión" onClose={() => setModal(null)}>
+      {modal === "logout" && canLogout && (
+        <Modal
+          title="Cerrar sesión"
+          onClose={() => {
+            if (!loggingOut) setModal(null);
+          }}
+        >
           <p>
-            Vas a cerrar la sesión de demostración. Los pedidos, materiales y
-            preferencias permanecerán guardados.
+            ¿Deseas cerrar tu sesión y salir del panel?
           </p>
           <div className="dialog-actions">
-            <Button variant="outline-secondary" onClick={() => setModal(null)}>
+            <Button
+              variant="outline-secondary"
+              disabled={loggingOut}
+              onClick={() => setModal(null)}
+            >
               Cancelar
             </Button>
             <Button
               icon="box-arrow-left"
-              onClick={() => {
-                signOut();
-                notify("Sesión de demostración cerrada.");
-              }}
+              disabled={loggingOut}
+              onClick={handleLogout}
             >
-              Cerrar sesión
+              {loggingOut ? "Cerrando sesión..." : "Cerrar sesión"}
             </Button>
           </div>
         </Modal>
