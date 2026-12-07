@@ -8,23 +8,19 @@
     width: 100%;
     min-height: 75px;
 
-    /* Color de fondo */
     background-color: #0D0816;
 
-    /* Organiza logo, menú y botones */
     display: flex;
     align-items: center;
+    justify-content: space-between;
 
-    /* Separación entre logo y menú */
-    gap: 45px;
+    gap: 30px;
 
-    /* Más espacio a la izquierda que a la derecha */
-    padding: 10px 5% 10px 15%;
+    /* Espacios a los lados */
+    padding: 12px 7%;
 
-    /* Mantiene las medidas correctas */
     box-sizing: border-box;
 
-    /* Línea morada inferior */
     border-bottom: 1px solid #543474;
 }
 
@@ -33,38 +29,37 @@
    LOGO Y NOMBRE DE LA EMPRESA
 ========================================== */
 
-/* Contenedor del logo */
-.logo {
+.navbar .logo {
     display: flex;
     align-items: center;
     gap: 10px;
 
-    /* Evita que se reduzca */
     flex-shrink: 0;
+
+    /* Quita el subrayado del enlace */
+    text-decoration: none;
 }
 
 /* Imagen del logo */
-.imagen-logo {
+.navbar .imagen-logo {
     width: 48px;
     height: 48px;
 
-    /* Mantiene la proporción */
     object-fit: contain;
 }
 
 /* Nombre de la empresa */
-.logo h2 {
+.navbar .logo h2 {
     color: #C9A7F5;
     font-size: 21px;
     font-weight: 700;
     margin: 0;
 
-    /* Mantiene el nombre en una línea */
     white-space: nowrap;
 }
 
 /* Color morado de 3D */
-.logo span {
+.navbar .logo span {
     color: #A855F7;
 }
 
@@ -73,37 +68,40 @@
    MENÚ DE NAVEGACIÓN
 ========================================== */
 
-/* Organiza los enlaces */
-.menu {
+.navbar .menu {
     display: flex;
     align-items: center;
 
-    /* Quita los puntos de la lista */
     list-style: none;
 
-    /* Separación entre enlaces */
     gap: 25px;
 
     margin: 0;
     padding: 0;
 }
 
-/* Estilos de los enlaces */
-.menu a {
-    color: #C5A7E8;
-    text-decoration: none;
+/* Botones de navegación */
+.navbar .menu button {
+    background: transparent;
+    border: none;
 
+    color: #C5A7E8;
+
+    font-family: inherit;
     font-size: 16px;
     font-weight: 500;
 
-    /* Evita que se divida el texto */
+    padding: 5px 0;
+
     white-space: nowrap;
+
+    cursor: pointer;
 
     transition: color 0.3s;
 }
 
 /* Efecto al pasar el mouse */
-.menu a:hover {
+.navbar .menu button:hover {
     color: white;
 }
 
@@ -112,27 +110,24 @@
    BOTONES DE ACCESO
 ========================================== */
 
-/* Contenedor de los botones */
-.botones-navbar {
+.navbar .botones-navbar {
     display: flex;
     align-items: center;
 
-    /* Espacio entre los botones */
     gap: 15px;
 
-    /* Envía los botones hacia la derecha */
     margin-left: auto;
 
-    /* Evita que se compriman */
     flex-shrink: 0;
 }
 
 /* Estilos compartidos */
-.btn-login,
-.btn-registro {
+.navbar .btn-login,
+.navbar .btn-registro {
     text-decoration: none;
 
     padding: 10px 15px;
+
     border-radius: 9px;
 
     font-size: 15px;
@@ -144,23 +139,88 @@
 }
 
 /* Botón Iniciar sesión */
-.btn-login {
+.navbar .btn-login {
     color: white;
+
     border: 1px solid #79529C;
 }
 
 /* Botón Crear cuenta */
-.btn-registro {
+.navbar .btn-registro {
     background-color: #7915D5;
     color: white;
+
     border: 1px solid #7915D5;
 }
 
 /* Efecto al pasar el mouse */
-.btn-login:hover,
-.btn-registro:hover {
+.navbar .btn-login:hover,
+.navbar .btn-registro:hover {
     background-color: #A855F7;
     color: white;
+}
+
+
+/* ==========================================
+   CARRITO DE COMPRAS
+========================================== */
+
+/* Botón que contiene el icono */
+.btn-carrito-navbar {
+    position: relative;
+
+    width: 44px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: transparent;
+
+    color: #C9A7F5;
+
+    border: 1px solid #79529C;
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+
+    transition: 0.3s;
+}
+
+/* Efecto al pasar el mouse */
+.btn-carrito-navbar:hover {
+    background-color: #7915D5;
+    color: white;
+}
+
+/* Contador de productos */
+.contador-carrito {
+    position: absolute;
+
+    top: -7px;
+    right: -7px;
+
+    min-width: 19px;
+    height: 19px;
+
+    padding: 0 4px;
+
+    box-sizing: border-box;
+
+    background-color: #A855F7;
+    color: white;
+
+    border-radius: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 11px;
+    font-weight: bold;
 }
 
 
@@ -168,27 +228,43 @@
    PANTALLAS MEDIANAS
 ========================================== */
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
 
-    /* Permite acomodar los elementos */
+    .navbar {
+        padding: 12px 4%;
+        gap: 20px;
+    }
+
+    .navbar .menu {
+        gap: 18px;
+    }
+
+    .navbar .botones-navbar {
+        gap: 12px;
+    }
+
+}
+
+
+/* ==========================================
+   TABLETAS
+========================================== */
+
+@media (max-width: 1000px) {
+
     .navbar {
         flex-wrap: wrap;
         justify-content: center;
 
-        /* Espacios equilibrados */
         padding: 15px 5%;
+
         gap: 20px;
     }
 
-    /* Centra los botones si cambian de fila */
-    .botones-navbar {
+    .navbar .botones-navbar {
         margin-left: 0;
     }
 
-    /* Ajusta los enlaces */
-    .menu {
-        gap: 18px;
-    }
 }
 
 
@@ -198,52 +274,55 @@
 
 @media (max-width: 650px) {
 
-    /* Organiza el Navbar verticalmente */
     .navbar {
         flex-direction: column;
-        gap: 15px;
+
+        gap: 18px;
         padding: 15px;
     }
 
-    /* Centra el logo */
-    .logo {
+    .navbar .logo {
         justify-content: center;
     }
 
-    /* Tamaño del logo */
-    .imagen-logo {
+    .navbar .imagen-logo {
         width: 45px;
         height: 45px;
     }
 
-    /* Tamaño del nombre */
-    .logo h2 {
+    .navbar .logo h2 {
         font-size: 20px;
     }
 
-    /* Organiza los enlaces */
-    .menu {
+    /* Permite acomodar los enlaces */
+    .navbar .menu {
         flex-wrap: wrap;
         justify-content: center;
+
         gap: 15px;
     }
 
-    /* Tamaño de los enlaces */
-    .menu a {
+    .navbar .menu button {
         font-size: 15px;
     }
 
     /* Centra los botones */
-    .botones-navbar {
+    .navbar .botones-navbar {
         justify-content: center;
         flex-wrap: wrap;
+
         margin-left: 0;
     }
 
-    /* Ajusta los botones */
-    .btn-login,
-    .btn-registro {
+    .navbar .btn-login,
+    .navbar .btn-registro {
         font-size: 14px;
         padding: 9px 13px;
     }
+
+    .btn-carrito-navbar {
+        width: 40px;
+        height: 38px;
+    }
+
 }
