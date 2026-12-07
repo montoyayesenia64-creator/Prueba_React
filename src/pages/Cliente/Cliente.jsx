@@ -114,6 +114,19 @@ const CATALOGO = [
   { nombre: "Robot articulado para armar", precio: 48000, cat: "Juguete", badge: "Juguetes", sub: "Colección · Juguete", icono: "bi-robot" },
 ];
 
+const ETAPAS_PEDIDO = [
+  { clave: "recibido", label: "Recibido", clase: "recibido", icono: "bi-check" },
+  { clave: "imprimiendo", label: "Imprimiendo", clase: "imprimiendo", icono: "bi-printer" },
+  { clave: "listo", label: "Listo", clase: "listo", icono: "bi-box-seam" },
+  { clave: "entregado", label: "Entregado", clase: "entregado", icono: "bi-truck" },
+];
+
+const indiceEtapa = (pedido) => Math.max(0, ETAPAS_PEDIDO.findIndex((etapa) => etapa.clave === pedido.estado));
+const pedidoCerrado = (pedido) => pedido.estado === "cancelado" || pedido.estado === "entregado";
+const estadoPedido = (pedido) => pedido.estado === "cancelado"
+  ? { clase: "cancelado", label: "Cancelado" }
+  : ETAPAS_PEDIDO[indiceEtapa(pedido)];
+
 const HISTORIAL_RECIENTE = [
   { nombre: "Carcasa Sensor IoT x10", fecha: "08 Oct 2024", estado: "entregado", etiqueta: "Entregado", costo: "$42.000" },
   { nombre: "Engranaje Helicoidal 45mm", fecha: "02 Oct 2024", estado: "entregado", etiqueta: "Entregado", costo: "$60.000" },
@@ -296,7 +309,7 @@ function usePedidoForm(usuario, toast, guardarPedido) {
 
     const id = "#SP-" + Date.now().toString(36).toUpperCase();
     const registro = {
-      id, nombre: pedido.nombre.trim(), material: materialTexto,
+      id, estado: "recibido", nombre: pedido.nombre.trim(), material: materialTexto,
       color: pedido.color, cantidad: Number(pedido.cantidad) || 1,
       densidad: pedido.densidad, notas: pedido.notas.trim(),
       archivo: archivo?.nombre ?? "", total, fecha: new Date().toISOString(),
@@ -370,6 +383,30 @@ export default function ClientePortal() {
     return true;
   });
 
+  const pedidoEnDetalle = pedidos.find((pedido) => pedido.id === pedidoActivo?.id) || pedidos[0];
+
+  const avanzarEstado = (id) => {
+    const pedido = pedidos.find((item) => item.id === id);
+    if (!pedido || pedidoCerrado(pedido)) return;
+    const siguiente = ETAPAS_PEDIDO[indiceEtapa(pedido) + 1];
+    if (!siguiente) return;
+    const lista = pedidos.map((item) =>
+      item.id === id ? { ...item, estado: siguiente.clave } : item,
+    );
+    if (!guardarJSON(clave + ":pedidos", lista)) return toast("No se pudo actualizar el pedido", "error");
+    setPedidos(lista);
+    toast("Estado de prueba actualizado: " + siguiente.label, "success");
+  };
+
+  const cancelarPedido = (id) => {
+    const pedido = pedidos.find((item) => item.id === id);
+    if (!pedido || pedidoCerrado(pedido)) return;
+    const lista = pedidos.map((item) => item.id === id ? { ...item, estado: "cancelado" } : item);
+    if (!guardarJSON(clave + ":pedidos", lista)) return toast("No se pudo cancelar el pedido", "error");
+    setPedidos(lista);
+    toast("Pedido cancelado. Sigue en tu historial.", "info");
+  };
+
   // Verificar sesión (Auth.protegerRuta + chequeo de rol)
   useEffect(() => {
     Auth.protegerRuta("Cliente");
@@ -432,6 +469,11 @@ export default function ClientePortal() {
     setSeccion(destino);
     setBusqueda("");
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const verPedido = (pedido) => {
+    setPedidoActivo(pedido);
+    irA("estado");
   };
 
   const pedirProducto = (p) => {
@@ -561,7 +603,7 @@ export default function ClientePortal() {
       {/* CONTENIDO */}
       <main className="cl-main">
         {seccion === "dashboard" && (
-          <Dashboard primerNombre={primerNombre} irA={irA} toast={toast} ultimoPedido={pedidos[0]} />
+          <Dashboard primerNombre={primerNombre} irA={irA} toast={toast} pedidos={pedidos} onVer={verPedido} />
         )}
         {seccion === "catalogo" && (
           <Catalogo busqueda={busqueda} irA={irA} pedirProducto={pedirProducto} toast={toast} />
@@ -570,14 +612,14 @@ export default function ClientePortal() {
         {seccion === "pedidos" && (
           <MisPedidos
             pedidos={pedidos}
-            onVer={(pedido) => { setPedidoActivo(pedido); irA("estado"); }}
+            onVer={verPedido}
             busqueda={busqueda}
             irA={irA}
             toast={toast}
             onEvaluar={(producto, id) => setEvalModal({ producto, id })}
           />
         )}
-        {seccion === "estado" && (pedidoActivo || pedidos[0] ? <DetalleGuardado pedido={pedidoActivo || pedidos[0]} irA={irA} /> : <EstadoPedido perfil={perfil} irA={irA} toast={toast} />)}
+        {seccion === "estado" && (pedidoEnDetalle ? <DetalleGuardado key={pedidoEnDetalle.id} pedido={pedidoEnDetalle} irA={irA} onAvanzar={avanzarEstado} onCancelar={cancelarPedido} /> : <EstadoPedido perfil={perfil} irA={irA} toast={toast} />)}
         {seccion === "config" && (
           <Configuracion
             perfil={perfil}
@@ -689,7 +731,14 @@ function NotifPanel({ onCerrar, toast }) {
    SECCIÓN: DASHBOARD
 ═══════════════════════════════════════════════ */
 
-function Dashboard({ primerNombre, irA, toast, ultimoPedido }) {
+function Dashboard({ primerNombre, irA, toast, pedidos, onVer }) {
+  const ultimoPedido = pedidos[0];
+  const recientes = pedidos.length ? pedidos.slice(0, 3).map((pedido) => ({
+    pedido, nombre: pedido.nombre,
+    fecha: new Date(pedido.fecha).toLocaleDateString("es-CO"),
+    estado: estadoPedido(pedido).clase, etiqueta: estadoPedido(pedido).label,
+    costo: fmtCOP(pedido.total),
+  })) : HISTORIAL_RECIENTE;
   return (
     <section id="sec-dashboard">
       <div className="cl-sec-header">
@@ -706,7 +755,7 @@ function Dashboard({ primerNombre, irA, toast, ultimoPedido }) {
       {ultimoPedido ? (
         <div className="cl-card">
           <div className="cl-card-titulo">Último pedido: {ultimoPedido.nombre}</div>
-          <p>{ultimoPedido.id} | Recibido | {fmtCOP(ultimoPedido.total)}</p>
+          <p>{ultimoPedido.id} | {estadoPedido(ultimoPedido).label} | {fmtCOP(ultimoPedido.total)}</p>
           <button className="cl-btn-o" onClick={() => irA("pedidos")}>Ver mis pedidos</button>
         </div>
       ) : <div className="cl-pedido-curso">
@@ -780,9 +829,9 @@ function Dashboard({ primerNombre, irA, toast, ultimoPedido }) {
               </tr>
             </thead>
             <tbody>
-              {HISTORIAL_RECIENTE.map((h) => (
-                <tr key={h.nombre} onClick={() => irA("estado")} style={{ cursor: "pointer" }}>
-                  <td className="fw-700">{h.nombre}</td>
+              {recientes.map((h) => (
+                <tr key={h.pedido?.id || h.nombre} onClick={() => h.pedido ? onVer(h.pedido) : irA("estado")} style={{ cursor: "pointer" }}>
+                  <td className="fw-700">{h.pedido ? <button type="button" className="cl-tabla-accion" onClick={(e) => { e.stopPropagation(); onVer(h.pedido); }}>{h.nombre}</button> : h.nombre}</td>
                   <td>{h.fecha}</td>
                   <td><span className={`cl-badge ${h.estado}`}>{h.etiqueta}</span></td>
                   <td className={`fw-700 ${h.estado === "entregado" ? "text-morado" : ""}`}>{h.costo}</td>
@@ -1357,7 +1406,7 @@ function MisPedidos({ busqueda, irA, toast, onEvaluar, pedidos, onVer }) {
     : registrados.map((p) => ({
         ...p, guardado: p, producto: p.nombre,
         fecha: new Date(p.fecha).toLocaleDateString("es-CO"),
-        precio: fmtCOP(p.total), estado: "recibido", etiqueta: "Recibido",
+        precio: fmtCOP(p.total), estado: estadoPedido(p).clase, etiqueta: estadoPedido(p).label,
       }));
   const porPagina = 8;
   const totalPaginas = Math.max(1, Math.ceil(filas.length / porPagina));
@@ -1379,11 +1428,11 @@ function MisPedidos({ busqueda, irA, toast, onEvaluar, pedidos, onVer }) {
       <h2 style={{ fontSize: 14, fontWeight: 700, color: "#374151", marginBottom: 12 }}>Pedidos Activos</h2>
 
       <div className="cl-grid-2" style={{ marginBottom: 24 }}>
-        {registrados.filter((p) => p.id === pedidos[0]?.id).map((p) => (
+        {registrados.filter((p) => p.id === pedidos.find((pedido) => !pedidoCerrado(pedido))?.id).map((p) => (
           <div key={p.id} className="cl-pedido-activo-card">
             <div className="cl-pedido-activo-nombre">{p.nombre}</div>
             <p>{p.id} | {p.material} | {fmtCOP(p.total)}</p>
-            <span className="cl-badge recibido">Recibido</span>{" "}
+            <span className={"cl-badge " + estadoPedido(p).clase}>{estadoPedido(p).label}</span>{" "}
             <button className="cl-btn-o" onClick={() => onVer(p)}>Ver detalles</button>
           </div>
         ))}
@@ -1503,8 +1552,13 @@ const etiquetaMini = {
   letterSpacing: 1, color: "#9ca3af", marginBottom: 4,
 };
 
-function DetalleGuardado({ pedido, irA }) {
+function DetalleGuardado({ pedido, irA, onAvanzar, onCancelar }) {
   const { envio, pago } = pedido;
+  const [confirmarCancelacion, setConfirmarCancelacion] = useState(false);
+  const actual = indiceEtapa(pedido);
+  const etapa = estadoPedido(pedido);
+  const cancelado = pedido.estado === "cancelado";
+  const siguiente = pedidoCerrado(pedido) ? null : ETAPAS_PEDIDO[actual + 1];
   return (
     <section id="sec-estado">
       <div className="cl-sec-header">
@@ -1512,7 +1566,32 @@ function DetalleGuardado({ pedido, irA }) {
           <h1 className="cl-sec-titulo">{pedido.nombre}</h1>
           <p className="cl-sec-sub">{pedido.id} | {new Date(pedido.fecha).toLocaleDateString("es-CO")}</p>
         </div>
-        <span className="cl-badge recibido">Recibido</span>
+        <span className={"cl-badge " + etapa.clase}>{etapa.label}</span>
+      </div>
+      <div className="cl-card" style={{ marginBottom: 16 }}>
+        <div className="cl-card-titulo">Seguimiento del pedido</div>
+        {cancelado ? (
+          <p className="alert alert-danger mb-0">El cliente canceló este pedido. Ya no continuará a otra etapa.</p>
+        ) : <Tracker pasos={ETAPAS_PEDIDO} activo={actual} />}
+        {siguiente && (
+          <>
+            <p className="cl-card-sub">Simulación local. El pedido solo avanza si pruebas la siguiente etapa.</p>
+            <button type="button" className="cl-btn-o" onClick={() => onAvanzar(pedido.id)}>
+              Simular avance: {siguiente.label}
+            </button>
+            {!confirmarCancelacion ? (
+              <button type="button" className="btn btn-outline-danger ms-2" onClick={() => setConfirmarCancelacion(true)}>
+                Cancelar pedido
+              </button>
+            ) : (
+              <div className="alert alert-danger mt-3 mb-0" role="group" aria-label="Confirmar cancelación">
+                <p>¿Quieres cancelar este pedido? Seguirá en el historial, pero no podrá avanzar.</p>
+                <button type="button" className="btn btn-danger" onClick={() => onCancelar(pedido.id)}>Confirmar cancelación</button>
+                <button type="button" className="btn btn-outline-secondary ms-2" onClick={() => setConfirmarCancelacion(false)}>Conservar pedido</button>
+              </div>
+            )}
+          </>
+        )}
       </div>
       <div className="cl-grid-2">
         <div className="cl-card">
