@@ -7,7 +7,6 @@ import Dashboard from './Pages/Tecnico/Dashboard'
 import Impresoras from './Pages/Tecnico/Impresoras'
 import Diagnosticos from './Pages/Tecnico/Diagnosticos'
 import Mantenimientos from './Pages/Tecnico/Mantenimientos'
-import Historial from './Pages/Tecnico/Historial'
 
 function App() {
   return (
@@ -20,7 +19,6 @@ function App() {
           <Route path="impresoras" element={<Impresoras />} />
           <Route path="diagnosticos" element={<Diagnosticos />} />
           <Route path="mantenimientos" element={<Mantenimientos />} />
-          <Route path="historial" element={<Historial />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/tecnico" replace />} />

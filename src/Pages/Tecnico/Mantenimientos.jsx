@@ -793,13 +793,28 @@ function Mantenimientos() {
 
           <label>
             Impresora
-            <select value={filtroImpresora} onChange={event => { setFiltroImpresora(event.target.value); setPaginaActual(1) }}>
+            <select
+              value={filtroImpresora}
+              onChange={event => {
+                setFiltroImpresora(event.target.value)
+                setPaginaActual(1)
+              }}
+            >
               <option value="Todas">Todas</option>
-              {impresoras.map(impresora => (
-                <option key={impresora.id} value={impresora.id}>
-                  {impresora.codigo} - {impresora.nombre}
-                </option>
-              ))}
+
+              {impresoras
+                .slice()
+                .sort((a, b) => {
+                  if (a.activa === false && b.activa !== false) return 1
+                  if (a.activa !== false && b.activa === false) return -1
+                  return (a.codigo || '').localeCompare(b.codigo || '')
+                })
+                .map(impresora => (
+                  <option key={impresora.id} value={impresora.id}>
+                    {impresora.codigo} - {impresora.nombre}
+                    {impresora.activa === false ? ' (Dada de baja)' : ''}
+                  </option>
+                ))}
             </select>
           </label>
 

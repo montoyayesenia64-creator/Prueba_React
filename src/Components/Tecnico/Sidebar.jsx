@@ -5,7 +5,6 @@ import {
   Printer,
   Stethoscope,
   Wrench,
-  ClipboardList,
   UserRound,
   LogOut,
 } from 'lucide-react'
@@ -17,7 +16,6 @@ const menuItems = [
   { name: 'Impresoras', path: '/tecnico/impresoras', icon: Printer },
   { name: 'Diagnósticos', path: '/tecnico/diagnosticos', icon: Stethoscope },
   { name: 'Mantenimientos', path: '/tecnico/mantenimientos', icon: Wrench },
-  { name: 'Historial', path: '/tecnico/historial', icon: ClipboardList },
 ]
 
 function Sidebar() {
