@@ -13,7 +13,9 @@ import "./Configuracion.css";
 function Configuracion() {
 
     // Información provisional del operario
-    const [nombre, setNombre] = useState("Usuario");
+    const [nombre, setNombre] = useState(
+        () => localStorage.getItem("printsmart_nombre_operario") || "Usuario"
+    );
 
     const [correo, setCorreo] = useState(
         "operario@printsmart3d.com"
@@ -22,7 +24,9 @@ function Configuracion() {
     const [telefono, setTelefono] = useState("");
 
     // Guardamos el nombre que aparece en el perfil
-    const [nombrePerfil, setNombrePerfil] = useState("Usuario");
+    const [nombrePerfil, setNombrePerfil] = useState(
+        () => localStorage.getItem("printsmart_nombre_operario") || "Usuario"
+    );
 
     // Preferencias de notificaciones
     const [notificacionesPedidos, setNotificacionesPedidos] =
@@ -37,10 +41,8 @@ function Configuracion() {
     // Guardamos los cambios de información personal
     const guardarPerfil = (e) => {
 
-        // Evitamos que se recargue la página
         e.preventDefault();
 
-        // Validamos los campos obligatorios
         if (
             nombre.trim() === "" ||
             correo.trim() === "" ||
@@ -52,7 +54,6 @@ function Configuracion() {
 
         }
 
-        // Validamos el número de teléfono
         if (!/^\d{10}$/.test(telefono)) {
 
             alert("El teléfono debe contener 10 números.");
@@ -61,7 +62,15 @@ function Configuracion() {
         }
 
         // Actualizamos el nombre visible del perfil
-        setNombrePerfil(nombre.trim());
+        const nuevoNombre = nombre.trim();
+
+        setNombrePerfil(nuevoNombre);
+
+        // Guardamos el nombre para conservarlo al actualizar la página
+        localStorage.setItem("printsmart_nombre_operario", nuevoNombre);
+
+        // Avisamos al encabezado que el nombre cambió
+        window.dispatchEvent(new Event("printsmart_nombre_actualizado"));
 
         alert("Información personal actualizada correctamente.");
 
