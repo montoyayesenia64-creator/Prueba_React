@@ -1,15 +1,18 @@
 
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
-// Importamos el panel principal del operario
+// Panel principal del operario
 import OperarioDashboard from "./Pages/Operario/Operario";
 
-// Importamos los módulos del operario
+// Módulos del operario
 import InicioOperario from "./Pages/InicioOperario/InicioOperario";
 import Pedidos from "./Pages/Pedidos/Pedidos";
 import Impresiones from "./Pages/Impresiones/Impresiones";
 import Materiales from "./Pages/Materiales/Materiales";
 import Configuracion from "./Pages/Configuracion/Configuracion";
+
+// Módulo de cálculos
+import Calculos from "./Pages/Calculos/Calculos";
 
 import "./App.css";
 
@@ -21,19 +24,19 @@ function App() {
 
             <Routes>
 
-                {/* Redirección temporal al panel del operario */}
+                {/* Redirección al panel del operario */}
                 <Route
                     path="/"
                     element={<Navigate to="/operario" replace />}
                 />
 
-                {/* Ruta principal del operario */}
+                {/* Panel principal del operario */}
                 <Route
                     path="/operario"
                     element={<OperarioDashboard />}
                 >
 
-                    {/* Página inicial del operario */}
+                    {/* Página inicial */}
                     <Route
                         index
                         element={<InicioOperario />}
@@ -55,6 +58,12 @@ function App() {
                     <Route
                         path="materiales"
                         element={<Materiales />}
+                    />
+
+                    {/* Módulo de cálculos */}
+                    <Route
+                        path="calculos"
+                        element={<Calculos />}
                     />
 
                     {/* Módulo de configuración */}
