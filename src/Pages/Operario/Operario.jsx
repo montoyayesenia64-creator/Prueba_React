@@ -1,5 +1,6 @@
-import React, { useState } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+
+import React, { useState, useEffect } from "react";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   ClipboardList,
@@ -23,9 +24,45 @@ import {
 import "./Operario.css";
 
 function Operario() {
+  const navigate = useNavigate();
+
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mostrarNotificaciones, setMostrarNotificaciones] = useState(false);
   const [notificacionSeleccionada, setNotificacionSeleccionada] = useState(null);
+
+  // Nombre del operario guardado
+  const [nombreOperario, setNombreOperario] = useState(
+    () => localStorage.getItem("printsmart_nombre_operario") || "Usuario"
+  );
+
+  // Actualizar el nombre del perfil superior
+  useEffect(() => {
+    const actualizarNombre = () => {
+      const nombreGuardado =
+        localStorage.getItem("printsmart_nombre_operario") || "Usuario";
+
+      setNombreOperario(nombreGuardado);
+    };
+
+    // Escuchar cambios realizados desde Configuración
+    window.addEventListener("printsmart_nombre_actualizado", actualizarNombre);
+
+    // Escuchar cambios de almacenamiento
+    window.addEventListener("storage", actualizarNombre);
+
+    // Comprobar el nombre al regresar a la pestaña
+    window.addEventListener("focus", actualizarNombre);
+
+    return () => {
+      window.removeEventListener(
+        "printsmart_nombre_actualizado",
+        actualizarNombre
+      );
+
+      window.removeEventListener("storage", actualizarNombre);
+      window.removeEventListener("focus", actualizarNombre);
+    };
+  }, []);
 
   const [notificaciones, setNotificaciones] = useState([
     {
@@ -267,7 +304,6 @@ function Operario() {
 
                     {notificacionSeleccionada ? (
 
-                      /* DETALLE DE LA NOTIFICACIÓN */
                       <div className="notificacion-detalle">
 
                         <button
@@ -334,7 +370,6 @@ function Operario() {
 
                     ) : (
 
-                      /* LISTADO DE TARJETAS */
                       <>
                         {notificaciones.length === 0 ? (
                           <p className="sin-notificaciones">
@@ -384,16 +419,21 @@ function Operario() {
             </div>
 
             {/* PERFIL DEL OPERARIO */}
-            <div className="operario-profile">
+            <button
+              type="button"
+              className="operario-profile"
+              onClick={() => navigate("/operario/configuracion")}
+              title="Ir a configuración del perfil"
+            >
               <div className="profile-avatar">
-                U
+                {nombreOperario.charAt(0).toUpperCase()}
               </div>
 
               <div className="profile-info">
-                <strong>Usuario</strong>
+                <strong>{nombreOperario}</strong>
                 <span>OPERARIO</span>
               </div>
-            </div>
+            </button>
 
           </div>
         </header>
