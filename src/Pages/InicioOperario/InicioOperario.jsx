@@ -1,4 +1,7 @@
 
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import {
     Printer,
     Clock,
@@ -9,6 +12,8 @@ import {
 import "./InicioOperario.css";
 
 function InicioOperario() {
+
+    const navigate = useNavigate();
 
     // Pedidos de ejemplo
     const pedidos = [
@@ -38,7 +43,20 @@ function InicioOperario() {
         }
     ];
 
-    // Contamos los pedidos según su estado
+    // Solicitudes guardadas en localStorage
+    const [solicitudes, setSolicitudes] = useState(() => {
+        try {
+            const guardadas = localStorage.getItem(
+                "solicitudes_reposicion"
+            );
+
+            return guardadas ? JSON.parse(guardadas) : [];
+        } catch {
+            return [];
+        }
+    });
+
+    // Contar pedidos según su estado
     const pendientes = pedidos.filter(
         pedido => pedido.estado === "Pendiente"
     ).length;
@@ -51,7 +69,7 @@ function InicioOperario() {
         pedido => pedido.estado === "Finalizado"
     ).length;
 
-    // Información de los indicadores
+    // Indicadores
     const indicadores = [
         {
             titulo: "Pedidos pendientes",
@@ -73,7 +91,7 @@ function InicioOperario() {
         }
     ];
 
-    // Alertas de inventario de ejemplo
+    // Alertas de inventario
     const alertas = [
         {
             id: 1,
@@ -95,11 +113,55 @@ function InicioOperario() {
         }
     ];
 
+    // Solicitar reposición
+    const solicitarReposicion = (alerta) => {
+
+        const yaExiste = solicitudes.some(
+            solicitud =>
+                solicitud.material === alerta.material &&
+                solicitud.estado === "Pendiente"
+        );
+
+        if (yaExiste) {
+            window.alert(
+                "Ya existe una solicitud pendiente para este material."
+            );
+            return;
+        }
+
+        const confirmar = window.confirm(
+            `¿Deseas solicitar reposición de ${alerta.material}?`
+        );
+
+        if (!confirmar) return;
+
+        const nuevaSolicitud = {
+            id: Date.now(),
+            material: alerta.material,
+            descripcion: alerta.descripcion,
+            fecha: new Date().toLocaleDateString(),
+            estado: "Pendiente"
+        };
+
+        const actualizadas = [...solicitudes, nuevaSolicitud];
+
+        setSolicitudes(actualizadas);
+
+        localStorage.setItem(
+            "solicitudes_reposicion",
+            JSON.stringify(actualizadas)
+        );
+
+        window.alert(
+            "Solicitud de reposición registrada correctamente."
+        );
+    };
+
     return (
 
         <div className="inicio-operario">
 
-            {/* Encabezado de la página */}
+            {/* Encabezado */}
             <div className="content-header">
 
                 <div>
@@ -116,7 +178,7 @@ function InicioOperario() {
 
             </div>
 
-            {/* Indicadores de producción */}
+            {/* Indicadores */}
             <div className="indicadores-grid">
 
                 {indicadores.map((indicador) => {
@@ -138,9 +200,7 @@ function InicioOperario() {
 
                             </div>
 
-                            <div className={
-                                `indicador-icono ${indicador.color}`
-                            }>
+                            <div className={`indicador-icono ${indicador.color}`}>
                                 <Icono />
                             </div>
 
@@ -152,7 +212,7 @@ function InicioOperario() {
 
             </div>
 
-            {/* Tabla de trabajos de impresión */}
+            {/* Trabajos de impresión */}
             <section className="dashboard-card trabajos-card">
 
                 <div className="card-header">
@@ -167,7 +227,10 @@ function InicioOperario() {
 
                     </div>
 
-                    <button className="primary-btn">
+                    <button
+                        className="primary-btn"
+                        onClick={() => navigate("/operario/pedidos")}
+                    >
                         Ver pedidos
                     </button>
 
@@ -190,7 +253,6 @@ function InicioOperario() {
 
                         <tbody>
 
-                            {/* Recorremos los pedidos */}
                             {pedidos.map((pedido) => (
 
                                 <tr key={pedido.id}>
@@ -210,9 +272,7 @@ function InicioOperario() {
                                                     ? "estado impresion"
                                                     : "estado finalizado"
                                         }>
-
                                             {pedido.estado}
-
                                         </span>
 
                                     </td>
@@ -252,39 +312,52 @@ function InicioOperario() {
 
                 <div className="alerts-list">
 
-                    {/* Recorremos las alertas */}
-                    {alertas.map((alerta) => (
+                    {alertas.map((alerta) => {
 
-                        <div
-                            className={`alert-item ${alerta.tipo}`}
-                            key={alerta.id}
-                        >
+                        const solicitada = solicitudes.some(
+                            solicitud =>
+                                solicitud.material === alerta.material &&
+                                solicitud.estado === "Pendiente"
+                        );
 
-                            <div className="alert-info">
+                        return (
 
-                                <div className={
-                                    `alert-icon-box ${alerta.tipo}`
-                                }>
-                                    <AlertTriangle />
+                            <div
+                                className={`alert-item ${alerta.tipo}`}
+                                key={alerta.id}
+                            >
+
+                                <div className="alert-info">
+
+                                    <div className={`alert-icon-box ${alerta.tipo}`}>
+                                        <AlertTriangle />
+                                    </div>
+
+                                    <div>
+
+                                        <h3>{alerta.material}</h3>
+
+                                        <p>{alerta.descripcion}</p>
+
+                                    </div>
+
                                 </div>
 
-                                <div>
-
-                                    <h3>{alerta.material}</h3>
-
-                                    <p>{alerta.descripcion}</p>
-
-                                </div>
+                                <button
+                                    className="restock-btn"
+                                    onClick={() => solicitarReposicion(alerta)}
+                                    disabled={solicitada}
+                                >
+                                    {solicitada
+                                        ? "Solicitud enviada"
+                                        : "Solicitar reposición"}
+                                </button>
 
                             </div>
 
-                            <button className="restock-btn">
-                                Solicitar reposición
-                            </button>
+                        );
 
-                        </div>
-
-                    ))}
+                    })}
 
                 </div>
 
