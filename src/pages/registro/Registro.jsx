@@ -128,7 +128,7 @@ function Registro() {
         setRegistroCorrecto(true);
 
         setMensaje(
-            "Validación correcta. Registro de prueba exitoso."
+            "Validación correcta. No se creó una cuenta: el registro real requiere conectar el backend."
         );
 
         // Limpiamos los campos del formulario
@@ -185,7 +185,8 @@ function Registro() {
                     <h1>¡Crea tu cuenta!</h1>
 
                     <p className="registro-subtitulo">
-                        Regístrate y comienza a crear con nosotros.
+                        Formulario provisional. Puedes validar tus datos;
+                        la creación de cuentas requiere conectar el backend.
                     </p>
 
                     <form onSubmit={registrarUsuario}>

@@ -1,21 +1,22 @@
+/* scope: .public-scope */
 
 /* ==========================================
    ESTILOS GENERALES
 ========================================== */
 
-.pagina-inicio {
+:where(.public-scope) .pagina-inicio {
     width: 100%;
     background-color: #0D0816;
     color: white;
 }
 
 /* Mantiene las medidas correctas */
-.pagina-inicio * {
+:where(.public-scope) .pagina-inicio * {
     box-sizing: border-box;
 }
 
 /* Espacio al navegar entre secciones */
-.pagina-inicio section {
+:where(.public-scope) .pagina-inicio section {
     scroll-margin-top: 25px;
 }
 
@@ -24,7 +25,7 @@
    PRESENTACIÓN PRINCIPAL
 ========================================== */
 
-.presentacion {
+:where(.public-scope) .presentacion {
     position: relative;
 
     display: flex;
@@ -74,21 +75,21 @@
    ELEMENTOS DECORATIVOS
 ========================================== */
 
-.circulo-decorativo {
+:where(.public-scope) .circulo-decorativo {
     position: absolute;
     border-radius: 50%;
     background-color: rgba(121, 21, 213, 0.06);
     pointer-events: none;
 }
 
-.circulo-uno {
+:where(.public-scope) .circulo-uno {
     width: 250px;
     height: 250px;
     left: -70px;
     bottom: 40px;
 }
 
-.circulo-dos {
+:where(.public-scope) .circulo-dos {
     width: 350px;
     height: 350px;
     right: -80px;
@@ -100,7 +101,7 @@
    INFORMACIÓN PRINCIPAL
 ========================================== */
 
-.informacion-inicio {
+:where(.public-scope) .informacion-inicio {
     width: 48%;
     min-width: 0;
     position: relative;
@@ -109,7 +110,7 @@
 }
 
 /* Etiqueta de PrintSmart 3D */
-.etiqueta-inicio {
+:where(.public-scope) .etiqueta-inicio {
     display: inline-flex;
     align-items: center;
 
@@ -129,7 +130,7 @@
     margin-bottom: 25px;
 }
 
-.punto-morado {
+:where(.public-scope) .punto-morado {
     display: inline-block;
 
     width: 8px;
@@ -142,7 +143,7 @@
 }
 
 /* Título principal */
-.informacion-inicio h1 {
+:where(.public-scope) .informacion-inicio h1 {
     color: white;
 
     font-size: clamp(38px, 4.1vw, 64px);
@@ -154,7 +155,7 @@
 }
 
 /* Degradado de la segunda parte del título */
-.informacion-inicio h1 span {
+:where(.public-scope) .informacion-inicio h1 span {
     display: block;
 
     background: linear-gradient(
@@ -173,7 +174,7 @@
     margin-top: 8px;
 }
 
-.informacion-inicio p {
+:where(.public-scope) .informacion-inicio p {
     color: #BCA5E5;
 
     font-size: 18px;
@@ -189,15 +190,15 @@
    BOTONES PRINCIPALES
 ========================================== */
 
-.botones-inicio {
+:where(.public-scope) .botones-inicio {
     display: flex;
     align-items: center;
     gap: 15px;
     flex-wrap: wrap;
 }
 
-.btn-catalogo,
-.btn-cotizar {
+:where(.public-scope) .btn-catalogo,
+:where(.public-scope) .btn-cotizar {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -216,7 +217,7 @@
     transition: 0.3s;
 }
 
-.btn-catalogo {
+:where(.public-scope) .btn-catalogo {
     color: white;
 
     background: linear-gradient(
@@ -230,18 +231,18 @@
     box-shadow: 0 8px 25px rgba(121, 21, 213, 0.25);
 }
 
-.btn-catalogo:hover {
+:where(.public-scope) .btn-catalogo:hover {
     background: #A855F7;
     transform: translateY(-2px);
 }
 
-.btn-cotizar {
+:where(.public-scope) .btn-cotizar {
     color: #C4B5FD;
     background-color: #211431;
     border: 1px solid #543474;
 }
 
-.btn-cotizar:hover {
+:where(.public-scope) .btn-cotizar:hover {
     background-color: #352247;
     color: white;
 }
@@ -251,7 +252,7 @@
    IMAGEN PRINCIPAL
 ========================================== */
 
-.imagen-presentacion {
+:where(.public-scope) .imagen-presentacion {
     position: relative;
     width: 46%;
 
@@ -263,7 +264,7 @@
 }
 
 /* Evita que la imagen se deforme */
-.imagen-presentacion img {
+:where(.public-scope) .imagen-presentacion img {
     display: block;
 
     width: 100%;
@@ -282,7 +283,7 @@
    FRANJA INFORMATIVA
 ========================================== */
 
-.franja-informativa {
+:where(.public-scope) .franja-informativa {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
 
@@ -303,7 +304,7 @@
     text-align: center;
 }
 
-.dato-informativo {
+:where(.public-scope) .dato-informativo {
     position: relative;
 
     display: flex;
@@ -320,7 +321,7 @@
 }
 
 /* Líneas divisorias */
-.dato-informativo:not(:last-child)::after {
+:where(.public-scope) .dato-informativo:not(:last-child)::after {
     content: "";
 
     position: absolute;
@@ -339,7 +340,7 @@
 }
 
 /* Títulos de la franja */
-.dato-informativo h3 {
+:where(.public-scope) .dato-informativo h3 {
     font-size: clamp(19px, 2vw, 26px);
     font-weight: 700;
 
@@ -362,7 +363,7 @@
 }
 
 /* Línea decorativa inferior */
-.dato-informativo h3::after {
+:where(.public-scope) .dato-informativo h3::after {
     content: "";
     display: block;
 
@@ -384,7 +385,7 @@
     transition: width 0.3s;
 }
 
-.dato-informativo p {
+:where(.public-scope) .dato-informativo p {
     color: #BCA5E5;
     font-size: 15px;
     line-height: 1.5;
@@ -392,15 +393,15 @@
     margin: 0;
 }
 
-.dato-informativo:hover {
+:where(.public-scope) .dato-informativo:hover {
     transform: translateY(-4px);
 }
 
-.dato-informativo:hover h3 {
+:where(.public-scope) .dato-informativo:hover h3 {
     filter: brightness(1.2);
 }
 
-.dato-informativo:hover h3::after {
+:where(.public-scope) .dato-informativo:hover h3::after {
     width: 60px;
 }
 
@@ -409,7 +410,7 @@
    TÍTULOS Y ETIQUETAS DE LAS SECCIONES
 ========================================== */
 
-.etiqueta-seccion {
+:where(.public-scope) .etiqueta-seccion {
     display: inline-block;
 
     color: #B69AE8;
@@ -428,12 +429,12 @@
 }
 
 /* Mantiene el mismo estilo en todos los títulos */
-.catalogo h2,
-.beneficios-inicio h2,
-.como-funciona h2,
-.materiales-inicio h2,
-.nosotros h2,
-.contacto h2 {
+:where(.public-scope) .catalogo h2,
+:where(.public-scope) .beneficios-inicio h2,
+:where(.public-scope) .como-funciona h2,
+:where(.public-scope) .materiales-inicio h2,
+:where(.public-scope) .nosotros h2,
+:where(.public-scope) .contacto h2 {
     color: white;
 
     font-size: clamp(28px, 3vw, 40px);
@@ -444,12 +445,12 @@
 }
 
 /* Degradado morado de los títulos */
-.catalogo h2 span,
-.beneficios-inicio h2 span,
-.como-funciona h2 span,
-.materiales-inicio h2 span,
-.nosotros h2 span,
-.contacto h2 span {
+:where(.public-scope) .catalogo h2 span,
+:where(.public-scope) .beneficios-inicio h2 span,
+:where(.public-scope) .como-funciona h2 span,
+:where(.public-scope) .materiales-inicio h2 span,
+:where(.public-scope) .nosotros h2 span,
+:where(.public-scope) .contacto h2 span {
     background: linear-gradient(
         135deg,
         #E9D5FF,
@@ -469,13 +470,13 @@
    CATÁLOGO
 ========================================== */
 
-.catalogo {
+:where(.public-scope) .catalogo {
     background-color: #100D17;
     padding: 80px 5% 60px;
     text-align: center;
 }
 
-.catalogo > p {
+:where(.public-scope) .catalogo > p {
     color: #BCA5E5;
 
     font-size: 17px;
@@ -491,7 +492,7 @@
    DISTRIBUCIÓN DE LOS PRODUCTOS
 ========================================== */
 
-.productos {
+:where(.public-scope) .productos {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -510,7 +511,7 @@
    TARJETAS DEL CATÁLOGO
 ========================================== */
 
-.tarjeta-producto {
+:where(.public-scope) .tarjeta-producto {
     /* Cuatro tarjetas por fila */
     flex: 0 0 calc((100% - 60px) / 4);
 
@@ -534,7 +535,7 @@
         transform 0.3s;
 }
 
-.tarjeta-producto:hover {
+:where(.public-scope) .tarjeta-producto:hover {
     border-color: #A855F7;
 
     box-shadow: 0 8px 25px rgba(168, 85, 247, 0.15);
@@ -547,7 +548,7 @@
    FOTOGRAFÍAS DEL CATÁLOGO
 ========================================== */
 
-.carrusel-producto {
+:where(.public-scope) .carrusel-producto {
     width: 100%;
     background-color: #191321;
 
@@ -558,7 +559,7 @@
 }
 
 /* Muestra las imágenes completas sin recortarlas */
-.carrusel-producto img {
+:where(.public-scope) .carrusel-producto img {
     display: block;
 
     width: 100%;
@@ -577,7 +578,7 @@
    CONTROLES DEL CARRUSEL
 ========================================== */
 
-.controles-carrusel {
+:where(.public-scope) .controles-carrusel {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -592,7 +593,7 @@
     background-color: #191321;
 }
 
-.controles-carrusel button {
+:where(.public-scope) .controles-carrusel button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -611,11 +612,11 @@
     cursor: pointer;
 }
 
-.controles-carrusel button:hover {
+:where(.public-scope) .controles-carrusel button:hover {
     background-color: #A855F7;
 }
 
-.controles-carrusel span {
+:where(.public-scope) .controles-carrusel span {
     color: white;
     font-size: 13px;
 }
@@ -625,7 +626,7 @@
    INFORMACIÓN DEL PRODUCTO
 ========================================== */
 
-.informacion-producto {
+:where(.public-scope) .informacion-producto {
     padding: 16px;
 
     display: flex;
@@ -634,7 +635,7 @@
     flex: 1;
 }
 
-.informacion-producto h3 {
+:where(.public-scope) .informacion-producto h3 {
     color: white;
 
     font-size: 18px;
@@ -644,7 +645,7 @@
     min-height: 47px;
 }
 
-.informacion-producto p {
+:where(.public-scope) .informacion-producto p {
     color: #D0D0D8;
 
     font-size: 13px;
@@ -654,7 +655,7 @@
     min-height: 59px;
 }
 
-.informacion-producto h4 {
+:where(.public-scope) .informacion-producto h4 {
     color: #C084FC;
     font-size: 19px;
 
@@ -666,14 +667,14 @@
    BOTONES DEL CATÁLOGO
 ========================================== */
 
-.botones-producto {
+:where(.public-scope) .botones-producto {
     display: flex;
     gap: 8px;
     width: 100%;
 }
 
-.btn-carrito,
-.btn-comprar {
+:where(.public-scope) .btn-carrito,
+:where(.public-scope) .btn-comprar {
     flex: 1;
 
     min-width: 0;
@@ -700,25 +701,25 @@
     transition: background-color 0.3s;
 }
 
-.btn-carrito {
+:where(.public-scope) .btn-carrito {
     background-color: #352247;
     color: white;
 
     border: 1px solid #79529C;
 }
 
-.btn-carrito:hover {
+:where(.public-scope) .btn-carrito:hover {
     background-color: #543474;
 }
 
-.btn-comprar {
+:where(.public-scope) .btn-comprar {
     background-color: #7915D5;
     color: white;
 
     border: 1px solid #7915D5;
 }
 
-.btn-comprar:hover {
+:where(.public-scope) .btn-comprar:hover {
     background-color: #A855F7;
 }
 
@@ -727,7 +728,7 @@
    ¿POR QUÉ ELEGIRNOS?
 ========================================== */
 
-.beneficios-inicio {
+:where(.public-scope) .beneficios-inicio {
     padding: 80px 7%;
     text-align: center;
 
@@ -742,7 +743,7 @@
     border-bottom: 1px solid #43265F;
 }
 
-.descripcion-beneficios {
+:where(.public-scope) .descripcion-beneficios {
     color: #BCA5E5;
 
     font-size: 16px;
@@ -754,7 +755,7 @@
 }
 
 /* Cuatro tarjetas del mismo tamaño */
-.lista-beneficios {
+:where(.public-scope) .lista-beneficios {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
 
@@ -770,7 +771,7 @@
    TARJETAS DE BENEFICIOS
 ========================================== */
 
-.tarjeta-beneficio {
+:where(.public-scope) .tarjeta-beneficio {
     position: relative;
 
     background: linear-gradient(
@@ -799,7 +800,7 @@
 }
 
 /* Línea de color superior */
-.tarjeta-beneficio::before {
+:where(.public-scope) .tarjeta-beneficio::before {
     content: "";
 
     position: absolute;
@@ -818,7 +819,7 @@
 }
 
 /* Efecto al pasar el mouse */
-.tarjeta-beneficio:hover {
+:where(.public-scope) .tarjeta-beneficio:hover {
     transform: translateY(-6px);
 
     border-color: var(--color-beneficio);
@@ -832,25 +833,25 @@
 ========================================== */
 
 /* Variables para cambiar los colores de cada tarjeta */
-.beneficio-morado {
+:where(.public-scope) .beneficio-morado {
     --color-beneficio: #C084FC;
     --fondo-beneficio: #301A49;
     --brillo-beneficio: rgba(192, 132, 252, 0.18);
 }
 
-.beneficio-verde {
+:where(.public-scope) .beneficio-verde {
     --color-beneficio: #4ADE80;
     --fondo-beneficio: #153429;
     --brillo-beneficio: rgba(74, 222, 128, 0.15);
 }
 
-.beneficio-azul {
+:where(.public-scope) .beneficio-azul {
     --color-beneficio: #60A5FA;
     --fondo-beneficio: #172C46;
     --brillo-beneficio: rgba(96, 165, 250, 0.15);
 }
 
-.beneficio-dorado {
+:where(.public-scope) .beneficio-dorado {
     --color-beneficio: #FBBF24;
     --fondo-beneficio: #39291C;
     --brillo-beneficio: rgba(251, 191, 36, 0.15);
@@ -861,7 +862,7 @@
    ICONOS DE LOS BENEFICIOS
 ========================================== */
 
-.icono-beneficio {
+:where(.public-scope) .icono-beneficio {
     width: 58px;
     height: 58px;
 
@@ -883,11 +884,11 @@
     transition: 0.3s;
 }
 
-.tarjeta-beneficio:hover .icono-beneficio {
+:where(.public-scope) .tarjeta-beneficio:hover .icono-beneficio {
     transform: scale(1.1);
 }
 
-.tarjeta-beneficio h3 {
+:where(.public-scope) .tarjeta-beneficio h3 {
     color: #F5EEFF;
 
     font-size: 18px;
@@ -896,7 +897,7 @@
     margin: 0 0 12px;
 }
 
-.tarjeta-beneficio p {
+:where(.public-scope) .tarjeta-beneficio p {
     color: #C4B5D9;
 
     font-size: 14px;
@@ -910,7 +911,7 @@
    ¿CÓMO FUNCIONA?
 ========================================== */
 
-.como-funciona {
+:where(.public-scope) .como-funciona {
     background-color: #0D0816;
 
     padding: 80px 7%;
@@ -918,7 +919,7 @@
     text-align: center;
 }
 
-.descripcion-proceso {
+:where(.public-scope) .descripcion-proceso {
     color: #BCA5E5;
 
     font-size: 16px;
@@ -932,7 +933,7 @@
    DISTRIBUCIÓN DE LOS PASOS
 ========================================== */
 
-.pasos-proceso {
+:where(.public-scope) .pasos-proceso {
     position: relative;
 
     display: grid;
@@ -946,7 +947,7 @@
 }
 
 /* Línea que conecta los cuatro pasos */
-.pasos-proceso::before {
+:where(.public-scope) .pasos-proceso::before {
     content: "";
 
     position: absolute;
@@ -970,7 +971,7 @@
    DISEÑO DE CADA PASO
 ========================================== */
 
-.tarjeta-paso {
+:where(.public-scope) .tarjeta-paso {
     position: relative;
 
     display: flex;
@@ -983,7 +984,7 @@
 }
 
 /* Número circular con degradado */
-.numero-paso {
+:where(.public-scope) .numero-paso {
     position: relative;
     z-index: 1;
 
@@ -1015,7 +1016,7 @@
     transition: 0.3s;
 }
 
-.tarjeta-paso:hover .numero-paso {
+:where(.public-scope) .tarjeta-paso:hover .numero-paso {
     transform: scale(1.12);
 
     box-shadow:
@@ -1023,7 +1024,7 @@
         0 0 35px rgba(168, 85, 247, 0.55);
 }
 
-.tarjeta-paso h3 {
+:where(.public-scope) .tarjeta-paso h3 {
     color: white;
 
     font-size: 18px;
@@ -1031,7 +1032,7 @@
     margin: 25px 0 12px;
 }
 
-.tarjeta-paso p {
+:where(.public-scope) .tarjeta-paso p {
     color: #BCA5E5;
 
     font-size: 14px;
@@ -1047,7 +1048,7 @@
    SECCIÓN DE MATERIALES
 ========================================== */
 
-.materiales-inicio {
+:where(.public-scope) .materiales-inicio {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1067,7 +1068,7 @@
 }
 
 /* Información de la izquierda */
-.informacion-materiales {
+:where(.public-scope) .informacion-materiales {
     flex: 1;
 
     max-width: 520px;
@@ -1075,7 +1076,7 @@
     text-align: left;
 }
 
-.informacion-materiales p {
+:where(.public-scope) .informacion-materiales p {
     color: #BCA5E5;
 
     font-size: 16px;
@@ -1085,7 +1086,7 @@
 }
 
 /* Materiales de la derecha */
-.lista-materiales {
+:where(.public-scope) .lista-materiales {
     flex: 1;
 
     display: flex;
@@ -1101,7 +1102,7 @@
    TARJETAS DE LOS MATERIALES
 ========================================== */
 
-.tarjeta-material {
+:where(.public-scope) .tarjeta-material {
     display: flex;
     align-items: center;
 
@@ -1123,7 +1124,7 @@
     transition: 0.3s;
 }
 
-.tarjeta-material:hover {
+:where(.public-scope) .tarjeta-material:hover {
     border-color: #A855F7;
 
     transform: translateX(5px);
@@ -1131,7 +1132,7 @@
     box-shadow: 0 5px 25px rgba(168, 85, 247, 0.15);
 }
 
-.tarjeta-material h3 {
+:where(.public-scope) .tarjeta-material h3 {
     color: #F5EEFF;
 
     font-size: 18px;
@@ -1139,7 +1140,7 @@
     margin: 0 0 8px;
 }
 
-.tarjeta-material p {
+:where(.public-scope) .tarjeta-material p {
     color: #C5B4D9;
 
     font-size: 14px;
@@ -1153,7 +1154,7 @@
    COLORES DE LOS MATERIALES
 ========================================== */
 
-.punto-material {
+:where(.public-scope) .punto-material {
     width: 20px;
     height: 20px;
 
@@ -1163,7 +1164,7 @@
 }
 
 /* Identificador del PLA clásico */
-.material-amarillo {
+:where(.public-scope) .material-amarillo {
     background-color: #FBBF24;
 
     box-shadow:
@@ -1172,7 +1173,7 @@
 }
 
 /* Identificador del PETG */
-.material-azul {
+:where(.public-scope) .material-azul {
     background-color: #60A5FA;
 
     box-shadow:
@@ -1181,7 +1182,7 @@
 }
 
 /* Identificador del material camaleón */
-.material-camaleon {
+:where(.public-scope) .material-camaleon {
     background: linear-gradient(
         135deg,
         #F472B6,
@@ -1199,7 +1200,7 @@
    SECCIÓN NOSOTROS
 ========================================== */
 
-.nosotros {
+:where(.public-scope) .nosotros {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1212,13 +1213,13 @@
 }
 
 /* Contenedor de la imagen */
-.imagen-nosotros {
+:where(.public-scope) .imagen-nosotros {
     flex: 1;
 
     max-width: 480px;
 }
 
-.imagen-nosotros img {
+:where(.public-scope) .imagen-nosotros img {
     display: block;
 
     width: 100%;
@@ -1233,7 +1234,7 @@
 }
 
 /* Información de la empresa */
-.informacion-nosotros {
+:where(.public-scope) .informacion-nosotros {
     flex: 1;
 
     max-width: 600px;
@@ -1241,7 +1242,7 @@
     text-align: left;
 }
 
-.informacion-nosotros p {
+:where(.public-scope) .informacion-nosotros p {
     color: #C5B4D9;
 
     font-size: 16px;
@@ -1251,7 +1252,7 @@
 }
 
 /* Enlace para regresar al catálogo */
-.enlace-nosotros {
+:where(.public-scope) .enlace-nosotros {
     display: inline-flex;
     align-items: center;
 
@@ -1269,7 +1270,7 @@
     transition: 0.3s;
 }
 
-.enlace-nosotros:hover {
+:where(.public-scope) .enlace-nosotros:hover {
     color: white;
 
     transform: translateX(4px);
@@ -1280,7 +1281,7 @@
    SECCIÓN CONTACTO
 ========================================== */
 
-.contacto {
+:where(.public-scope) .contacto {
     padding: 85px 10%;
 
     text-align: center;
@@ -1297,7 +1298,7 @@
     border-bottom: 1px solid #543474;
 }
 
-.contacto p {
+:where(.public-scope) .contacto p {
     color: #D1BFEA;
 
     font-size: 17px;
@@ -1308,7 +1309,7 @@
     margin: 0 auto 30px;
 }
 
-.contacto .btn-catalogo {
+:where(.public-scope) .contacto .btn-catalogo {
     box-shadow: 0 0 30px rgba(168, 85, 247, 0.35);
 }
 
@@ -1317,14 +1318,14 @@
    PIE DE PÁGINA
 ========================================== */
 
-.footer-inicio {
+:where(.public-scope) .footer-inicio {
     background-color: #0D0816;
 
     padding: 45px 8% 0;
 }
 
 /* Distribución de las columnas */
-.contenido-footer {
+:where(.public-scope) .contenido-footer {
     display: grid;
 
     grid-template-columns:
@@ -1345,7 +1346,7 @@
    LOGO DEL FOOTER
 ========================================== */
 
-.logo-footer {
+:where(.public-scope) .logo-footer {
     display: flex;
     align-items: center;
 
@@ -1354,7 +1355,7 @@
     margin-bottom: 15px;
 }
 
-.logo-footer img {
+:where(.public-scope) .logo-footer img {
     width: 45px;
     height: 45px;
 
@@ -1363,7 +1364,7 @@
     border-radius: 8px;
 }
 
-.logo-footer h3 {
+:where(.public-scope) .logo-footer h3 {
     color: #D8B4FE;
 
     font-size: 21px;
@@ -1371,11 +1372,11 @@
     margin: 0;
 }
 
-.logo-footer h3 span {
+:where(.public-scope) .logo-footer h3 span {
     color: #A855F7;
 }
 
-.empresa-footer p {
+:where(.public-scope) .empresa-footer p {
     color: #BCA5E5;
 
     font-size: 14px;
@@ -1391,14 +1392,14 @@
    ENLACES DEL FOOTER
 ========================================== */
 
-.columna-footer {
+:where(.public-scope) .columna-footer {
     display: flex;
     flex-direction: column;
 
     gap: 13px;
 }
 
-.columna-footer h4 {
+:where(.public-scope) .columna-footer h4 {
     color: #C084FC;
 
     font-size: 15px;
@@ -1406,7 +1407,7 @@
     margin: 0 0 5px;
 }
 
-.columna-footer a {
+:where(.public-scope) .columna-footer a {
     color: #BCA5E5;
 
     font-size: 14px;
@@ -1416,7 +1417,7 @@
     transition: color 0.3s;
 }
 
-.columna-footer a:hover {
+:where(.public-scope) .columna-footer a:hover {
     color: white;
 }
 
@@ -1425,7 +1426,7 @@
    PARTE INFERIOR DEL FOOTER
 ========================================== */
 
-.footer-inferior {
+:where(.public-scope) .footer-inferior {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1443,7 +1444,7 @@
     margin: 0 auto;
 }
 
-.footer-inferior p {
+:where(.public-scope) .footer-inferior p {
     color: #A99ABD;
 
     font-size: 12px;
@@ -1458,22 +1459,22 @@
 
 @media (max-width: 1200px) {
 
-    .presentacion {
+    :where(.public-scope) .presentacion {
         padding: 60px 6%;
         gap: 45px;
     }
 
     /* Tres productos por fila */
-    .tarjeta-producto {
+    :where(.public-scope) .tarjeta-producto {
         flex: 0 0 calc((100% - 40px) / 3);
     }
 
-    .carrusel-producto img {
+    :where(.public-scope) .carrusel-producto img {
         height: 250px;
     }
 
-    .materiales-inicio,
-    .nosotros {
+    :where(.public-scope) .materiales-inicio,
+    :where(.public-scope) .nosotros {
         gap: 45px;
         padding: 65px 7%;
     }
@@ -1487,7 +1488,7 @@
 
 @media (max-width: 900px) {
 
-    .franja-informativa {
+    :where(.public-scope) .franja-informativa {
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
         padding: 25px 5%;
@@ -1495,47 +1496,47 @@
         gap: 20px 0;
     }
 
-    .dato-informativo:nth-child(2)::after {
+    :where(.public-scope) .dato-informativo:nth-child(2)::after {
         display: none;
     }
 
     /* Dos productos por fila */
-    .tarjeta-producto {
+    :where(.public-scope) .tarjeta-producto {
         flex: 0 0 calc((100% - 20px) / 2);
     }
 
-    .lista-beneficios {
+    :where(.public-scope) .lista-beneficios {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .pasos-proceso {
+    :where(.public-scope) .pasos-proceso {
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
         gap: 40px 25px;
     }
 
     /* Oculta la línea cuando los pasos cambian de fila */
-    .pasos-proceso::before {
+    :where(.public-scope) .pasos-proceso::before {
         display: none;
     }
 
     /* Organiza los materiales verticalmente */
-    .materiales-inicio {
+    :where(.public-scope) .materiales-inicio {
         flex-direction: column;
     }
 
-    .informacion-materiales {
+    :where(.public-scope) .informacion-materiales {
         max-width: 650px;
         text-align: center;
     }
 
-    .lista-materiales {
+    :where(.public-scope) .lista-materiales {
         width: 100%;
         max-width: 650px;
     }
 
     /* Dos columnas en el footer */
-    .contenido-footer {
+    :where(.public-scope) .contenido-footer {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -1548,7 +1549,7 @@
 
 @media (max-width: 768px) {
 
-    .presentacion {
+    :where(.public-scope) .presentacion {
         flex-direction: column;
 
         padding: 45px 6% 60px;
@@ -1558,43 +1559,43 @@
         min-height: auto;
     }
 
-    .informacion-inicio {
+    :where(.public-scope) .informacion-inicio {
         width: 100%;
         text-align: center;
     }
 
-    .informacion-inicio h1 {
+    :where(.public-scope) .informacion-inicio h1 {
         font-size: 43px;
     }
 
-    .informacion-inicio p {
+    :where(.public-scope) .informacion-inicio p {
         font-size: 16px;
 
         margin-left: auto;
         margin-right: auto;
     }
 
-    .botones-inicio {
+    :where(.public-scope) .botones-inicio {
         justify-content: center;
     }
 
-    .imagen-presentacion {
+    :where(.public-scope) .imagen-presentacion {
         width: 90%;
         max-width: 500px;
     }
 
     /* Organiza Nosotros verticalmente */
-    .nosotros {
+    :where(.public-scope) .nosotros {
         flex-direction: column;
 
         gap: 35px;
     }
 
-    .imagen-nosotros {
+    :where(.public-scope) .imagen-nosotros {
         width: 90%;
     }
 
-    .informacion-nosotros {
+    :where(.public-scope) .informacion-nosotros {
         text-align: center;
     }
 
@@ -1607,120 +1608,120 @@
 
 @media (max-width: 600px) {
 
-    .informacion-inicio h1 {
+    :where(.public-scope) .informacion-inicio h1 {
         font-size: 36px;
     }
 
-    .btn-catalogo,
-    .btn-cotizar {
+    :where(.public-scope) .btn-catalogo,
+    :where(.public-scope) .btn-cotizar {
         font-size: 14px;
         padding: 12px 18px;
     }
 
-    .imagen-presentacion {
+    :where(.public-scope) .imagen-presentacion {
         width: 95%;
     }
 
-    .franja-informativa {
+    :where(.public-scope) .franja-informativa {
         padding: 20px 4%;
         gap: 15px 0;
     }
 
-    .dato-informativo {
+    :where(.public-scope) .dato-informativo {
         padding: 10px;
         min-height: 85px;
     }
 
-    .dato-informativo h3 {
+    :where(.public-scope) .dato-informativo h3 {
         font-size: 18px;
     }
 
-    .dato-informativo p {
+    :where(.public-scope) .dato-informativo p {
         font-size: 12px;
     }
 
-    .dato-informativo h3::after {
+    :where(.public-scope) .dato-informativo h3::after {
         width: 25px;
     }
 
-    .productos {
+    :where(.public-scope) .productos {
         max-width: 350px;
     }
 
     /* Un producto por fila */
-    .tarjeta-producto {
+    :where(.public-scope) .tarjeta-producto {
         flex: 0 0 100%;
     }
 
-    .carrusel-producto img {
+    :where(.public-scope) .carrusel-producto img {
         height: 250px;
     }
 
-    .informacion-producto h3,
-    .informacion-producto p {
+    :where(.public-scope) .informacion-producto h3,
+    :where(.public-scope) .informacion-producto p {
         min-height: auto;
     }
 
     /* Una tarjeta de beneficio por fila */
-    .lista-beneficios {
+    :where(.public-scope) .lista-beneficios {
         grid-template-columns: 1fr;
         max-width: 350px;
     }
 
-    .tarjeta-beneficio {
+    :where(.public-scope) .tarjeta-beneficio {
         padding: 25px 20px;
     }
 
     /* Pasos organizados verticalmente */
-    .pasos-proceso {
+    :where(.public-scope) .pasos-proceso {
         grid-template-columns: 1fr;
         gap: 35px;
     }
 
-    .tarjeta-paso p {
+    :where(.public-scope) .tarjeta-paso p {
         max-width: 300px;
     }
 
     /* Ajusta las tarjetas de materiales */
-    .tarjeta-material {
+    :where(.public-scope) .tarjeta-material {
         padding: 18px;
         gap: 15px;
     }
 
-    .tarjeta-material h3 {
+    :where(.public-scope) .tarjeta-material h3 {
         font-size: 16px;
     }
 
     /* Espaciado de todas las secciones */
-    .catalogo,
-    .beneficios-inicio,
-    .como-funciona,
-    .materiales-inicio,
-    .nosotros,
-    .contacto {
+    :where(.public-scope) .catalogo,
+    :where(.public-scope) .beneficios-inicio,
+    :where(.public-scope) .como-funciona,
+    :where(.public-scope) .materiales-inicio,
+    :where(.public-scope) .nosotros,
+    :where(.public-scope) .contacto {
         padding: 45px 5%;
     }
 
-    .catalogo > p,
-    .descripcion-beneficios,
-    .descripcion-proceso,
-    .informacion-materiales p,
-    .informacion-nosotros p,
-    .contacto p {
+    :where(.public-scope) .catalogo > p,
+    :where(.public-scope) .descripcion-beneficios,
+    :where(.public-scope) .descripcion-proceso,
+    :where(.public-scope) .informacion-materiales p,
+    :where(.public-scope) .informacion-nosotros p,
+    :where(.public-scope) .contacto p {
         font-size: 15px;
     }
 
     /* Tamaño de los títulos */
-    .catalogo h2,
-    .beneficios-inicio h2,
-    .como-funciona h2,
-    .materiales-inicio h2,
-    .nosotros h2,
-    .contacto h2 {
+    :where(.public-scope) .catalogo h2,
+    :where(.public-scope) .beneficios-inicio h2,
+    :where(.public-scope) .como-funciona h2,
+    :where(.public-scope) .materiales-inicio h2,
+    :where(.public-scope) .nosotros h2,
+    :where(.public-scope) .contacto h2 {
         font-size: 27px;
     }
 
-    .contenido-footer {
+    :where(.public-scope) .contenido-footer {
         grid-template-columns: 1fr;
 
         gap: 30px;
@@ -1728,15 +1729,15 @@
         text-align: center;
     }
 
-    .logo-footer {
+    :where(.public-scope) .logo-footer {
         justify-content: center;
     }
 
-    .empresa-footer p {
+    :where(.public-scope) .empresa-footer p {
         margin: 0 auto;
     }
 
-    .footer-inferior {
+    :where(.public-scope) .footer-inferior {
         justify-content: center;
         text-align: center;
     }

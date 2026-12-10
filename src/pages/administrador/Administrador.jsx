@@ -5,9 +5,7 @@
  */
 import { useState } from "react";
 import {
-  Navigate,
-  Route,
-  Routes,
+  Outlet,
   useLocation,
   useNavigate,
 } from "react-router-dom";
@@ -17,13 +15,6 @@ import { Button, Icon, Modal } from "../../components/UI";
 import ActivityList from "../../components/ActivityList";
 import NewJobForm from "../../components/NewJobForm";
 import { useAppData } from "../../context/AppContext";
-import Dashboard from "../Dashboard";
-import Materials from "../Materials";
-import Orders from "../Orders";
-import Calculator from "../Calculator";
-import Reports from "../Reports";
-import Users from "../Users";
-import Settings from "../Settings";
 import "./Administrador.css";
 
 /**
@@ -38,7 +29,7 @@ export default function Administrador({ user: authenticatedUser, onLogout }) {
   const { activity, users, settings, notify } = useAppData();
   const location = useLocation();
   const navigate = useNavigate();
-  const section = location.pathname.split("/")[1] || "dashboard";
+  const section = location.pathname.split("/")[2] || "dashboard";
   // Cada sección conserva su consulta al navegar; estas búsquedas no se persisten.
   const [searches, setSearches] = useState({});
   const search = searches[section] || "";
@@ -58,7 +49,7 @@ export default function Administrador({ user: authenticatedUser, onLogout }) {
     };
   /** Navega desde un diálogo y lo cierra para dejar visible la pantalla de destino. */
   const openSection = (path) => {
-    navigate(path);
+    navigate("/admin" + path);
     setModal(null);
   };
   const canLogout = typeof onLogout === "function";
@@ -146,27 +137,7 @@ export default function Administrador({ user: authenticatedUser, onLogout }) {
               </button>
             </div>
           )}
-          <Routes>
-            <Route
-              path="/dashboard"
-              element={
-                <Dashboard
-                  search={search}
-                  onHistory={() => setModal("history")}
-                />
-              }
-            />
-            <Route path="/materiales" element={<Materials search={search} />} />
-            <Route path="/pedidos" element={<Orders search={search} />} />
-            <Route path="/calculos" element={<Calculator search={search} />} />
-            <Route path="/reportes" element={<Reports search={search} />} />
-            <Route path="/usuarios" element={<Users search={search} />} />
-            <Route
-              path="/configuracion"
-              element={<Settings search={search} />}
-            />
-            <Route path="*" element={<Navigate to="/dashboard" replace />} />
-          </Routes>
+          <Outlet context={{ search, onHistory: () => setModal("history") }} />
           <footer className="content-footer">
             <span>
               PrintSmart 3D <span className="footer-divider">/</span> Panel de gestión

@@ -1,10 +1,11 @@
+/* scope: .public-scope */
 
 /* ==========================================
    BARRA DE NAVEGACIÓN DE PRINTSMART 3D
 ========================================== */
 
 /* Contenedor principal */
-.navbar {
+:where(.public-scope) .navbar {
     width: 100%;
     min-height: 75px;
 
@@ -29,7 +30,7 @@
    LOGO Y NOMBRE DE LA EMPRESA
 ========================================== */
 
-.navbar .logo {
+:where(.public-scope) .navbar .logo {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -41,7 +42,7 @@
 }
 
 /* Imagen del logo */
-.navbar .imagen-logo {
+:where(.public-scope) .navbar .imagen-logo {
     width: 48px;
     height: 48px;
 
@@ -49,7 +50,7 @@
 }
 
 /* Nombre de la empresa */
-.navbar .logo h2 {
+:where(.public-scope) .navbar .logo h2 {
     color: #C9A7F5;
     font-size: 21px;
     font-weight: 700;
@@ -59,7 +60,7 @@
 }
 
 /* Color morado de 3D */
-.navbar .logo span {
+:where(.public-scope) .navbar .logo span {
     color: #A855F7;
 }
 
@@ -68,7 +69,7 @@
    MENÚ DE NAVEGACIÓN
 ========================================== */
 
-.navbar .menu {
+:where(.public-scope) .navbar .menu {
     display: flex;
     align-items: center;
 
@@ -81,7 +82,7 @@
 }
 
 /* Botones de navegación */
-.navbar .menu button {
+:where(.public-scope) .navbar .menu button {
     background: transparent;
     border: none;
 
@@ -101,7 +102,7 @@
 }
 
 /* Efecto al pasar el mouse */
-.navbar .menu button:hover {
+:where(.public-scope) .navbar .menu button:hover {
     color: white;
 }
 
@@ -110,7 +111,7 @@
    BOTONES DE ACCESO
 ========================================== */
 
-.navbar .botones-navbar {
+:where(.public-scope) .navbar .botones-navbar {
     display: flex;
     align-items: center;
 
@@ -122,8 +123,8 @@
 }
 
 /* Estilos compartidos */
-.navbar .btn-login,
-.navbar .btn-registro {
+:where(.public-scope) .navbar .btn-login,
+:where(.public-scope) .navbar .btn-registro {
     text-decoration: none;
 
     padding: 10px 15px;
@@ -139,14 +140,14 @@
 }
 
 /* Botón Iniciar sesión */
-.navbar .btn-login {
+:where(.public-scope) .navbar .btn-login {
     color: white;
 
     border: 1px solid #79529C;
 }
 
 /* Botón Crear cuenta */
-.navbar .btn-registro {
+:where(.public-scope) .navbar .btn-registro {
     background-color: #7915D5;
     color: white;
 
@@ -154,8 +155,8 @@
 }
 
 /* Efecto al pasar el mouse */
-.navbar .btn-login:hover,
-.navbar .btn-registro:hover {
+:where(.public-scope) .navbar .btn-login:hover,
+:where(.public-scope) .navbar .btn-registro:hover {
     background-color: #A855F7;
     color: white;
 }
@@ -166,7 +167,7 @@
 ========================================== */
 
 /* Botón que contiene el icono */
-.btn-carrito-navbar {
+:where(.public-scope) .btn-carrito-navbar {
     position: relative;
 
     width: 44px;
@@ -191,13 +192,13 @@
 }
 
 /* Efecto al pasar el mouse */
-.btn-carrito-navbar:hover {
+:where(.public-scope) .btn-carrito-navbar:hover {
     background-color: #7915D5;
     color: white;
 }
 
 /* Contador de productos */
-.contador-carrito {
+:where(.public-scope) .contador-carrito {
     position: absolute;
 
     top: -7px;
@@ -230,16 +231,16 @@
 
 @media (max-width: 1200px) {
 
-    .navbar {
+    :where(.public-scope) .navbar {
         padding: 12px 4%;
         gap: 20px;
     }
 
-    .navbar .menu {
+    :where(.public-scope) .navbar .menu {
         gap: 18px;
     }
 
-    .navbar .botones-navbar {
+    :where(.public-scope) .navbar .botones-navbar {
         gap: 12px;
     }
 
@@ -252,7 +253,7 @@
 
 @media (max-width: 1000px) {
 
-    .navbar {
+    :where(.public-scope) .navbar {
         flex-wrap: wrap;
         justify-content: center;
 
@@ -261,7 +262,7 @@
         gap: 20px;
     }
 
-    .navbar .botones-navbar {
+    :where(.public-scope) .navbar .botones-navbar {
         margin-left: 0;
     }
 
@@ -274,53 +275,53 @@
 
 @media (max-width: 650px) {
 
-    .navbar {
+    :where(.public-scope) .navbar {
         flex-direction: column;
 
         gap: 18px;
         padding: 15px;
     }
 
-    .navbar .logo {
+    :where(.public-scope) .navbar .logo {
         justify-content: center;
     }
 
-    .navbar .imagen-logo {
+    :where(.public-scope) .navbar .imagen-logo {
         width: 45px;
         height: 45px;
     }
 
-    .navbar .logo h2 {
+    :where(.public-scope) .navbar .logo h2 {
         font-size: 20px;
     }
 
     /* Permite acomodar los enlaces */
-    .navbar .menu {
+    :where(.public-scope) .navbar .menu {
         flex-wrap: wrap;
         justify-content: center;
 
         gap: 15px;
     }
 
-    .navbar .menu button {
+    :where(.public-scope) .navbar .menu button {
         font-size: 15px;
     }
 
     /* Centra los botones */
-    .navbar .botones-navbar {
+    :where(.public-scope) .navbar .botones-navbar {
         justify-content: center;
         flex-wrap: wrap;
 
         margin-left: 0;
     }
 
-    .navbar .btn-login,
-    .navbar .btn-registro {
+    :where(.public-scope) .navbar .btn-login,
+    :where(.public-scope) .navbar .btn-registro {
         font-size: 14px;
         padding: 9px 13px;
     }
 
-    .btn-carrito-navbar {
+    :where(.public-scope) .btn-carrito-navbar {
         width: 40px;
         height: 38px;
     }

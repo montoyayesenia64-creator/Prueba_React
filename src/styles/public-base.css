@@ -1,0 +1,19 @@
+/* scope: .public-scope */
+
+/* Quitamos los espacios predeterminados */
+:where(.public-scope) * {
+    box-sizing: border-box;
+}
+
+/* Estilos generales de la página */
+.public-scope {
+    margin: 0;
+    min-width: 320px;
+    background-color: #09090D;
+    font-family: Arial, sans-serif;
+}
+
+/* Permite desplazarse suavemente entre secciones */
+.public-scope {
+    scroll-behavior: smooth;
+}

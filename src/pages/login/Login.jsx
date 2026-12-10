@@ -1,6 +1,7 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { rolePath } from "../../utils/session.js";
 import "./Login.css";
 
 
@@ -9,6 +10,7 @@ import "./Login.css";
 // ==========================================
 
 function Login() {
+    const navigate = useNavigate();
 
     // Guardamos el correo ingresado
     const [correo, setCorreo] = useState("");
@@ -67,26 +69,6 @@ function Login() {
         }
 
     ];
-
-
-    // ======================================
-    // RUTAS PROVISIONALES SEGÚN EL ROL
-    // ======================================
-
-    // Estas rutas se confirmarán cuando se
-    // integren las ramas de los compañeros
-
-    const rutasPorRol = {
-
-        Cliente: "/cliente",
-
-        Administrador: "/administrador",
-
-        Operario: "/operario",
-
-        Técnico: "/tecnico"
-
-    };
 
 
     // ======================================
@@ -156,7 +138,7 @@ function Login() {
         // Obtenemos la ruta correspondiente al rol
 
         const rutaDestino =
-            rutasPorRol[usuarioEncontrado.rol];
+            rolePath(usuarioEncontrado.rol);
 
 
         // Creamos los datos de la sesión
@@ -177,13 +159,15 @@ function Login() {
 
         // Guardamos provisionalmente la sesión
 
-        localStorage.setItem(
-
-            "usuarioPrintSmart",
-
-            JSON.stringify(usuarioSesion)
-
-        );
+        try {
+            localStorage.setItem(
+                "usuarioPrintSmart",
+                JSON.stringify(usuarioSesion)
+            );
+        } catch {
+            setMensaje("No se pudo guardar la sesión en este navegador.");
+            return;
+        }
 
 
         // Mostramos el mensaje de éxito
@@ -203,25 +187,7 @@ function Login() {
         setContrasena("");
 
 
-        // ==================================
-        // REDIRECCIÓN PENDIENTE
-        // ==================================
-
-        // Mostramos el rol y la ruta en la consola
-
-        console.log(
-            "Rol identificado:",
-            usuarioEncontrado.rol
-        );
-
-        console.log(
-            "Ruta de destino:",
-            rutaDestino
-        );
-
-
-        // La redirección se realizará cuando
-        // se integren las ramas del proyecto.
+        navigate(rutaDestino, { replace: true });
 
     };
 
@@ -270,7 +236,8 @@ function Login() {
 
                     <p className="login-subtitulo">
 
-                        Inicia sesión en tu cuenta.
+                        Acceso provisional de pruebas. La autenticación real
+                        requiere conectar el backend.
 
                     </p>
 

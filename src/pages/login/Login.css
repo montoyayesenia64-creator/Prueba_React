@@ -1,12 +1,12 @@
+/* scope: .public-scope */
 
 /* ==========================================
-   CONTENEDOR PRINCIPAL DEL REGISTRO
+   CONTENEDOR PRINCIPAL DEL LOGIN
 ========================================== */
 
-.registro-contenedor {
+:where(.public-scope) .login-contenedor {
     width: 100%;
     min-height: calc(100vh - 75px);
-
     background-color: #100B19;
 
     display: flex;
@@ -17,9 +17,9 @@
     box-sizing: border-box;
 }
 
-/* Tarjeta principal del registro */
+/* Tarjeta que contiene las dos secciones */
 
-.registro-tarjeta {
+:where(.public-scope) .login-tarjeta {
     width: 900px;
     max-width: 100%;
 
@@ -35,10 +35,10 @@
 
 
 /* ==========================================
-   SECCIÓN IZQUIERDA DE PRESENTACIÓN
+   SECCIÓN IZQUIERDA
 ========================================== */
 
-.registro-presentacion {
+:where(.public-scope) .login-presentacion {
     background: linear-gradient(
         145deg,
         #160D24,
@@ -54,9 +54,9 @@
     padding: 45px 30px;
 }
 
-/* Logo de la empresa */
+/* Tamaño del logo de PrintSmart 3D */
 
-.registro-logo {
+:where(.public-scope) .login-logo {
     width: 150px;
     height: 150px;
 
@@ -68,102 +68,86 @@
 
 /* Nombre de la empresa */
 
-.registro-presentacion h2 {
+:where(.public-scope) .login-presentacion h2 {
     font-size: 30px;
     color: #C9A7F5;
-
     margin: 0 0 25px;
 }
 
-.registro-presentacion h2 span {
+:where(.public-scope) .login-presentacion h2 span {
     color: #A855F7;
 }
 
-/* Título de presentación */
+/* Mensaje de presentación */
 
-.registro-presentacion h3 {
+:where(.public-scope) .login-presentacion h3 {
     color: #FFFFFF;
-
     font-size: 23px;
     line-height: 1.4;
-
     margin: 0 0 15px;
 }
 
-/* Descripción de presentación */
-
-.registro-presentacion p {
+:where(.public-scope) .login-presentacion p {
     color: #C5A7E8;
-
     font-size: 15px;
     line-height: 1.6;
-
     margin: 0;
 }
 
 
 /* ==========================================
-   SECCIÓN DERECHA DEL FORMULARIO
+   SECCIÓN DEL FORMULARIO
 ========================================== */
 
-.registro-formulario {
+:where(.public-scope) .login-formulario {
     background-color: #FFFFFF;
     color: #241A30;
 
-    padding: 35px;
+    padding: 45px 35px;
     box-sizing: border-box;
 }
 
 /* Título principal */
 
-.registro-formulario h1 {
+:where(.public-scope) .login-formulario h1 {
     color: #7915D5;
-
     font-size: 30px;
     margin: 0 0 8px;
 }
 
-/* Subtítulo del formulario */
+/* Subtítulo */
 
-.registro-subtitulo {
+:where(.public-scope) .login-subtitulo {
     color: #6B7280;
-
-    font-size: 14px;
-    line-height: 1.5;
-
-    margin: 0 0 25px;
+    font-size: 15px;
+    margin: 0 0 30px;
 }
 
+/* Contenedor de cada campo */
 
-/* ==========================================
-   CAMPOS DEL FORMULARIO
-========================================== */
-
-.registro-campo {
+:where(.public-scope) .login-campo {
     display: flex;
     flex-direction: column;
+    gap: 8px;
 
-    gap: 7px;
-    margin-bottom: 16px;
+    margin-bottom: 22px;
 }
 
 /* Etiquetas de los campos */
 
-.registro-campo label {
+:where(.public-scope) .login-campo label {
     font-size: 14px;
     font-weight: 600;
-
     color: #374151;
 }
 
-/* Diseño de los campos de texto */
+/* Campos de texto */
 
-.registro-campo input {
+:where(.public-scope) .login-campo input {
     width: 100%;
-    height: 44px;
+    height: 46px;
 
     padding: 12px;
-
     border: 1px solid #D1D5DB;
     border-radius: 8px;
 
@@ -171,18 +155,15 @@
     color: #241A30;
 
     font-size: 14px;
-
     outline: none;
     box-sizing: border-box;
 }
 
-/* Efecto al seleccionar un campo */
+/* Borde morado al seleccionar un campo */
 
-.registro-campo input:focus {
+:where(.public-scope) .login-campo input:focus {
     border-color: #7915D5;
-
-    box-shadow:
-        0 0 0 3px rgba(121, 21, 213, 0.08);
+    box-shadow: 0 0 0 3px rgba(121, 21, 213, 0.08);
 }
 
 
@@ -190,32 +171,29 @@
    CAMPO DE CONTRASEÑA
 ========================================== */
 
-.registro-contrasena {
+:where(.public-scope) .login-contrasena {
     position: relative;
     width: 100%;
 }
 
 /* Espacio para el botón Mostrar */
 
-.registro-contrasena input {
+:where(.public-scope) .login-contrasena input {
     padding-right: 80px;
 }
 
 /* Botón mostrar u ocultar contraseña */
 
-.registro-mostrar {
+:where(.public-scope) .login-mostrar {
     position: absolute;
-
     right: 12px;
     top: 50%;
-
     transform: translateY(-50%);
 
     background-color: transparent;
     border: none;
 
     color: #7915D5;
-
     font-size: 12px;
     font-weight: 600;
 
@@ -225,10 +203,10 @@
 
 
 /* ==========================================
-   BOTÓN CREAR CUENTA
+   BOTÓN DE INICIO DE SESIÓN
 ========================================== */
 
-.registro-btn-crear {
+:where(.public-scope) .login-btn-ingresar {
     width: 100%;
     height: 46px;
 
@@ -241,15 +219,13 @@
     font-size: 15px;
     font-weight: 600;
 
-    margin-top: 5px;
-
     cursor: pointer;
     transition: background-color 0.3s;
 }
 
 /* Efecto al pasar el cursor */
 
-.registro-btn-crear:hover {
+:where(.public-scope) .login-btn-ingresar:hover {
     background-color: #A855F7;
 }
 
@@ -258,9 +234,9 @@
    MENSAJES DE VALIDACIÓN
 ========================================== */
 
-/* Mensaje de error */
+/* Mensaje cuando los datos son incorrectos */
 
-.registro-error {
+:where(.public-scope) .login-error {
     background-color: #FEE2E2;
     color: #B91C1C;
 
@@ -268,14 +244,12 @@
     border-radius: 8px;
 
     font-size: 13px;
-    line-height: 1.5;
-
-    margin-bottom: 15px;
+    margin-bottom: 18px;
 }
 
-/* Mensaje de registro correcto */
+/* Mensaje cuando los datos son correctos */
 
-.registro-exito {
+:where(.public-scope) .login-exito {
     background-color: #DCFCE7;
     color: #166534;
 
@@ -283,9 +257,7 @@
     border-radius: 8px;
 
     font-size: 13px;
-    line-height: 1.5;
-
-    margin-bottom: 15px;
+    margin-bottom: 18px;
 }
 
 
@@ -293,31 +265,35 @@
    ENLACES INFERIORES
 ========================================== */
 
-.registro-login {
+:where(.public-scope) .login-registro {
     text-align: center;
-
     font-size: 13px;
     color: #6B7280;
 
-    margin: 20px 0 15px;
+    margin: 25px 0 18px;
 }
 
-/* Enlace para iniciar sesión */
-
-.registro-login a {
+:where(.public-scope) .login-registro span {
     color: #7915D5;
+    font-weight: 600;
+}
 
+/* Nuevo enlace para crear una cuenta */
+
+:where(.public-scope) .login-enlace-registro {
+    color: #7915D5;
     font-weight: 600;
     text-decoration: none;
 }
 
-.registro-login a:hover {
+:where(.public-scope) .login-enlace-registro:hover {
+    color: #A855F7;
     text-decoration: underline;
 }
 
-/* Enlace para volver al inicio */
+/* Enlace para regresar al inicio */
 
-.registro-volver {
+:where(.public-scope) .login-volver {
     display: block;
 
     text-align: center;
@@ -327,47 +303,46 @@
     font-size: 14px;
 }
 
-.registro-volver:hover {
+:where(.public-scope) .login-volver:hover {
     text-decoration: underline;
 }
 
 
 /* ==========================================
-   ADAPTACIÓN PARA CELULARES Y TABLETS
+   ADAPTACIÓN PARA CELULARES
 ========================================== */
 
 @media (max-width: 750px) {
 
-    .registro-tarjeta {
+    :where(.public-scope) .login-tarjeta {
         grid-template-columns: 1fr;
         max-width: 450px;
     }
 
-    .registro-presentacion {
+    :where(.public-scope) .login-presentacion {
         padding: 25px;
     }
 
-    .registro-logo {
+    :where(.public-scope) .login-logo {
         width: 90px;
         height: 90px;
-
         margin-bottom: 10px;
     }
 
-    .registro-presentacion h2 {
+    :where(.public-scope) .login-presentacion h2 {
         font-size: 24px;
         margin-bottom: 15px;
     }
 
-    .registro-presentacion h3 {
+    :where(.public-scope) .login-presentacion h3 {
         font-size: 19px;
     }
 
-    .registro-formulario {
+    :where(.public-scope) .login-formulario {
         padding: 30px 25px;
     }
 
-    .registro-contenedor {
+    :where(.public-scope) .login-contenedor {
         padding: 25px 15px;
     }
 

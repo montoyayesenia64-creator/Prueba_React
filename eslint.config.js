@@ -11,7 +11,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
   // La salida de compilación es generada y no se revisa como código fuente.
-  globalIgnores(['dist']),
+  globalIgnores(['dist', '.qa']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [

@@ -1,0 +1,613 @@
+/* scope: .tecnico-scope */
+
+:where(.tecnico-scope) .navbar-tecnico {
+  width: 100%;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 30px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+:where(.tecnico-scope) .navbar-tecnico__title h1 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+:where(.tecnico-scope) .navbar-tecnico__title p {
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+:where(.tecnico-scope) .navbar-tecnico__actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+:where(.tecnico-scope) .navbar-tecnico__search {
+  width: 230px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  background: #f6f5f8;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text-secondary);
+}
+
+:where(.tecnico-scope) .navbar-tecnico__search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+:where(.tecnico-scope) .navbar-tecnico__notification {
+  width: 40px;
+  height: 40px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+:where(.tecnico-scope) .navbar-tecnico__notification-dot {
+  width: 8px;
+  height: 8px;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #ed4545;
+  border: 1px solid white;
+  border-radius: 50%;
+}
+
+:where(.tecnico-scope) .navbar-tecnico__profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+:where(.tecnico-scope) .navbar-tecnico__profile:hover {
+  background: #f7f4fc;
+}
+
+:where(.tecnico-scope) .navbar-tecnico__avatar {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+:where(.tecnico-scope) .navbar-tecnico__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:where(.tecnico-scope) .navbar-tecnico__profile-info strong {
+  display: block;
+  font-size: 12px;
+}
+
+:where(.tecnico-scope) .navbar-tecnico__profile-info span {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+:where(.tecnico-scope) .navbar-tecnico__profile > svg {
+  color: var(--text-secondary);
+}
+
+/* VENTANA DEL PERFIL */
+
+:where(.tecnico-scope) .perfil-modal-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(26, 19, 42, 0.58);
+  backdrop-filter: blur(5px);
+  animation: tecnico-scope-navbar-perfil-aparecer 0.2s ease;
+}
+
+:where(.tecnico-scope) .perfil-modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eeeaf5;
+  border-radius: 17px;
+  box-shadow: 0 20px 70px rgba(20, 12, 39, 0.25);
+  animation: tecnico-scope-navbar-perfil-subir 0.25s ease;
+}
+
+:where(.tecnico-scope) .perfil-modal-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 23px 26px;
+  border-bottom: 1px solid #f0edf5;
+}
+
+:where(.tecnico-scope) .perfil-modal-etiqueta {
+  display: block;
+  margin-bottom: 7px;
+  color: #9873d4;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1.3px;
+}
+
+:where(.tecnico-scope) .perfil-modal-encabezado h2 {
+  margin: 0;
+  color: #2d283c;
+  font-size: 21px;
+  font-weight: 750;
+}
+
+:where(.tecnico-scope) .perfil-modal-encabezado p {
+  margin: 6px 0 0;
+  color: #9692a0;
+  font-size: 11px;
+}
+
+:where(.tecnico-scope) .perfil-modal-cerrar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 37px;
+  height: 37px;
+  color: #777283;
+  background: #f5f3f8;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+:where(.tecnico-scope) .perfil-modal-cerrar:hover {
+  color: #fff;
+  background: #e16d7a;
+}
+
+/* CONTENIDO */
+
+:where(.tecnico-scope) .perfil-modal form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+:where(.tecnico-scope) .perfil-modal-contenido {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 23px 26px;
+}
+
+:where(.tecnico-scope) .perfil-presentacion {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #f0edf5;
+}
+
+:where(.tecnico-scope) .perfil-foto-contenedor {
+  position: relative;
+  flex-shrink: 0;
+}
+
+:where(.tecnico-scope) .perfil-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  overflow: hidden;
+  color: #8054c7;
+  background: #f0eaff;
+  border: 3px solid #f5f0ff;
+  border-radius: 50%;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+:where(.tecnico-scope) .perfil-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:where(.tecnico-scope) .perfil-cambiar-foto {
+  position: absolute;
+  right: -2px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  color: #fff;
+  background: #8054c7;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+:where(.tecnico-scope) .perfil-cambiar-foto:hover {
+  background: #6840aa;
+}
+
+:where(.tecnico-scope) .perfil-cambiar-foto input {
+  display: none;
+}
+
+:where(.tecnico-scope) .perfil-presentacion-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+:where(.tecnico-scope) .perfil-presentacion-info h3 {
+  overflow: hidden;
+  margin: 0;
+  color: #373144;
+  font-size: 16px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+}
+
+:where(.tecnico-scope) .perfil-presentacion-info span {
+  color: #8054c7;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+:where(.tecnico-scope) .perfil-presentacion-info small {
+  color: #9994a2;
+  font-size: 10px;
+}
+
+:where(.tecnico-scope) .perfil-boton-editar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  padding: 9px 13px;
+  color: #8054c7;
+  background: #f4efff;
+  border: 1px solid #e9defb;
+  border-radius: 9px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+:where(.tecnico-scope) .perfil-boton-editar:hover {
+  color: #fff;
+  background: #8054c7;
+}
+
+/* TÍTULOS DE FORMULARIO */
+
+:where(.tecnico-scope) .perfil-formulario-titulo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 23px 0 15px;
+  color: #8054c7;
+}
+
+:where(.tecnico-scope) .perfil-formulario-titulo h3 {
+  margin: 0;
+  color: #403a4e;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+:where(.tecnico-scope) .perfil-titulo-laboral {
+  padding-top: 19px;
+  border-top: 1px solid #f0edf5;
+}
+
+/* CAMPOS */
+
+:where(.tecnico-scope) .perfil-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+:where(.tecnico-scope) .perfil-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+:where(.tecnico-scope) .perfil-campo label {
+  color: #625d6e;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+:where(.tecnico-scope) .perfil-input-contenedor {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 12px;
+  color: #a09aa9;
+  background: #faf9fc;
+  border: 1px solid #ece9f1;
+  border-radius: 9px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+:where(.tecnico-scope) .perfil-input-contenedor:focus-within {
+  border-color: #a886dc;
+  background: #fff;
+}
+
+:where(.tecnico-scope) .perfil-input-contenedor:has(input:disabled) {
+  background: #f7f6f9;
+}
+
+:where(.tecnico-scope) .perfil-input-contenedor input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  color: #403a4e;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+:where(.tecnico-scope) .perfil-input-contenedor input:disabled {
+  color: #777283;
+  cursor: default;
+}
+
+:where(.tecnico-scope) .perfil-input-contenedor input::placeholder {
+  color: #b5b0bd;
+}
+
+/* ERRORES */
+
+:where(.tecnico-scope) .perfil-error {
+  margin-top: 17px;
+  padding: 11px 13px;
+  color: #c24d5b;
+  background: #fff0f1;
+  border: 1px solid #f8d9dd;
+  border-radius: 9px;
+  font-size: 11px;
+}
+
+/* PIE Y BOTONES */
+
+:where(.tecnico-scope) .perfil-modal-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 26px;
+  border-top: 1px solid #f0edf5;
+}
+
+:where(.tecnico-scope) .perfil-modal-pie > span {
+  color: #aaa5b3;
+  font-size: 10px;
+}
+
+:where(.tecnico-scope) .perfil-modal-botones {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+:where(.tecnico-scope) .perfil-boton-cancelar,
+:where(.tecnico-scope) .perfil-boton-guardar,
+:where(.tecnico-scope) .perfil-boton-cerrar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+:where(.tecnico-scope) .perfil-boton-cancelar {
+  color: #777283;
+  background: #f5f3f8;
+  border: 1px solid #ece9f1;
+}
+
+:where(.tecnico-scope) .perfil-boton-cancelar:hover {
+  background: #ebe8f0;
+}
+
+:where(.tecnico-scope) .perfil-boton-guardar,
+:where(.tecnico-scope) .perfil-boton-cerrar {
+  color: #fff;
+  background: #8054c7;
+  border: 1px solid #8054c7;
+}
+
+:where(.tecnico-scope) .perfil-boton-guardar:hover,
+:where(.tecnico-scope) .perfil-boton-cerrar:hover {
+  background: #6840aa;
+}
+
+/* ANIMACIONES */
+
+@keyframes tecnico-scope-navbar-perfil-aparecer {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tecnico-scope-navbar-perfil-subir {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* TABLETAS */
+
+@media (max-width: 1024px) {
+  :where(.tecnico-scope) .navbar-tecnico {
+    padding: 18px 22px;
+  }
+
+  :where(.tecnico-scope) .navbar-tecnico__search {
+    width: 180px;
+  }
+
+  :where(.tecnico-scope) .navbar-tecnico__actions {
+    gap: 12px;
+  }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+  :where(.tecnico-scope) .navbar-tecnico {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 18px;
+    gap: 18px;
+  }
+
+  :where(.tecnico-scope) .navbar-tecnico__actions {
+    width: 100%;
+    gap: 10px;
+  }
+
+  :where(.tecnico-scope) .navbar-tecnico__search {
+    flex: 1;
+    width: auto;
+  }
+
+  :where(.tecnico-scope) .navbar-tecnico__profile-info,
+  :where(.tecnico-scope) .navbar-tecnico__profile > svg {
+    display: none;
+  }
+
+  :where(.tecnico-scope) .navbar-tecnico__title h1 {
+    font-size: 19px;
+  }
+
+  :where(.tecnico-scope) .perfil-modal-fondo {
+    padding: 10px;
+  }
+
+  :where(.tecnico-scope) .perfil-modal {
+    max-height: 94vh;
+    border-radius: 13px;
+  }
+
+  :where(.tecnico-scope) .perfil-modal-encabezado {
+    padding: 17px;
+  }
+
+  :where(.tecnico-scope) .perfil-modal-contenido {
+    padding: 18px 17px;
+  }
+
+  :where(.tecnico-scope) .perfil-modal-pie {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px 17px;
+  }
+
+  :where(.tecnico-scope) .perfil-modal-botones {
+    width: 100%;
+  }
+
+  :where(.tecnico-scope) .perfil-boton-cancelar,
+  :where(.tecnico-scope) .perfil-boton-guardar {
+    flex: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  :where(.tecnico-scope) .perfil-campos {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.tecnico-scope) .perfil-presentacion {
+    flex-wrap: wrap;
+  }
+
+  :where(.tecnico-scope) .perfil-boton-editar {
+    margin-left: auto;
+  }
+
+  :where(.tecnico-scope) .perfil-modal-encabezado h2 {
+    font-size: 18px;
+  }
+}

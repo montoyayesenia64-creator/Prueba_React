@@ -1,111 +1,112 @@
+/* scope: .admin-scope */
 /* Base local de elementos y utilidades usadas por el panel. */
-html {
+.admin-scope {
   line-height: 1.15;
   -webkit-text-size-adjust: 100%;
 }
-*,
-*::before,
-*::after {
+:where(.admin-scope) *,
+:where(.admin-scope) *::before,
+:where(.admin-scope) *::after {
   box-sizing: border-box;
 }
-body {
+.admin-scope {
   margin: 0;
   line-height: 1.5;
 }
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+:where(.admin-scope) h1,
+:where(.admin-scope) h2,
+:where(.admin-scope) h3,
+:where(.admin-scope) h4,
+:where(.admin-scope) h5,
+:where(.admin-scope) h6 {
   margin-top: 0;
   margin-bottom: 0.5rem;
   font-weight: 500;
   line-height: 1.2;
 }
-p,
-dl,
-ol,
-ul {
+:where(.admin-scope) p,
+:where(.admin-scope) dl,
+:where(.admin-scope) ol,
+:where(.admin-scope) ul {
   margin-top: 0;
   margin-bottom: 1rem;
 }
-ol,
-ul {
+:where(.admin-scope) ol,
+:where(.admin-scope) ul {
   padding-left: 2rem;
 }
-dt {
+:where(.admin-scope) dt {
   font-weight: 700;
 }
-dd {
+:where(.admin-scope) dd {
   margin: 0 0 0.5rem;
 }
-small {
+:where(.admin-scope) small {
   font-size: 0.875em;
 }
-b,
-strong {
+:where(.admin-scope) b,
+:where(.admin-scope) strong {
   font-weight: bolder;
 }
-a {
+:where(.admin-scope) a {
   color: var(--primary, #5c1fb8);
 }
-button,
-input,
-select,
-textarea {
+:where(.admin-scope) button,
+:where(.admin-scope) input,
+:where(.admin-scope) select,
+:where(.admin-scope) textarea {
   margin: 0;
   font: inherit;
   line-height: inherit;
 }
-button,
-select {
+:where(.admin-scope) button,
+:where(.admin-scope) select {
   text-transform: none;
 }
-button,
-[type="button"],
-[type="submit"] {
+:where(.admin-scope) button,
+:where(.admin-scope) [type="button"],
+:where(.admin-scope) [type="submit"] {
   -webkit-appearance: button;
 }
-button:not(:disabled),
-[role="button"] {
+:where(.admin-scope) button:not(:disabled),
+:where(.admin-scope) [role="button"] {
   cursor: pointer;
 }
-label {
+:where(.admin-scope) label {
   display: inline-block;
 }
-fieldset {
+:where(.admin-scope) fieldset {
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
-legend {
+:where(.admin-scope) legend {
   padding: 0;
 }
-textarea {
+:where(.admin-scope) textarea {
   resize: vertical;
 }
-::placeholder {
+:where(.admin-scope) ::placeholder {
   opacity: 1;
 }
-img,
-svg {
+:where(.admin-scope) img,
+:where(.admin-scope) svg {
   vertical-align: middle;
 }
-.app-icon {
+:where(.admin-scope) .app-icon {
   display: inline-block;
   width: 1em;
   height: 1em;
   flex-shrink: 0;
   vertical-align: -0.125em;
 }
-[hidden] {
+:where(.admin-scope) [hidden] {
   display: none !important;
 }
 
 /* Las tres filas del panel contienen pares de campos de igual anchura. */
-.row {
+:where(.admin-scope) .row {
   --layout-gutter-x: 1.5rem;
   --layout-gutter-y: 0;
   display: flex;
@@ -114,7 +115,7 @@ svg {
   margin-right: calc(-0.5 * var(--layout-gutter-x));
   margin-left: calc(-0.5 * var(--layout-gutter-x));
 }
-.row > * {
+:where(.admin-scope) .row > * {
   flex-shrink: 0;
   width: 100%;
   max-width: 100%;
@@ -122,51 +123,51 @@ svg {
   padding-left: calc(0.5 * var(--layout-gutter-x));
   margin-top: var(--layout-gutter-y);
 }
-.col-6 {
+:where(.admin-scope) .col-6 {
   flex: 0 0 auto;
   width: 50%;
 }
-.g-2 {
+:where(.admin-scope) .g-2 {
   --layout-gutter-x: 0.5rem;
   --layout-gutter-y: 0.5rem;
 }
-.g-3 {
+:where(.admin-scope) .g-3 {
   --layout-gutter-x: 1rem;
   --layout-gutter-y: 1rem;
 }
-.d-flex {
+:where(.admin-scope) .d-flex {
   display: flex !important;
 }
-.d-block {
+:where(.admin-scope) .d-block {
   display: block !important;
 }
-.gap-2 {
+:where(.admin-scope) .gap-2 {
   gap: 0.5rem !important;
 }
-.mt-2 {
+:where(.admin-scope) .mt-2 {
   margin-top: 0.5rem !important;
 }
-.mt-3 {
+:where(.admin-scope) .mt-3 {
   margin-top: 1rem !important;
 }
-.mt-4 {
+:where(.admin-scope) .mt-4 {
   margin-top: 1.5rem !important;
 }
-.mb-0 {
+:where(.admin-scope) .mb-0 {
   margin-bottom: 0 !important;
 }
-.w-100 {
+:where(.admin-scope) .w-100 {
   width: 100% !important;
 }
-.text-danger {
+:where(.admin-scope) .text-danger {
   color: #dc3545 !important;
 }
-.text-success {
+:where(.admin-scope) .text-success {
   color: #198754 !important;
 }
 
 /* Controles nativos; colores y tamaños de marca se aplican en la hoja del panel. */
-.btn {
+:where(.admin-scope) .btn {
   border: 1px solid transparent;
   background: transparent;
   text-align: center;
@@ -174,30 +175,30 @@ svg {
   vertical-align: middle;
   user-select: none;
 }
-.btn:disabled {
+:where(.admin-scope) .btn:disabled {
   opacity: 0.65;
 }
-.form-control,
-.form-select {
+:where(.admin-scope) .form-control,
+:where(.admin-scope) .form-select {
   display: block;
   width: 100%;
   min-width: 0;
   appearance: none;
   background-clip: padding-box;
 }
-.form-select {
+:where(.admin-scope) .form-select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23394b66' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 10px center;
   background-size: 12px 8px;
 }
-.form-control:disabled,
-.form-select:disabled {
+:where(.admin-scope) .form-control:disabled,
+:where(.admin-scope) .form-select:disabled {
   color: #667085;
   background-color: #f2f3f6;
   opacity: 1;
 }
-.form-check-input {
+:where(.admin-scope) .form-check-input {
   appearance: none;
   width: 1em;
   height: 1em;
@@ -210,27 +211,27 @@ svg {
   background-size: contain;
   vertical-align: top;
 }
-.form-check-input:checked {
+:where(.admin-scope) .form-check-input:checked {
   border-color: var(--primary, #5c1fb8);
   background-color: var(--primary, #5c1fb8);
 }
-.form-check-input:disabled {
+:where(.admin-scope) .form-check-input:disabled {
   opacity: 0.5;
 }
-.form-range {
+:where(.admin-scope) .form-range {
   display: block;
   width: 100%;
   padding: 0;
   appearance: none;
   background: transparent;
 }
-.form-range::-webkit-slider-runnable-track {
+:where(.admin-scope) .form-range::-webkit-slider-runnable-track {
   height: 0.4rem;
   border: 0;
   border-radius: 0.5rem;
   background: #e9ecef;
 }
-.form-range::-webkit-slider-thumb {
+:where(.admin-scope) .form-range::-webkit-slider-thumb {
   width: 1rem;
   height: 1rem;
   margin-top: -0.3rem;
@@ -239,51 +240,51 @@ svg {
   border-radius: 50%;
   background: var(--primary, #5c1fb8);
 }
-.form-range::-moz-range-track {
+:where(.admin-scope) .form-range::-moz-range-track {
   height: 0.4rem;
   border: 0;
   border-radius: 0.5rem;
   background: #e9ecef;
 }
-.form-range::-moz-range-thumb {
+:where(.admin-scope) .form-range::-moz-range-thumb {
   width: 1rem;
   height: 1rem;
   border: 0;
   border-radius: 50%;
   background: var(--primary, #5c1fb8);
 }
-.form-range:disabled::-webkit-slider-thumb {
+:where(.admin-scope) .form-range:disabled::-webkit-slider-thumb {
   background: #c4c9d2;
 }
-.form-range:disabled::-moz-range-thumb {
+:where(.admin-scope) .form-range:disabled::-moz-range-thumb {
   background: #c4c9d2;
 }
 
-.table-responsive {
+:where(.admin-scope) .table-responsive {
   position: relative;
   max-width: 100%;
   overflow-x: auto;
   overscroll-behavior-x: contain;
 }
-.table {
+:where(.admin-scope) .table {
   width: 100%;
   margin-bottom: 1rem;
   border-collapse: collapse;
   color: #102039;
 }
-.table th {
+:where(.admin-scope) .table th {
   text-align: inherit;
 }
-.table > :not(caption) > * > * {
+:where(.admin-scope) .table > :not(caption) > * > * {
   padding: 0.5rem;
   border-bottom: 1px solid #ececf3;
   vertical-align: inherit;
 }
-.progress {
+:where(.admin-scope) .progress {
   display: flex;
   overflow: hidden;
 }
-.progress-bar {
+:where(.admin-scope) .progress-bar {
   flex-direction: column;
   display: flex;
   justify-content: center;
@@ -292,7 +293,7 @@ svg {
   text-align: center;
   white-space: nowrap;
 }
-.visually-hidden {
+:where(.admin-scope) .visually-hidden {
   position: absolute !important;
   width: 1px !important;
   height: 1px !important;

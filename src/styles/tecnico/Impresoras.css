@@ -1,0 +1,792 @@
+/* scope: .tecnico-scope */
+
+/* =========================================
+   CONTENEDOR GENERAL
+========================================= */
+
+:where(.tecnico-scope) .impresoras {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: #302746;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+:where(.tecnico-scope) .impresoras-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+:where(.tecnico-scope) .impresoras-etiqueta {
+  color: #8053bd;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+:where(.tecnico-scope) .impresoras-encabezado h2 {
+  margin: 7px 0;
+  color: #302044;
+  font-size: 25px;
+}
+
+:where(.tecnico-scope) .impresoras-encabezado p {
+  margin: 0;
+  color: #85808e;
+  font-size: 13px;
+}
+
+/* =========================================
+   BOTÓN PRINCIPAL
+========================================= */
+
+:where(.tecnico-scope) .impresoras-boton-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 17px;
+  border: none;
+  border-radius: 8px;
+  background: #6d28d9;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+:where(.tecnico-scope) .impresoras-boton-principal:hover {
+  background: #5521aa;
+  transform: translateY(-1px);
+}
+
+:where(.tecnico-scope) .impresoras-boton-principal:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================
+   RESUMEN DEL INVENTARIO
+========================================= */
+
+:where(.tecnico-scope) .impresoras-barra-resumen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 17px 20px;
+  border: 1px solid #e8def5;
+  border-radius: 10px;
+  background: #f5f0fc;
+}
+
+:where(.tecnico-scope) .impresoras-total {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+:where(.tecnico-scope) .impresoras-total-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  background: #e9def8;
+  color: #6836a8;
+}
+
+:where(.tecnico-scope) .impresoras-total div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+:where(.tecnico-scope) .impresoras-total strong {
+  color: #352052;
+  font-size: 21px;
+}
+
+:where(.tecnico-scope) .impresoras-total span {
+  color: #81778c;
+  font-size: 11px;
+}
+
+:where(.tecnico-scope) .impresoras-resumen-estados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+:where(.tecnico-scope) .impresoras-resumen-estados span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #71677d;
+  font-size: 11px;
+}
+
+:where(.tecnico-scope) .punto {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+:where(.tecnico-scope) .punto.disponible {
+  background: #299b6a;
+}
+
+:where(.tecnico-scope) .punto.mantenimiento {
+  background: #d69b36;
+}
+
+:where(.tecnico-scope) .punto.fuera-servicio {
+  background: #d45c5c;
+}
+
+/* =========================================
+   CONTENEDOR DEL INVENTARIO
+========================================= */
+
+:where(.tecnico-scope) .impresoras-inventario {
+  padding: 22px;
+  border: 1px solid #e9e2f1;
+  border-radius: 11px;
+  background: #fff;
+}
+
+:where(.tecnico-scope) .impresoras-inventario-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+:where(.tecnico-scope) .impresoras-inventario-encabezado h3 {
+  margin: 0 0 6px;
+  color: #392b4d;
+  font-size: 16px;
+}
+
+:where(.tecnico-scope) .impresoras-inventario-encabezado p {
+  margin: 0;
+  color: #898391;
+  font-size: 12px;
+}
+
+/* =========================================
+   BUSCADOR
+========================================= */
+
+:where(.tecnico-scope) .impresoras-busqueda {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 310px;
+  padding: 10px 12px;
+  border: 1px solid #e4e0e9;
+  border-radius: 8px;
+  color: #898391;
+}
+
+:where(.tecnico-scope) .impresoras-busqueda:focus-within {
+  border-color: #9670ce;
+}
+
+:where(.tecnico-scope) .impresoras-busqueda input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #35404a;
+  font-size: 11px;
+}
+
+/* =========================================
+   FILTROS
+========================================= */
+
+:where(.tecnico-scope) .impresoras-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 22px 0;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #edf0f0;
+}
+
+:where(.tecnico-scope) .impresoras-filtro {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 11px;
+  border: 1px solid #e5e0eb;
+  border-radius: 7px;
+  background: white;
+  color: #716b7b;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+:where(.tecnico-scope) .impresoras-filtro span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 12px;
+  background: #f0edf4;
+  color: #716b7b;
+  font-size: 10px;
+}
+
+:where(.tecnico-scope) .impresoras-filtro:hover,
+:where(.tecnico-scope) .impresoras-filtro.activo {
+  border-color: #7140b8;
+  background: #f4effb;
+  color: #61329e;
+}
+
+:where(.tecnico-scope) .impresoras-filtro.activo span {
+  background: #e8ddf7;
+  color: #61329e;
+}
+
+/* =========================================
+   DISTRIBUCIÓN DE TARJETAS
+========================================= */
+
+:where(.tecnico-scope) .impresoras-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+/* =========================================
+   TARJETA DE IMPRESORA
+========================================= */
+
+:where(.tecnico-scope) .impresora-equipo {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e7e2ed;
+  border-radius: 10px;
+  background: #fff;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+:where(.tecnico-scope) .impresora-equipo:hover {
+  transform: translateY(-2px);
+  border-color: #d2bde9;
+  box-shadow: 0 7px 20px rgba(83, 43, 135, 0.08);
+}
+
+:where(.tecnico-scope) .impresora-equipo-superior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Fotografía o icono del equipo */
+
+:where(.tecnico-scope) .impresora-equipo-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #eee7f8;
+  color: #6939a9;
+}
+
+:where(.tecnico-scope) .impresora-equipo-icono img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Estado de la impresora */
+
+:where(.tecnico-scope) .impresora-estado {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+:where(.tecnico-scope) .impresora-estado.disponible {
+  background: #e7f6ee;
+  color: #258253;
+}
+
+:where(.tecnico-scope) .impresora-estado.mantenimiento {
+  background: #fff4df;
+  color: #a66e17;
+}
+
+:where(.tecnico-scope) .impresora-estado.fuera-servicio {
+  background: #fceaea;
+  color: #ba4848;
+}
+
+/* Identificación del equipo */
+
+:where(.tecnico-scope) .impresora-equipo-identificacion {
+  margin: 16px 0;
+}
+
+:where(.tecnico-scope) .impresora-equipo-identificacion > span {
+  color: #7040b9;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+:where(.tecnico-scope) .impresora-equipo-identificacion h4 {
+  margin: 6px 0 4px;
+  color: #352b43;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+:where(.tecnico-scope) .impresora-equipo-identificacion p {
+  margin: 0;
+  color: #898391;
+  font-size: 11px;
+}
+
+/* Información técnica */
+
+:where(.tecnico-scope) .impresora-equipo-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid #edf0f0;
+  border-bottom: 1px solid #edf0f0;
+}
+
+:where(.tecnico-scope) .impresora-equipo-datos div {
+  display: grid;
+  grid-template-columns: 17px 67px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+:where(.tecnico-scope) .impresora-equipo-datos svg {
+  color: #927bb2;
+}
+
+:where(.tecnico-scope) .impresora-equipo-datos span {
+  color: #898391;
+  font-size: 10px;
+}
+
+:where(.tecnico-scope) .impresora-equipo-datos strong {
+  color: #4d4358;
+  font-size: 10px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Botón de edición */
+
+:where(.tecnico-scope) .impresora-equipo-pie {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 13px;
+}
+
+:where(.tecnico-scope) .impresora-equipo-pie button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid #e4d8f3;
+  border-radius: 6px;
+  background: #f7f3fc;
+  color: #6737a6;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+:where(.tecnico-scope) .impresora-equipo-pie button:hover {
+  background: #eee5f8;
+}
+
+/* =========================================
+   ESTADO VACÍO
+========================================= */
+
+:where(.tecnico-scope) .impresoras-vacio {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 55px 15px;
+  text-align: center;
+}
+
+:where(.tecnico-scope) .impresoras-vacio-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 13px;
+  border-radius: 14px;
+  background: #eee7f8;
+  color: #6939a9;
+}
+
+:where(.tecnico-scope) .impresoras-vacio strong {
+  color: #443652;
+  font-size: 13px;
+}
+
+:where(.tecnico-scope) .impresoras-vacio p {
+  margin: 8px 0 18px;
+  color: #898391;
+  font-size: 11px;
+}
+
+/* =========================================
+   FONDO Y CONTENEDOR DEL MODAL
+========================================= */
+
+:where(.tecnico-scope) .impresoras-modal-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(35, 22, 49, 0.5);
+}
+
+:where(.tecnico-scope) .impresoras-modal {
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+  border-radius: 13px;
+  background: white;
+}
+
+/* Encabezado del modal */
+
+:where(.tecnico-scope) .impresoras-modal-encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+:where(.tecnico-scope) .impresoras-modal-encabezado span {
+  color: #7040b9;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+:where(.tecnico-scope) .impresoras-modal-encabezado h3 {
+  margin: 7px 0;
+  color: #392b4d;
+  font-size: 19px;
+}
+
+:where(.tecnico-scope) .impresoras-modal-encabezado p {
+  margin: 0;
+  color: #898391;
+  font-size: 11px;
+}
+
+:where(.tecnico-scope) .impresoras-modal-encabezado > button {
+  display: flex;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  color: #748184;
+  cursor: pointer;
+}
+
+/* =========================================
+   FORMULARIO
+========================================= */
+
+:where(.tecnico-scope) .impresoras-formulario {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+
+:where(.tecnico-scope) .impresoras-formulario label:not(.impresoras-foto-boton) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #51435f;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+:where(.tecnico-scope) .impresoras-formulario input:not([type="file"]) {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  border: 1px solid #e1dbe9;
+  border-radius: 7px;
+  outline: none;
+  color: #34484b;
+  font-size: 12px;
+}
+
+:where(.tecnico-scope) .impresoras-formulario input:focus {
+  border-color: #8052bf;
+}
+
+/* =========================================
+   FOTOGRAFÍA EN EL FORMULARIO
+========================================= */
+
+:where(.tecnico-scope) .impresoras-foto-campo {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px;
+  border: 1px dashed #d9c9ec;
+  border-radius: 10px;
+  background: #faf8fd;
+}
+
+:where(.tecnico-scope) .impresoras-foto-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+  overflow: hidden;
+  border: 1px solid #e5dcf0;
+  border-radius: 12px;
+  background: #eee7f8;
+  color: #7040b9;
+}
+
+:where(.tecnico-scope) .impresoras-foto-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:where(.tecnico-scope) .impresoras-foto-opciones {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 7px;
+}
+
+:where(.tecnico-scope) .impresoras-foto-opciones strong {
+  color: #392653;
+  font-size: 12px;
+}
+
+:where(.tecnico-scope) .impresoras-foto-opciones p {
+  margin: 0 0 3px;
+  color: #85808e;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+:where(.tecnico-scope) .impresoras-foto-boton {
+  display: inline-flex !important;
+  align-items: center;
+  flex-direction: row !important;
+  gap: 7px !important;
+  padding: 9px 12px;
+  border: 1px solid #d9c9ec;
+  border-radius: 7px;
+  background: #f0e9fa;
+  color: #6636a5 !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+:where(.tecnico-scope) .impresoras-foto-boton:hover {
+  background: #e8dcf6;
+}
+
+:where(.tecnico-scope) .impresoras-foto-boton input {
+  display: none;
+}
+
+:where(.tecnico-scope) .impresoras-foto-quitar {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #ba4c59;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+:where(.tecnico-scope) .impresoras-foto-opciones small {
+  color: #8052bf;
+  font-size: 10px;
+}
+
+:where(.tecnico-scope) .impresoras-foto-opciones .impresoras-foto-error {
+  color: #c04450;
+}
+
+/* =========================================
+   AVISO SOBRE EL ESTADO OPERATIVO
+========================================= */
+
+:where(.tecnico-scope) .impresoras-nota-estado {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f4effb;
+  color: #6836a8;
+}
+
+:where(.tecnico-scope) .impresoras-nota-estado svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+:where(.tecnico-scope) .impresoras-nota-estado p {
+  margin: 0;
+  color: #69577e;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   ACCIONES DEL MODAL
+========================================= */
+
+:where(.tecnico-scope) .impresoras-modal-acciones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+:where(.tecnico-scope) .impresoras-modal-acciones-derecha {
+  display: flex;
+  gap: 9px;
+  margin-left: auto;
+}
+
+:where(.tecnico-scope) .impresoras-boton-baja,
+:where(.tecnico-scope) .impresoras-boton-cancelar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 13px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:where(.tecnico-scope) .impresoras-boton-baja {
+  border: 1px solid #f0d4d4;
+  background: #fff7f7;
+  color: #bd4e4e;
+}
+
+:where(.tecnico-scope) .impresoras-boton-cancelar {
+  border: 1px solid #e2e0e8;
+  background: white;
+  color: #6d6575;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  :where(.tecnico-scope) .impresoras-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  :where(.tecnico-scope) .impresoras-encabezado,
+  :where(.tecnico-scope) .impresoras-inventario-encabezado {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  :where(.tecnico-scope) .impresoras-barra-resumen {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  :where(.tecnico-scope) .impresoras-resumen-estados {
+    gap: 10px 16px;
+  }
+
+  :where(.tecnico-scope) .impresoras-busqueda {
+    width: auto;
+  }
+
+  :where(.tecnico-scope) .impresoras-grid {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.tecnico-scope) .impresoras-formulario {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.tecnico-scope) .impresoras-foto-campo {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  :where(.tecnico-scope) .impresoras-modal-acciones {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  :where(.tecnico-scope) .impresoras-modal-acciones-derecha {
+    margin-left: 0;
+  }
+
+  :where(.tecnico-scope) .impresoras-modal-acciones button {
+    flex: 1;
+  }
+}

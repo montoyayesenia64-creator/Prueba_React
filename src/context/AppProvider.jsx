@@ -50,10 +50,10 @@ export default function AppProvider({ children }) {
   };
   // Traduce errores de almacenamiento en un aviso y libera recursos al desmontar.
   useEffect(() => {
-    const handleError = () =>
+    const handleError = (event) =>
       setToast({
         type: "warning",
-        message:
+        message: event.detail?.message ||
           "No se pudo guardar en este navegador. Verifica el espacio disponible o los permisos de almacenamiento.",
       });
     window.addEventListener("printsmart:storage-error", handleError);

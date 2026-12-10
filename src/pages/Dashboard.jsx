@@ -148,7 +148,7 @@ export default function Dashboard({ search, onHistory }) {
           <h2>Resultados de búsqueda</h2>
           {matches.length ? (
             matches.map((item) => (
-              <Link key={item.text} to={item.path}>
+              <Link key={item.text} to={"/admin" + item.path}>
                 {item.text}
               </Link>
             ))

@@ -1,0 +1,972 @@
+/* scope: .tecnico-scope */
+
+:where(.tecnico-scope) .dashboard-tecnico {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  color: #29243a;
+}
+
+/* HERO */
+
+:where(.tecnico-scope) .dashboard-hero {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  min-height: 255px;
+  overflow: hidden;
+  padding: 32px 38px;
+  color: #fff;
+  background: linear-gradient(115deg, #35205f 0%, #6338a5 55%, #8955d5 100%);
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(82, 48, 137, 0.16);
+}
+
+:where(.tecnico-scope) .dashboard-hero-contenido {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+}
+
+:where(.tecnico-scope) .dashboard-hero-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 17px;
+  color: #e3d4ff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+:where(.tecnico-scope) .dashboard-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 750;
+  letter-spacing: -1.5px;
+}
+
+:where(.tecnico-scope) .dashboard-hero-contenido > p {
+  max-width: 440px;
+  margin: 12px 0 18px;
+  color: #e5dafa;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+:where(.tecnico-scope) .dashboard-hero-fecha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: #e8defa;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+:where(.tecnico-scope) .dashboard-hero-boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  color: #57328f;
+  background: #fff;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+:where(.tecnico-scope) .dashboard-hero-boton:hover {
+  background: #f3ebff;
+  transform: translateY(-2px);
+}
+
+:where(.tecnico-scope) .dashboard-hero-resumen {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 210px;
+  padding: 22px 18px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 17px;
+  backdrop-filter: blur(10px);
+}
+
+:where(.tecnico-scope) .dashboard-hero-circulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  margin-bottom: 10px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.17);
+  border-radius: 16px;
+}
+
+:where(.tecnico-scope) .dashboard-hero-resumen > span {
+  color: #e7dcf8;
+  font-size: 11px;
+}
+
+:where(.tecnico-scope) .dashboard-hero-resumen > strong {
+  margin: 3px 0 8px;
+  color: #fff;
+  font-size: 39px;
+  font-weight: 750;
+}
+
+:where(.tecnico-scope) .dashboard-hero-linea {
+  width: 100%;
+  height: 1px;
+  margin: 5px 0 13px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+:where(.tecnico-scope) .dashboard-hero-dato {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  margin-top: 9px;
+  color: #eee5fb;
+  font-size: 10px;
+  text-align: center;
+}
+
+:where(.tecnico-scope) .dashboard-hero-dato svg {
+  flex-shrink: 0;
+  color: #d7c1ff;
+}
+
+:where(.tecnico-scope) .dashboard-hero-decoracion {
+  position: absolute;
+  top: -125px;
+  right: 130px;
+  width: 370px;
+  height: 370px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+:where(.tecnico-scope) .dashboard-hero-decoracion::before,
+:where(.tecnico-scope) .dashboard-hero-decoracion::after {
+  position: absolute;
+  content: "";
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+}
+
+:where(.tecnico-scope) .dashboard-hero-decoracion::before {
+  inset: 35px;
+}
+
+:where(.tecnico-scope) .dashboard-hero-decoracion::after {
+  inset: 75px;
+}
+
+/* ENCABEZADOS DE SECCIÓN */
+
+:where(.tecnico-scope) .dashboard-seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+:where(.tecnico-scope) .dashboard-seccion-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 15px;
+}
+
+:where(.tecnico-scope) .dashboard-seccion-etiqueta {
+  display: block;
+  margin-bottom: 6px;
+  color: #9873d4;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+}
+
+:where(.tecnico-scope) .dashboard-seccion-encabezado h2,
+:where(.tecnico-scope) .dashboard-accesos-texto h2,
+:where(.tecnico-scope) .dashboard-actividad-encabezado h2 {
+  margin: 0;
+  color: #2d283c;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+:where(.tecnico-scope) .dashboard-datos-actualizados {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #898596;
+  font-size: 10px;
+}
+
+:where(.tecnico-scope) .dashboard-datos-actualizados > span {
+  width: 7px;
+  height: 7px;
+  background: #35b981;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #e1f7ec;
+}
+
+/* TARJETAS */
+
+:where(.tecnico-scope) .dashboard-indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+:where(.tecnico-scope) .dashboard-tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 19px;
+  background: #fff;
+  border: 1px solid #efedf4;
+  border-radius: 15px;
+  text-decoration: none;
+  box-shadow: 0 3px 12px rgba(37, 27, 62, 0.025);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+:where(.tecnico-scope) .dashboard-tarjeta::after {
+  position: absolute;
+  right: -25px;
+  bottom: -42px;
+  width: 105px;
+  height: 105px;
+  content: "";
+  background: var(--tarjeta-fondo);
+  border-radius: 50%;
+  opacity: 0.65;
+  transition: transform 0.25s ease;
+}
+
+:where(.tecnico-scope) .dashboard-tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(45, 32, 75, 0.09);
+}
+
+:where(.tecnico-scope) .dashboard-tarjeta:hover::after {
+  transform: scale(1.2);
+}
+
+:where(.tecnico-scope) .tarjeta-impresoras {
+  --tarjeta-color: #8656d5;
+  --tarjeta-fondo: #f1eaff;
+}
+
+:where(.tecnico-scope) .tarjeta-mantenimientos {
+  --tarjeta-color: #e49a42;
+  --tarjeta-fondo: #fff2df;
+}
+
+:where(.tecnico-scope) .tarjeta-diagnosticos {
+  --tarjeta-color: #e16d7a;
+  --tarjeta-fondo: #ffedf0;
+}
+
+:where(.tecnico-scope) .tarjeta-pruebas {
+  --tarjeta-color: #35a77a;
+  --tarjeta-fondo: #e8f8f0;
+}
+
+:where(.tecnico-scope) .dashboard-tarjeta-arriba {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+:where(.tecnico-scope) .dashboard-tarjeta-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  color: var(--tarjeta-color);
+  background: var(--tarjeta-fondo);
+  border-radius: 13px;
+}
+
+:where(.tecnico-scope) .dashboard-flecha {
+  color: #b3afbd;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+:where(.tecnico-scope) .dashboard-tarjeta:hover .dashboard-flecha {
+  color: var(--tarjeta-color);
+  transform: translate(2px, -2px);
+}
+
+:where(.tecnico-scope) .dashboard-tarjeta-titulo {
+  position: relative;
+  z-index: 1;
+  margin-top: 5px;
+  color: #777283;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+:where(.tecnico-scope) .dashboard-tarjeta > strong {
+  position: relative;
+  z-index: 1;
+  color: #2d293a;
+  font-size: 34px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+:where(.tecnico-scope) .dashboard-tarjeta > small {
+  position: relative;
+  z-index: 1;
+  color: #a09cab;
+  font-size: 10px;
+}
+
+/* ACCESOS RÁPIDOS */
+
+:where(.tecnico-scope) .dashboard-accesos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #efedf4;
+  border-radius: 15px;
+}
+
+:where(.tecnico-scope) .dashboard-accesos-texto {
+  flex-shrink: 0;
+}
+
+:where(.tecnico-scope) .dashboard-accesos-texto h2 {
+  font-size: 16px;
+}
+
+:where(.tecnico-scope) .dashboard-accesos-texto p {
+  margin: 6px 0 0;
+  color: #918d9b;
+  font-size: 11px;
+}
+
+:where(.tecnico-scope) .dashboard-accesos-lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 65%;
+}
+
+:where(.tecnico-scope) .dashboard-acceso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 11px;
+  background: #faf9fc;
+  border: 1px solid #f0edf5;
+  border-radius: 11px;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+:where(.tecnico-scope) .dashboard-acceso:hover {
+  background: #f6f1ff;
+  border-color: #dfd0f8;
+}
+
+:where(.tecnico-scope) .dashboard-acceso-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+:where(.tecnico-scope) .dashboard-acceso-icono.morado {
+  color: #8656d5;
+  background: #f0eaff;
+}
+
+:where(.tecnico-scope) .dashboard-acceso-icono.azul {
+  color: #5286ca;
+  background: #eaf2ff;
+}
+
+:where(.tecnico-scope) .dashboard-acceso-icono.naranja {
+  color: #df923d;
+  background: #fff1df;
+}
+
+:where(.tecnico-scope) .dashboard-acceso > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+:where(.tecnico-scope) .dashboard-acceso strong {
+  overflow: hidden;
+  color: #403b4d;
+  font-size: 10px;
+  text-overflow: ellipsis;
+}
+
+:where(.tecnico-scope) .dashboard-acceso small {
+  overflow: hidden;
+  color: #9b97a4;
+  font-size: 9px;
+  text-overflow: ellipsis;
+}
+
+:where(.tecnico-scope) .dashboard-acceso > svg {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: #aaa5b4;
+}
+
+/* ACTIVIDAD RECIENTE */
+
+:where(.tecnico-scope) .dashboard-actividad {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #efedf4;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(37, 27, 62, 0.025);
+}
+
+:where(.tecnico-scope) .dashboard-actividad-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 21px 23px;
+  border-bottom: 1px solid #f0edf4;
+}
+
+:where(.tecnico-scope) .dashboard-actividad-encabezado h2 {
+  font-size: 18px;
+}
+
+:where(.tecnico-scope) .dashboard-actividad-encabezado p {
+  margin: 6px 0 0;
+  color: #9692a0;
+  font-size: 11px;
+}
+
+:where(.tecnico-scope) .dashboard-actividad-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  color: #8656d5;
+  background: #f1eaff;
+  border-radius: 12px;
+}
+
+:where(.tecnico-scope) .dashboard-actividad-derecha {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+:where(.tecnico-scope) .dashboard-ver-mas {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  color: #8054c7;
+  background: #f4efff;
+  border: 1px solid #e9defb;
+  border-radius: 9px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+:where(.tecnico-scope) .dashboard-ver-mas:hover {
+  color: #fff;
+  background: #8054c7;
+  border-color: #8054c7;
+}
+
+:where(.tecnico-scope) .dashboard-tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+}
+
+:where(.tecnico-scope) .dashboard-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+:where(.tecnico-scope) .dashboard-tabla th {
+  padding: 13px 18px;
+  color: #9692a0;
+  background: #faf9fc;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.6px;
+}
+
+:where(.tecnico-scope) .dashboard-tabla td {
+  padding: 14px 18px;
+  border-top: 1px solid #f3f1f6;
+  color: #6e697a;
+  font-size: 11px;
+}
+
+:where(.tecnico-scope) .dashboard-tabla tbody tr {
+  transition: background 0.15s ease;
+}
+
+:where(.tecnico-scope) .dashboard-tabla tbody tr:hover {
+  background: #fcfbfe;
+}
+
+:where(.tecnico-scope) .dashboard-codigo {
+  color: #8054c7;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+:where(.tecnico-scope) .dashboard-tipo-actividad {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 230px;
+}
+
+:where(.tecnico-scope) .dashboard-tipo-actividad > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+:where(.tecnico-scope) .dashboard-tipo-actividad strong {
+  color: #3b3649;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+:where(.tecnico-scope) .dashboard-tipo-actividad small {
+  overflow: hidden;
+  max-width: 180px;
+  color: #9a96a3;
+  font-size: 9px;
+  text-overflow: ellipsis;
+}
+
+:where(.tecnico-scope) .dashboard-tipo-icono {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+}
+
+:where(.tecnico-scope) .dashboard-tipo-icono.diagnostico {
+  color: #8656d5;
+  background: #f0eaff;
+}
+
+:where(.tecnico-scope) .dashboard-tipo-icono.mantenimiento {
+  color: #df923d;
+  background: #fff1df;
+}
+
+:where(.tecnico-scope) .dashboard-estado {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+:where(.tecnico-scope) .dashboard-estado.estado-pendiente,
+:where(.tecnico-scope) .dashboard-estado.estado-programado {
+  color: #bd812b;
+  background: #fff4df;
+}
+
+:where(.tecnico-scope) .dashboard-estado.estado-en-revision,
+:where(.tecnico-scope) .dashboard-estado.estado-en-proceso {
+  color: #477fc1;
+  background: #eaf2ff;
+}
+
+:where(.tecnico-scope) .dashboard-estado.estado-finalizado {
+  color: #32946d;
+  background: #e6f6ed;
+}
+
+:where(.tecnico-scope) .dashboard-fecha-tabla {
+  color: #9995a2 !important;
+  font-size: 10px !important;
+}
+
+/* ESTADO VACÍO */
+
+:where(.tecnico-scope) .dashboard-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 43px 20px;
+  text-align: center;
+}
+
+:where(.tecnico-scope) .dashboard-vacio-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 3px;
+  color: #946fd0;
+  background: #f2edfb;
+  border-radius: 17px;
+}
+
+:where(.tecnico-scope) .dashboard-vacio strong {
+  color: #494456;
+  font-size: 13px;
+}
+
+:where(.tecnico-scope) .dashboard-vacio span {
+  color: #a09ba9;
+  font-size: 11px;
+}
+
+/* MODAL DE ACTIVIDAD */
+
+:where(.tecnico-scope) .dashboard-modal-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: rgba(26, 19, 42, 0.58);
+  backdrop-filter: blur(5px);
+  animation: tecnico-scope-dashboard-dashboard-aparecer 0.2s ease;
+}
+
+:where(.tecnico-scope) .dashboard-modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1100px;
+  max-height: 85vh;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eeeaf5;
+  border-radius: 17px;
+  box-shadow: 0 20px 70px rgba(20, 12, 39, 0.25);
+  animation: tecnico-scope-dashboard-dashboard-subir 0.25s ease;
+}
+
+:where(.tecnico-scope) .dashboard-modal-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 23px 25px;
+  border-bottom: 1px solid #f0edf5;
+}
+
+:where(.tecnico-scope) .dashboard-modal-encabezado h2 {
+  margin: 0;
+  color: #2d283c;
+  font-size: 21px;
+  font-weight: 750;
+}
+
+:where(.tecnico-scope) .dashboard-modal-encabezado p {
+  margin: 6px 0 0;
+  color: #9692a0;
+  font-size: 11px;
+}
+
+:where(.tecnico-scope) .dashboard-modal-cerrar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 37px;
+  height: 37px;
+  color: #777283;
+  background: #f5f3f8;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+:where(.tecnico-scope) .dashboard-modal-cerrar:hover {
+  color: #fff;
+  background: #e16d7a;
+}
+
+:where(.tecnico-scope) .dashboard-modal-resumen {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 25px;
+  color: #8054c7;
+  background: #faf8fe;
+  font-size: 11px;
+  font-weight: 650;
+  border-bottom: 1px solid #f0edf5;
+}
+
+:where(.tecnico-scope) .dashboard-modal-contenido {
+  flex: 1;
+  min-height: 100px;
+  overflow: auto;
+}
+
+:where(.tecnico-scope) .dashboard-modal-contenido .dashboard-tabla {
+  min-width: 800px;
+}
+
+:where(.tecnico-scope) .dashboard-modal-contenido .dashboard-tabla th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f8f6fb;
+}
+
+:where(.tecnico-scope) .dashboard-modal-contenido .dashboard-tabla td {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+:where(.tecnico-scope) .dashboard-modal-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 25px;
+  border-top: 1px solid #f0edf5;
+}
+
+:where(.tecnico-scope) .dashboard-modal-pie span {
+  color: #aaa5b3;
+  font-size: 10px;
+}
+
+:where(.tecnico-scope) .dashboard-modal-pie button {
+  padding: 9px 19px;
+  color: #fff;
+  background: #8054c7;
+  border: none;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+:where(.tecnico-scope) .dashboard-modal-pie button:hover {
+  background: #6840aa;
+}
+
+/* ANIMACIONES */
+
+@keyframes tecnico-scope-dashboard-dashboard-aparecer {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tecnico-scope-dashboard-dashboard-subir {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* PIE */
+
+:where(.tecnico-scope) .dashboard-pie {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 0 3px 5px;
+  color: #aaa6b2;
+  font-size: 10px;
+}
+
+:where(.tecnico-scope) .dashboard-pie span:first-child {
+  color: #8b65c7;
+  font-weight: 700;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1150px) {
+  :where(.tecnico-scope) .dashboard-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :where(.tecnico-scope) .dashboard-accesos {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  :where(.tecnico-scope) .dashboard-accesos-lista {
+    width: 100%;
+  }
+}
+
+@media (max-width: 750px) {
+  :where(.tecnico-scope) .dashboard-hero {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 27px;
+  }
+
+  :where(.tecnico-scope) .dashboard-hero-resumen {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    width: 100%;
+    gap: 5px 13px;
+    text-align: left;
+  }
+
+  :where(.tecnico-scope) .dashboard-hero-circulo {
+    grid-row: span 2;
+    margin: 0;
+  }
+
+  :where(.tecnico-scope) .dashboard-hero-resumen > span {
+    align-self: end;
+  }
+
+  :where(.tecnico-scope) .dashboard-hero-resumen > strong {
+    align-self: start;
+    margin: 0;
+    font-size: 25px;
+  }
+
+  :where(.tecnico-scope) .dashboard-hero-linea,
+  :where(.tecnico-scope) .dashboard-hero-dato {
+    grid-column: span 2;
+  }
+
+  :where(.tecnico-scope) .dashboard-hero-dato {
+    justify-content: flex-start;
+  }
+
+  :where(.tecnico-scope) .dashboard-accesos-lista {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  :where(.tecnico-scope) .dashboard-actividad-derecha {
+    gap: 7px;
+  }
+
+  :where(.tecnico-scope) .dashboard-ver-mas {
+    padding: 8px;
+    font-size: 9px;
+  }
+
+  :where(.tecnico-scope) .dashboard-modal-fondo {
+    padding: 12px;
+  }
+
+  :where(.tecnico-scope) .dashboard-modal {
+    max-height: 90vh;
+    border-radius: 13px;
+  }
+
+  :where(.tecnico-scope) .dashboard-modal-encabezado {
+    padding: 17px;
+  }
+
+  :where(.tecnico-scope) .dashboard-modal-resumen {
+    padding: 12px 17px;
+  }
+
+  :where(.tecnico-scope) .dashboard-modal-pie {
+    padding: 13px 17px;
+  }
+}
+
+@media (max-width: 520px) {
+  :where(.tecnico-scope) .dashboard-indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.tecnico-scope) .dashboard-seccion-encabezado {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  :where(.tecnico-scope) .dashboard-hero {
+    padding: 23px;
+    border-radius: 15px;
+  }
+
+  :where(.tecnico-scope) .dashboard-hero h1 {
+    font-size: 31px;
+  }
+
+  :where(.tecnico-scope) .dashboard-actividad-encabezado {
+    padding: 17px;
+  }
+
+  :where(.tecnico-scope) .dashboard-tabla th,
+  :where(.tecnico-scope) .dashboard-tabla td {
+    padding: 12px;
+  }
+
+  :where(.tecnico-scope) .dashboard-pie {
+    flex-direction: column;
+    gap: 5px;
+  }
+}

@@ -59,7 +59,7 @@ export default function NewJobForm({ onClose, quote }) {
     );
     notify("Trabajo creado. Ya puedes revisarlo en Pedidos.");
     onClose();
-    navigate("/pedidos");
+    navigate("/admin/pedidos");
   };
   return (
     <form onSubmit={submit} className="form-stack">

@@ -38,7 +38,7 @@ export default function Sidebar({
       className={`sidebar ${collapsed ? "collapsed" : ""}`}
       aria-label="Menú principal"
     >
-      <NavLink className="sidebar-marca" to="/dashboard" onClick={onNavigate}>
+      <NavLink className="sidebar-marca" to="/admin/dashboard" onClick={onNavigate}>
         <img
           className="sidebar-logo"
           src={`${import.meta.env.BASE_URL}logo2.jpeg`}
@@ -61,7 +61,7 @@ export default function Sidebar({
         {options.map(([id, name, icon]) => (
           <NavLink
             key={id}
-            to={`/${id}`}
+            to={`/admin/${id}`}
             onClick={onNavigate}
             className={({ isActive }) => `nav-item ${isActive ? "activo" : ""}`}
             title={collapsed ? name : undefined}

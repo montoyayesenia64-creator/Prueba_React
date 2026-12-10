@@ -1,9 +1,10 @@
+/* scope: .public-scope */
 
 /* ==========================================
    FONDO DEL CARRITO
 ========================================== */
 
-.fondo-carrito {
+:where(.public-scope) .fondo-carrito {
     position: fixed;
 
     top: 0;
@@ -27,7 +28,7 @@
    PANEL LATERAL
 ========================================== */
 
-.panel-carrito {
+:where(.public-scope) .panel-carrito {
     width: 440px;
     max-width: 100%;
 
@@ -47,11 +48,11 @@
     box-shadow: -5px 0 30px rgba(0, 0, 0, 0.4);
 
     /* Animación de entrada */
-    animation: entradaCarrito 0.3s ease;
+    animation: public-scope-carrito-entradaCarrito 0.3s ease;
 }
 
 /* Desplazamiento desde la derecha */
-@keyframes entradaCarrito {
+@keyframes public-scope-carrito-entradaCarrito {
 
     from {
         transform: translateX(100%);
@@ -68,7 +69,7 @@
    ENCABEZADO DEL CARRITO
 ========================================== */
 
-.encabezado-carrito {
+:where(.public-scope) .encabezado-carrito {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -77,7 +78,7 @@
 }
 
 /* Título e icono */
-.titulo-carrito {
+:where(.public-scope) .titulo-carrito {
     display: flex;
     align-items: center;
 
@@ -86,7 +87,7 @@
     color: #B66AFF;
 }
 
-.titulo-carrito h2 {
+:where(.public-scope) .titulo-carrito h2 {
     color: white;
 
     font-size: 24px;
@@ -95,7 +96,7 @@
 }
 
 /* Botón para cerrar */
-.cerrar-carrito {
+:where(.public-scope) .cerrar-carrito {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -114,14 +115,14 @@
     cursor: pointer;
 }
 
-.cerrar-carrito:hover {
+:where(.public-scope) .cerrar-carrito:hover {
     background-color: #30213E;
 
     color: white;
 }
 
 /* Cantidad de productos */
-.cantidad-carrito {
+:where(.public-scope) .cantidad-carrito {
     color: #B7A7C8;
 
     font-size: 14px;
@@ -138,7 +139,7 @@
    LISTA DE PRODUCTOS
 ========================================== */
 
-.lista-carrito {
+:where(.public-scope) .lista-carrito {
     flex: 1;
 
     /* Permite desplazarse si hay muchos productos */
@@ -152,7 +153,7 @@
 }
 
 /* Tarjeta de cada producto */
-.producto-carrito {
+:where(.public-scope) .producto-carrito {
     display: flex;
     align-items: flex-start;
 
@@ -164,7 +165,7 @@
 }
 
 /* Imagen del producto */
-.imagen-producto-carrito {
+:where(.public-scope) .imagen-producto-carrito {
     width: 85px;
     height: 95px;
 
@@ -179,13 +180,13 @@
 }
 
 /* Información del producto */
-.informacion-carrito {
+:where(.public-scope) .informacion-carrito {
     flex: 1;
 
     min-width: 0;
 }
 
-.informacion-carrito h3 {
+:where(.public-scope) .informacion-carrito h3 {
     font-size: 15px;
 
     color: white;
@@ -196,7 +197,7 @@
 }
 
 /* Precio individual */
-.precio-carrito {
+:where(.public-scope) .precio-carrito {
     color: #C9A7F5;
 
     font-size: 15px;
@@ -206,7 +207,7 @@
 }
 
 /* Subtotal del producto */
-.subtotal-carrito {
+:where(.public-scope) .subtotal-carrito {
     color: #B7A7C8;
 
     font-size: 12px;
@@ -219,7 +220,7 @@
    CONTROLES DE CANTIDAD
 ========================================== */
 
-.controles-cantidad {
+:where(.public-scope) .controles-cantidad {
     display: flex;
     align-items: center;
 
@@ -227,7 +228,7 @@
 }
 
 /* Botones de aumentar y disminuir */
-.controles-cantidad button {
+:where(.public-scope) .controles-cantidad button {
     width: 28px;
     height: 28px;
 
@@ -246,13 +247,13 @@
     cursor: pointer;
 }
 
-.controles-cantidad button:hover {
+:where(.public-scope) .controles-cantidad button:hover {
     background-color: #7915D5;
 
     color: white;
 }
 
-.controles-cantidad span {
+:where(.public-scope) .controles-cantidad span {
     color: white;
 
     font-size: 14px;
@@ -263,7 +264,7 @@
 }
 
 /* Botón para eliminar productos */
-.eliminar-producto {
+:where(.public-scope) .eliminar-producto {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -281,7 +282,7 @@
     cursor: pointer;
 }
 
-.eliminar-producto:hover {
+:where(.public-scope) .eliminar-producto:hover {
     background-color: rgba(248, 113, 113, 0.15);
 }
 
@@ -290,7 +291,7 @@
    CARRITO VACÍO
 ========================================== */
 
-.carrito-vacio {
+:where(.public-scope) .carrito-vacio {
     min-height: 100%;
 
     display: flex;
@@ -306,7 +307,7 @@
 }
 
 /* Círculo decorativo del icono */
-.icono-carrito-vacio {
+:where(.public-scope) .icono-carrito-vacio {
     width: 105px;
     height: 105px;
 
@@ -325,7 +326,7 @@
     margin-bottom: 20px;
 }
 
-.carrito-vacio h3 {
+:where(.public-scope) .carrito-vacio h3 {
     font-size: 21px;
 
     color: white;
@@ -333,7 +334,7 @@
     margin: 0 0 12px;
 }
 
-.carrito-vacio p {
+:where(.public-scope) .carrito-vacio p {
     color: #B7A7C8;
 
     font-size: 15px;
@@ -344,7 +345,7 @@
 }
 
 /* Botón para regresar al catálogo */
-.btn-explorar-carrito {
+:where(.public-scope) .btn-explorar-carrito {
     background-color: #7915D5;
 
     color: white;
@@ -361,7 +362,7 @@
     transition: 0.3s;
 }
 
-.btn-explorar-carrito:hover {
+:where(.public-scope) .btn-explorar-carrito:hover {
     background-color: #A855F7;
 }
 
@@ -370,7 +371,7 @@
    RESUMEN DE LA COMPRA
 ========================================== */
 
-.resumen-carrito {
+:where(.public-scope) .resumen-carrito {
     padding: 22px;
 
     background-color: #100C18;
@@ -379,7 +380,7 @@
 }
 
 /* Organiza el título y el precio total */
-.total-carrito {
+:where(.public-scope) .total-carrito {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -389,7 +390,7 @@
     margin-bottom: 22px;
 }
 
-.total-carrito h3 {
+:where(.public-scope) .total-carrito h3 {
     font-size: 19px;
 
     color: white;
@@ -397,7 +398,7 @@
     margin: 0;
 }
 
-.total-carrito span {
+:where(.public-scope) .total-carrito span {
     color: #B66AFF;
 
     font-size: 23px;
@@ -405,7 +406,7 @@
 }
 
 /* Botón para continuar con la compra */
-.btn-continuar-compra {
+:where(.public-scope) .btn-continuar-compra {
     display: block;
 
     width: 100%;
@@ -428,12 +429,12 @@
     transition: 0.3s;
 }
 
-.btn-continuar-compra:hover {
+:where(.public-scope) .btn-continuar-compra:hover {
     background-color: #A855F7;
 }
 
 /* Botón para seguir explorando */
-.btn-seguir-comprando {
+:where(.public-scope) .btn-seguir-comprando {
     display: block;
 
     text-align: center;
@@ -446,7 +447,7 @@
     margin-top: 17px;
 }
 
-.btn-seguir-comprando:hover {
+:where(.public-scope) .btn-seguir-comprando:hover {
     color: white;
 }
 
@@ -457,32 +458,32 @@
 
 @media (max-width: 480px) {
 
-    .panel-carrito {
+    :where(.public-scope) .panel-carrito {
         width: 100%;
     }
 
-    .encabezado-carrito {
+    :where(.public-scope) .encabezado-carrito {
         padding: 20px 16px 10px;
     }
 
-    .titulo-carrito h2 {
+    :where(.public-scope) .titulo-carrito h2 {
         font-size: 21px;
     }
 
-    .lista-carrito {
+    :where(.public-scope) .lista-carrito {
         padding: 15px;
     }
 
-    .imagen-producto-carrito {
+    :where(.public-scope) .imagen-producto-carrito {
         width: 70px;
         height: 85px;
     }
 
-    .resumen-carrito {
+    :where(.public-scope) .resumen-carrito {
         padding: 18px;
     }
 
-    .total-carrito span {
+    :where(.public-scope) .total-carrito span {
         font-size: 21px;
     }
 
