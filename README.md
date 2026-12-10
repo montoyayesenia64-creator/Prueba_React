@@ -257,10 +257,17 @@ sensible ni gestionar operaciones reales de producción.
 - [ ] Implementación de integración y despliegue continuo.
 - [ ] Despliegue en un entorno de producción.
 
-## Equipo de desarrollo
+##  Equipo de Desarrollo
 
-Proyecto desarrollado de manera colaborativa por el equipo
-de PrintSmart 3D.
+<div align="center">
+
+| Nombre | Rol |
+|--------|-----|
+|  **Yesenia Montoya Silva** | Desarrolladora |
+|  **Eilin Jireth Martin Loaiza** | Desarrolladora |
+|  **Jade Valentina Cupitra Largo** | Desarrolladora |
+|  **Moises Agustin Stredel Berrocal** | Desarrollador |
+|  **Camilo Andres Zambrano Vasquez** | Desarrollador |
 
 ## Repositorio oficial
 
