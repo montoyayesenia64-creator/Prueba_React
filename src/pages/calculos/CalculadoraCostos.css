@@ -1,0 +1,310 @@
+/* scope: .operario-scope */
+
+/* CONTENEDOR PRINCIPAL */
+:where(.operario-scope) .calculadora-costos {
+  width: 100%;
+  padding: 28px;
+  color: #252238;
+  background: #ffffff;
+  border: 1px solid #e9e5f0;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(35, 20, 55, 0.06);
+  box-sizing: border-box;
+}
+
+/* ENCABEZADO */
+:where(.operario-scope) .calculadora-costos-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 23px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #eeeaf4;
+}
+
+:where(.operario-scope) .calculadora-costos-icon {
+  width: 55px;
+  height: 55px;
+  min-width: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #7915d5, #a34bea);
+  color: #ffffff;
+  box-shadow: 0 5px 12px rgba(121, 21, 213, 0.2);
+}
+
+:where(.operario-scope) .calculadora-costos-header h2 {
+  margin: 0 0 6px;
+  color: #252033;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+:where(.operario-scope) .calculadora-costos-header p {
+  margin: 0;
+  color: #777184;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* SECCIONES */
+:where(.operario-scope) .costos-section {
+  padding: 24px 0;
+  border-bottom: 1px solid #eeeaf4;
+}
+
+:where(.operario-scope) .costos-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  color: #30283b;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+:where(.operario-scope) .costos-section h3 svg {
+  color: #8b35d6;
+}
+
+/* CAMPOS */
+:where(.operario-scope) .costos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 21px;
+}
+
+:where(.operario-scope) .costos-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+:where(.operario-scope) .costos-full {
+  grid-column: 1 / -1;
+}
+
+:where(.operario-scope) .costos-field label {
+  color: #393246;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:where(.operario-scope) .costos-field input {
+  width: 100%;
+  height: 47px;
+  padding: 0 14px;
+  border: 1px solid #ded9e8;
+  border-radius: 10px;
+  background: #faf9fc;
+  color: #30283b;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+:where(.operario-scope) .costos-field input::placeholder {
+  color: #aaa4b5;
+}
+
+:where(.operario-scope) .costos-field input:focus {
+  border-color: #8d35d6;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(141, 53, 214, 0.11);
+}
+
+/* BOTONES */
+:where(.operario-scope) .costos-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 27px;
+}
+
+:where(.operario-scope) .costos-actions button {
+  min-height: 45px;
+  padding: 0 21px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+:where(.operario-scope) .costos-btn-calcular {
+  color: #ffffff;
+  background: linear-gradient(135deg, #7915d5, #9639df);
+  box-shadow: 0 4px 10px rgba(121, 21, 213, 0.18);
+}
+
+:where(.operario-scope) .costos-btn-calcular:hover {
+  background: #6810bd;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(121, 21, 213, 0.24);
+}
+
+:where(.operario-scope) .costos-btn-limpiar {
+  color: #62576f;
+  background: #f1eef5;
+}
+
+:where(.operario-scope) .costos-btn-limpiar:hover {
+  color: #7915d5;
+  background: #e9ddf5;
+}
+
+/* RESULTADOS */
+:where(.operario-scope) .costos-resultados {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #eeeaf4;
+  animation: operario-scope-calculadoracostos-costosFadeIn 0.3s ease;
+}
+
+:where(.operario-scope) .costos-resultados h3 {
+  margin: 0 0 18px;
+  color: #30283b;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+:where(.operario-scope) .costos-resultados-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+:where(.operario-scope) .costos-result-card {
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 11px;
+  padding: 19px;
+  border: 1px solid #eee7f6;
+  border-radius: 13px;
+  background: #faf8fd;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+:where(.operario-scope) .costos-result-card:hover {
+  border-color: #d9c0f0;
+  transform: translateY(-2px);
+}
+
+:where(.operario-scope) .costos-result-card span {
+  color: #777184;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+:where(.operario-scope) .costos-result-card strong {
+  color: #7915d5;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+:where(.operario-scope) .costos-result-card .ganancia-valor {
+  color: #21834b;
+}
+
+/* PRECIO DE VENTA FINAL */
+:where(.operario-scope) .precio-venta-final {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 23px;
+  border: 1px solid #e2d1f5;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f5edff, #eee4fb);
+}
+
+:where(.operario-scope) .precio-venta-final span {
+  color: #6544a6;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+:where(.operario-scope) .precio-venta-final strong {
+  color: #7915d5;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+/* ANIMACIÓN */
+@keyframes operario-scope-calculadoracostos-costosFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  :where(.operario-scope) .calculadora-costos {
+    padding: 20px;
+  }
+
+  :where(.operario-scope) .costos-grid,
+  :where(.operario-scope) .costos-resultados-grid {
+    gap: 13px;
+  }
+}
+
+@media (max-width: 520px) {
+  :where(.operario-scope) .calculadora-costos {
+    padding: 16px;
+  }
+
+  :where(.operario-scope) .calculadora-costos-header {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  :where(.operario-scope) .calculadora-costos-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+  }
+
+  :where(.operario-scope) .calculadora-costos-header h2 {
+    font-size: 18px;
+  }
+
+  :where(.operario-scope) .costos-grid,
+  :where(.operario-scope) .costos-resultados-grid {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.operario-scope) .costos-full {
+    grid-column: auto;
+  }
+
+  :where(.operario-scope) .costos-actions {
+    flex-direction: column;
+  }
+
+  :where(.operario-scope) .costos-actions button {
+    width: 100%;
+  }
+
+  :where(.operario-scope) .precio-venta-final strong {
+    font-size: 25px;
+  }
+}

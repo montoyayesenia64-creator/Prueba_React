@@ -23,6 +23,12 @@ import { getSession, clearSession, rolePath } from './utils/session';
 import { usePersistentState } from './hooks/usePersistentState';
 import Cliente from './pages/cliente/Cliente';
 import Operario from './pages/operario/Operario';
+import InicioOperario from './pages/iniciooperario/InicioOperario';
+import PedidosOperario from './pages/pedidos/Pedidos';
+import ImpresionesOperario from './pages/impresiones/Impresiones';
+import MaterialesOperario from './pages/materiales/Materiales';
+import ConfiguracionOperario from './pages/configuracion/Configuracion';
+import CalculosOperario from './pages/calculos/Calculos';
 import './App.css';
 
 function NavegacionSecciones() {
@@ -43,6 +49,12 @@ function NavegacionSecciones() {
 }
 
 function PublicLayout() {
+  const [storageError, setStorageError] = useState('');
+  useEffect(() => {
+    const onStorageError = event => setStorageError(event.detail?.message || 'No se pudieron guardar los cambios en este navegador.');
+    window.addEventListener('printsmart:storage-error', onStorageError);
+    return () => window.removeEventListener('printsmart:storage-error', onStorageError);
+  }, []);
 
     // Controlamos si el carrito está abierto
     const [carritoAbierto, setCarritoAbierto] =
@@ -225,6 +237,7 @@ function PublicLayout() {
 
   return <div className="public-scope">
     <Navbar cantidadCarrito={cantidadCarrito} abrirCarrito={abrirCarrito} />
+    {storageError && <p role="alert" className="public-storage-error">{storageError}</p>}
     <Outlet context={{ agregarProducto }} />
     <Carrito abierto={carritoAbierto} cerrarCarrito={cerrarCarrito} carrito={carrito}
       aumentarCantidad={aumentarCantidad} disminuirCantidad={disminuirCantidad} eliminarProducto={eliminarProducto} />
@@ -282,7 +295,17 @@ export default function App() {
       </Route>
     </Route>
     <Route path="cliente" element={<RequireRole role="cliente"><div className="cliente-scope cliente-body"><Cliente /></div></RequireRole>} />
-    <Route path="operario/*" element={<RequireRole role="operario"><div className="operario-scope"><Operario /></div></RequireRole>} />
+    <Route element={<RequireRole role="operario" />}>
+      <Route path="operario" element={<div className="operario-scope"><Operario /></div>}>
+        <Route index element={<InicioOperario />} />
+        <Route path="pedidos" element={<PedidosOperario />} />
+        <Route path="impresiones" element={<ImpresionesOperario />} />
+        <Route path="materiales" element={<MaterialesOperario />} />
+        <Route path="configuracion" element={<ConfiguracionOperario />} />
+        <Route path="calculos" element={<CalculosOperario />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Route>
     <Route path="administrador/*" element={<LegacyAdmin />} />
     {['dashboard','materiales','pedidos','calculos','reportes','usuarios','configuracion'].map(path =>
       <Route key={path} path={path} element={<Navigate to={'/admin/' + path} replace />} />)}

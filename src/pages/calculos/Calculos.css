@@ -1,0 +1,169 @@
+/* scope: .operario-scope */
+
+/* CONTENEDOR GENERAL */
+:where(.operario-scope) .calculos-container {
+  width: 100%;
+  padding: 25px;
+  box-sizing: border-box;
+  color: #252238;
+}
+
+/* ENCABEZADO */
+:where(.operario-scope) .calculos-header {
+  margin-bottom: 25px;
+}
+
+:where(.operario-scope) .calculos-header h1 {
+  margin: 0 0 8px;
+  color: #252033;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+:where(.operario-scope) .calculos-header p {
+  margin: 0;
+  color: #777184;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* SELECTOR DE CALCULADORAS */
+:where(.operario-scope) .calculos-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+/* TARJETAS */
+:where(.operario-scope) .calculos-tab {
+  position: relative;
+  min-width: 0;
+  min-height: 100px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #e9e5f0;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 3px 12px rgba(35, 20, 55, 0.04);
+  overflow: hidden;
+}
+
+:where(.operario-scope) .calculos-tab:hover {
+  border-color: #c9a8e9;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(121, 21, 213, 0.08);
+}
+
+/* ICONOS */
+:where(.operario-scope) .calculos-tab-icon {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7915d5;
+  background: #f3eafd;
+  border-radius: 13px;
+  transition: all 0.25s ease;
+}
+
+/* INFORMACIÓN */
+:where(.operario-scope) .calculos-tab-info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+:where(.operario-scope) .calculos-tab-info strong {
+  color: #393246;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+:where(.operario-scope) .calculos-tab-info span {
+  color: #898393;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* INDICADOR */
+:where(.operario-scope) .calculos-tab-indicator {
+  position: absolute;
+  left: 0;
+  top: 15px;
+  bottom: 15px;
+  width: 4px;
+  background: transparent;
+  border-radius: 0 5px 5px 0;
+}
+
+/* PESTAÑA ACTIVA */
+:where(.operario-scope) .calculos-tab.active {
+  background: #faf6ff;
+  border: 1px solid #a66add;
+  box-shadow: 0 5px 16px rgba(121, 21, 213, 0.10);
+}
+
+:where(.operario-scope) .calculos-tab.active .calculos-tab-icon {
+  color: #ffffff;
+  background: linear-gradient(135deg, #7915d5, #a34bea);
+}
+
+:where(.operario-scope) .calculos-tab.active .calculos-tab-info strong {
+  color: #7915d5;
+}
+
+:where(.operario-scope) .calculos-tab.active .calculos-tab-indicator {
+  background: #7915d5;
+}
+
+/* CONTENIDO */
+:where(.operario-scope) .calculos-content {
+  width: 100%;
+  min-width: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 750px) {
+  :where(.operario-scope) .calculos-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  :where(.operario-scope) .calculos-container {
+    padding: 16px;
+  }
+
+  :where(.operario-scope) .calculos-header h1 {
+    font-size: 22px;
+  }
+
+  :where(.operario-scope) .calculos-tab {
+    min-height: 85px;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  :where(.operario-scope) .calculos-tab-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+  }
+
+  :where(.operario-scope) .calculos-tab-info strong {
+    font-size: 13px;
+  }
+
+  :where(.operario-scope) .calculos-tab-info span {
+    font-size: 11px;
+  }
+}

@@ -1,243 +1,464 @@
-import './Operario.css';
-import { useNavigate } from 'react-router-dom';
-import { clearSession } from '../../utils/session.js';
+
+import { useState, useEffect } from "react";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { clearSession, getSession } from "../../utils/session.js";
 import {
   LayoutDashboard,
-  Package,
   ClipboardList,
+  Printer,
+  Package,
   Calculator,
   Settings,
   LogOut,
   Bell,
-  Search,
-  Plus,
+  ChevronLeft,
+  ChevronRight,
+  X,
+  CheckCheck,
   AlertTriangle,
-  Wifi,
-  ChevronLeft
-} from 'lucide-react';
+  PackageCheck,
+  Clock,
+  Eye,
+  ArrowLeft
+} from "lucide-react";
 
-export default function OperarioDashboard() {
+import "./Operario.css";
+
+function leerNombreOperario() {
+  const nombreSesion = getSession()?.name || "Usuario";
+  try {
+    return localStorage.getItem("printsmart_nombre_operario")?.trim() || nombreSesion;
+  } catch {
+    return nombreSesion;
+  }
+}
+
+function Operario() {
   const navigate = useNavigate();
 
-  const cerrarSesion = () => {
-    clearSession();
-    navigate('/login', { replace: true });
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mostrarNotificaciones, setMostrarNotificaciones] = useState(false);
+  const [notificacionSeleccionada, setNotificacionSeleccionada] = useState(null);
+
+  // Nombre del operario guardado
+  const [nombreOperario, setNombreOperario] = useState(
+    leerNombreOperario
+  );
+
+  // Actualizar el nombre del perfil superior
+  useEffect(() => {
+    const actualizarNombre = () => {
+      setNombreOperario(leerNombreOperario());
+    };
+
+    // Escuchar cambios realizados desde Configuración
+    window.addEventListener("printsmart_nombre_actualizado", actualizarNombre);
+
+    // Escuchar cambios de almacenamiento
+    window.addEventListener("storage", actualizarNombre);
+
+    // Comprobar el nombre al regresar a la pestaña
+    window.addEventListener("focus", actualizarNombre);
+
+    return () => {
+      window.removeEventListener(
+        "printsmart_nombre_actualizado",
+        actualizarNombre
+      );
+
+      window.removeEventListener("storage", actualizarNombre);
+      window.removeEventListener("focus", actualizarNombre);
+    };
+  }, []);
+
+  const [notificaciones, setNotificaciones] = useState([
+    {
+      id: 1,
+      titulo: "Stock bajo de material",
+      mensaje: "El material PLA Premium - Jet Black tiene pocas existencias.",
+      detalle:
+        "El inventario de PLA Premium - Jet Black se encuentra por debajo de la cantidad mínima establecida. Actualmente hay 80 gramos disponibles y se recomienda realizar una reposición para evitar inconvenientes en los próximos trabajos de impresión.",
+      tiempo: "Hace 5 minutos",
+      tipo: "alerta",
+      leida: false
+    },
+    {
+      id: 2,
+      titulo: "Reposición de material",
+      mensaje: "Recuerda revisar el inventario de PETG azul.",
+      detalle:
+        "El material PETG azul necesita una revisión de inventario. Se recomienda verificar la cantidad disponible y programar una reposición antes de iniciar nuevos trabajos que requieran este material.",
+      tiempo: "Hace 20 minutos",
+      tipo: "reposicion",
+      leida: false
+    },
+    {
+      id: 3,
+      titulo: "Nuevo pedido pendiente",
+      mensaje: "Hay un pedido pendiente de revisión.",
+      detalle:
+        "Se ha registrado un nuevo pedido que requiere revisión por parte del operario. Ingresa al apartado Pedidos para consultar sus características y verificar la información antes de continuar con el proceso.",
+      tiempo: "Hace 1 hora",
+      tipo: "pedido",
+      leida: false
+    }
+  ]);
+
+  const cantidadNoLeidas = notificaciones.filter(
+    (notificacion) => !notificacion.leida
+  ).length;
+
+  const modulos = [
+    {
+      nombre: "Inicio",
+      ruta: "/operario",
+      icono: <LayoutDashboard size={20} />
+    },
+    {
+      nombre: "Pedidos",
+      ruta: "/operario/pedidos",
+      icono: <ClipboardList size={20} />
+    },
+    {
+      nombre: "Impresiones",
+      ruta: "/operario/impresiones",
+      icono: <Printer size={20} />
+    },
+    {
+      nombre: "Materiales",
+      ruta: "/operario/materiales",
+      icono: <Package size={20} />
+    },
+    {
+      nombre: "Cálculos",
+      ruta: "/operario/calculos",
+      icono: <Calculator size={20} />
+    },
+    {
+      nombre: "Configuración",
+      ruta: "/operario/configuracion",
+      icono: <Settings size={20} />
+    }
+  ];
+
+  const marcarComoLeida = (id) => {
+    setNotificaciones((anteriores) =>
+      anteriores.map((notificacion) =>
+        notificacion.id === id
+          ? { ...notificacion, leida: true }
+          : notificacion
+      )
+    );
+  };
+
+  const marcarTodasComoLeidas = () => {
+    setNotificaciones((anteriores) =>
+      anteriores.map((notificacion) => ({
+        ...notificacion,
+        leida: true
+      }))
+    );
+
+    if (notificacionSeleccionada) {
+      setNotificacionSeleccionada({
+        ...notificacionSeleccionada,
+        leida: true
+      });
+    }
+  };
+
+  const abrirNotificacion = (notificacion) => {
+    setNotificacionSeleccionada({ ...notificacion, leida: true });
+    marcarComoLeida(notificacion.id);
+  };
+
+  const cerrarNotificaciones = () => {
+    setMostrarNotificaciones(false);
+    setNotificacionSeleccionada(null);
+  };
+
+  const obtenerIcono = (tipo, tamanio = 21) => {
+    if (tipo === "alerta") {
+      return <AlertTriangle size={tamanio} />;
+    }
+
+    if (tipo === "reposicion") {
+      return <PackageCheck size={tamanio} />;
+    }
+
+    return <ClipboardList size={tamanio} />;
   };
 
   return (
-    <div className="operario-layout">
+    <div className={`operario-layout ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}>
 
-      {/* 1. BARRA LATERAL (SIDEBAR) */}
+      {/* MENÚ LATERAL */}
       <aside className="operario-sidebar">
-        <div>
-          {/* Logo y Nombre */}
-          <div className="sidebar-header">
-            <div className="brand-logo">
-              <Package className="w-6 h-6" />
-            </div>
-            <span className="brand-title">PrintSmart 3D</span>
-            <button className="sidebar-collapse-btn">
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-          </div>
 
-          {/* Menú de Navegación */}
-          <nav className="sidebar-nav">
-            <a href="#/operario" className="nav-item active">
-              <LayoutDashboard className="w-5 h-5" />
-              Dashboard
-            </a>
-            <a href="#/operario" className="nav-item">
-              <Package className="w-5 h-5" />
-              Materiales
-            </a>
-            <a href="#/operario" className="nav-item">
-              <ClipboardList className="w-5 h-5" />
-              Pedidos
-            </a>
-            <a href="#/operario" className="nav-item">
-              <Calculator className="w-5 h-5" />
-              Cálculos
-            </a>
-            <a href="#/operario" className="nav-item">
-              <Settings className="w-5 h-5" />
-              Configuración
-            </a>
-          </nav>
+        <div className="sidebar-logo">
+          <img src="/Imagenes/logo.jpeg" alt="PrintSmart3D" />
+          {!sidebarCollapsed && <span>PrintSmart3D</span>}
         </div>
 
-        {/* Botón Cerrar sesión */}
-        <div className="sidebar-footer">
-          <button type="button" className="logout-btn" onClick={cerrarSesion}>
-            <LogOut className="w-5 h-5" />
-            Cerrar sesión
+        <nav className="sidebar-menu" aria-label="Módulos del operario">
+          {modulos.map((modulo) => (
+            <NavLink
+              key={modulo.nombre}
+              to={modulo.ruta}
+              aria-label={modulo.nombre}
+              end={modulo.nombre === "Inicio"}
+              className={({ isActive }) =>
+                `sidebar-link ${isActive ? "active" : ""}`
+              }
+              title={sidebarCollapsed ? modulo.nombre : ""}
+            >
+              {modulo.icono}
+              {!sidebarCollapsed && <span>{modulo.nombre}</span>}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="sidebar-bottom">
+          <button
+            type="button"
+            className="sidebar-link logout-btn"
+            onClick={() => {
+              clearSession();
+              navigate("/login", { replace: true });
+            }}
+            aria-label="Cerrar sesión"
+          >
+            <LogOut size={20} />
+            {!sidebarCollapsed && <span>Cerrar sesión</span>}
+          </button>
+
+          <button
+            type="button"
+            className="sidebar-collapse-btn"
+            onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+            aria-label={sidebarCollapsed ? "Expandir menú" : "Contraer menú"}
+            aria-expanded={!sidebarCollapsed}
+          >
+            {sidebarCollapsed ? (
+              <ChevronRight size={20} />
+            ) : (
+              <ChevronLeft size={20} />
+            )}
           </button>
         </div>
       </aside>
 
-      {/* 2. CONTENIDO PRINCIPAL */}
-      <div className="operario-main-container">
+      {/* ÁREA PRINCIPAL */}
+      <div className="operario-main">
 
-        {/* BARRA SUPERIOR (NAVBAR) */}
-        <header className="operario-navbar">
-          {/* Buscador */}
-          <div className="search-container">
-            <Search className="search-icon" />
-            <input
-              type="text"
-              placeholder="Buscar pedidos o materiales..."
-              className="search-input"
-            />
+        {/* BARRA SUPERIOR */}
+        <header className="operario-header">
+          <div className="header-left">
+            <h2>Panel del operario</h2>
           </div>
 
-          {/* Notificaciones y Usuario */}
-          <div className="user-section">
-            <button className="notification-btn">
-              <Bell className="w-5 h-5" />
-              <span className="notification-dot"></span>
-            </button>
-            <div className="user-profile">
-              <div className="user-avatar">C</div>
-              <div className="user-info">
-                <p className="user-name">Camiloarevalotic</p>
-                <p className="user-role">OPERARIO</p>
-              </div>
+          <div className="header-right">
+
+            {/* NOTIFICACIONES */}
+            <div className="notificaciones-container">
+
+              <button
+                type="button"
+                className="notification-btn"
+                aria-label="Mostrar notificaciones"
+                aria-expanded={mostrarNotificaciones}
+                onClick={() => {
+                  setMostrarNotificaciones(!mostrarNotificaciones);
+                  setNotificacionSeleccionada(null);
+                }}
+              >
+                <Bell size={21} />
+
+                {cantidadNoLeidas > 0 && (
+                  <span className="notification-count">
+                    {cantidadNoLeidas}
+                  </span>
+                )}
+              </button>
+
+              {mostrarNotificaciones && (
+                <div className="notificaciones-panel">
+
+                  <div className="notificaciones-header">
+                    <div>
+                      <h3>Centro de notificaciones</h3>
+                      <p>
+                        Tienes {cantidadNoLeidas} avisos pendientes
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="cerrar-notificaciones"
+                      onClick={cerrarNotificaciones}
+                      aria-label="Cerrar notificaciones"
+                    >
+                      <X size={19} />
+                    </button>
+                  </div>
+
+                  <div className="notificaciones-acciones">
+                    <button
+                      type="button"
+                      onClick={marcarTodasComoLeidas}
+                      disabled={cantidadNoLeidas === 0}
+                    >
+                      <CheckCheck size={15} />
+                      Marcar todas como leídas
+                    </button>
+                  </div>
+
+                  <div className="notificaciones-lista">
+
+                    {notificacionSeleccionada ? (
+
+                      <div className="notificacion-detalle">
+
+                        <button
+                          type="button"
+                          className="volver-notificaciones"
+                          onClick={() => setNotificacionSeleccionada(null)}
+                        >
+                          <ArrowLeft size={17} />
+                          Volver a notificaciones
+                        </button>
+
+                        <div className={`detalle-icono detalle-${notificacionSeleccionada.tipo}`}>
+                          {obtenerIcono(notificacionSeleccionada.tipo, 30)}
+                        </div>
+
+                        <span className="detalle-etiqueta">
+                          {notificacionSeleccionada.tipo === "alerta"
+                            ? "ALERTA DE INVENTARIO"
+                            : notificacionSeleccionada.tipo === "reposicion"
+                            ? "REPOSICIÓN DE MATERIAL"
+                            : "INFORMACIÓN DE PEDIDOS"}
+                        </span>
+
+                        <h3>{notificacionSeleccionada.titulo}</h3>
+
+                        <p className="detalle-descripcion">
+                          {notificacionSeleccionada.detalle}
+                        </p>
+
+                        <div className="detalle-informacion">
+                          <div>
+                            <Clock size={17} />
+                            <span>{notificacionSeleccionada.tiempo}</span>
+                          </div>
+
+                          <div>
+                            <Eye size={17} />
+                            <span>
+                              {notificacionSeleccionada.leida
+                                ? "Notificación leída"
+                                : "Pendiente de lectura"}
+                            </span>
+                          </div>
+                        </div>
+
+                        {!notificacionSeleccionada.leida && (
+                          <button
+                            type="button"
+                            className="detalle-marcar-leida"
+                            onClick={() => {
+                              marcarComoLeida(notificacionSeleccionada.id);
+                              setNotificacionSeleccionada({
+                                ...notificacionSeleccionada,
+                                leida: true
+                              });
+                            }}
+                          >
+                            <CheckCheck size={17} />
+                            Marcar como leída
+                          </button>
+                        )}
+
+                      </div>
+
+                    ) : (
+
+                      <>
+                        {notificaciones.length === 0 ? (
+                          <p className="sin-notificaciones">
+                            No tienes notificaciones.
+                          </p>
+                        ) : (
+                          notificaciones.map((notificacion) => (
+                            <button
+                              type="button"
+                              key={notificacion.id}
+                              className={`notificacion-tarjeta ${
+                                !notificacion.leida ? "tarjeta-no-leida" : ""
+                              }`}
+                              onClick={() => abrirNotificacion(notificacion)}
+                            >
+                              <div className={`tarjeta-icono tarjeta-icono-${notificacion.tipo}`}>
+                                {obtenerIcono(notificacion.tipo)}
+                              </div>
+
+                              <div className="tarjeta-contenido">
+                                <div className="tarjeta-titulo">
+                                  <strong>{notificacion.titulo}</strong>
+
+                                  {!notificacion.leida && (
+                                    <span className="tarjeta-punto"></span>
+                                  )}
+                                </div>
+
+                                <p>{notificacion.mensaje}</p>
+
+                                <span className="tarjeta-tiempo">
+                                  <Clock size={12} />
+                                  {notificacion.tiempo}
+                                </span>
+                              </div>
+
+                              <span className="tarjeta-flecha">›</span>
+                            </button>
+                          ))
+                        )}
+                      </>
+                    )}
+
+                  </div>
+                </div>
+              )}
             </div>
+
+            {/* PERFIL DEL OPERARIO */}
+            <button
+              type="button"
+              className="operario-profile"
+              onClick={() => navigate("/operario/configuracion")}
+              title="Ir a configuración del perfil"
+            >
+              <div className="profile-avatar">
+                {nombreOperario.charAt(0).toUpperCase()}
+              </div>
+
+              <div className="profile-info">
+                <strong>{nombreOperario}</strong>
+                <span>OPERARIO</span>
+              </div>
+            </button>
+
           </div>
         </header>
 
-        {/* ÁREA DE TRABAJO DEL DASHBOARD */}
+        {/* CONTENIDO DE CADA PÁGINA */}
         <main className="operario-content">
-
-          {/* Título de la sección */}
-          <div className="content-header">
-            <div>
-              <h1 className="page-title">Dashboard Operativo</h1>
-              <p className="page-subtitle">Centro de control de producción en tiempo real.</p>
-            </div>
-            <button className="primary-btn">
-              <Plus className="w-5 h-5" />
-              Nuevo Trabajo
-            </button>
-          </div>
-
-          {/* GRILLA DE CONTENIDO (2 COLUMNAS) */}
-          <div className="dashboard-grid">
-
-            {/* COLUMNA IZQUIERDA: Alertas de Stock */}
-            <div className="dashboard-card stock-column">
-              <div className="card-header">
-                <div className="card-title-group">
-                  <AlertTriangle className="w-5 h-5 text-amber-500" />
-                  <h2 className="card-title">Alertas de Stock</h2>
-                </div>
-                <span className="critical-badge">2 críticas</span>
-              </div>
-
-              <div className="alerts-list">
-                {/* Alerta 1 */}
-                <div className="alert-item red">
-                  <div className="alert-info">
-                    <div className="alert-icon-box red"><AlertTriangle className="w-4 h-4" /></div>
-                    <div>
-                      <h3>PLA Premium — Jet Black</h3>
-                      <p>Stock: 80g · Mínimo requerido: 200g</p>
-                    </div>
-                  </div>
-                  <button className="restock-btn">Reponer</button>
-                </div>
-
-                {/* Alerta 2 */}
-                <div className="alert-item amber">
-                  <div className="alert-info">
-                    <div className="alert-icon-box amber"><AlertTriangle className="w-4 h-4" /></div>
-                    <div>
-                      <h3>PETG azul</h3>
-                      <p>Reposición sugerida: 150g antes del lunes</p>
-                    </div>
-                  </div>
-                  <button className="restock-btn">Reponer</button>
-                </div>
-
-                {/* Alerta 3 */}
-                <div className="alert-item amber">
-                  <div className="alert-info">
-                    <div className="alert-icon-box amber"><AlertTriangle className="w-4 h-4" /></div>
-                    <div>
-                      <h3>PLA rojo</h3>
-                      <p>Nivel bajo detectado: 120g restantes</p>
-                    </div>
-                  </div>
-                  <button className="restock-btn">Reponer</button>
-                </div>
-              </div>
-
-              <div className="view-all-container">
-                <a href="#/operario" className="view-all-link">ver todos →</a>
-              </div>
-            </div>
-
-            {/* COLUMNA DERECHA: Sensores de Temperatura */}
-            <div className="dashboard-card sensors-column">
-              <div className="sensors-top-title">
-                <Wifi className="w-4 h-4 text-purple-600" />
-                <h2>ESTADO DE LA RED</h2>
-              </div>
-              <p className="sensors-subtitle">SENSORES DE TEMPERATURA</p>
-
-              <div className="sensors-list">
-                {/* Sensor 1 */}
-                <div className="sensor-item">
-                  <div className="sensor-header-row">
-                    <span>Extrusor A1</span>
-                    <span className="temp-value emerald">210°C</span>
-                  </div>
-                  <div className="progress-bar-bg">
-                    <div className="progress-bar-fill emerald" style={{ width: '85%' }}></div>
-                  </div>
-                  <div className="sensor-footer-row">
-                    <span className="target-text">Target: 210°C</span>
-                    <span className="status-pill emerald">Normal</span>
-                  </div>
-                </div>
-
-                {/* Sensor 2 */}
-                <div className="sensor-item">
-                  <div className="sensor-header-row">
-                    <span>Cama B4</span>
-                    <span className="temp-value amber">62°C</span>
-                  </div>
-                  <div className="progress-bar-bg">
-                    <div className="progress-bar-fill amber" style={{ width: '65%' }}></div>
-                  </div>
-                  <div className="sensor-footer-row">
-                    <span className="target-text">Target: 60°C</span>
-                    <span className="status-pill amber">Revisar</span>
-                  </div>
-                </div>
-
-                {/* Sensor 3 */}
-                <div className="sensor-item">
-                  <div className="sensor-header-row">
-                    <span>Cámara</span>
-                    <span className="temp-value blue">28°C</span>
-                  </div>
-                  <div className="progress-bar-bg">
-                    <div className="progress-bar-fill blue" style={{ width: '40%' }}></div>
-                  </div>
-                  <div className="sensor-footer-row">
-                    <span className="target-text">Target: &lt;35°C</span>
-                    <span className="status-pill blue">Óptimo</span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-          </div>
+          <Outlet />
         </main>
 
       </div>
     </div>
   );
 }
+
+export default Operario;

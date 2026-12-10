@@ -433,8 +433,10 @@ export default function ClientePortal() {
   // Sidebar oculto/visible (persistido en localStorage)
   const [sidebarOculto, setSidebarOculto] = useState(
     () => {
-      try { return localStorage.getItem("ps3d_sidebar_oculto") === "1"; }
-      catch { return false; }
+      try {
+        const stored = localStorage.getItem("ps3d_sidebar_oculto");
+        return stored === null ? window.matchMedia("(max-width: 991.98px)").matches : stored === "1";
+      } catch { return window.matchMedia("(max-width: 991.98px)").matches; }
     },
   );
 
@@ -488,6 +490,7 @@ export default function ClientePortal() {
     if (destino === "realizar") form.prepararPedido();
     setSeccion(destino);
     setBusqueda("");
+    if (window.matchMedia("(max-width: 991.98px)").matches) setSidebarOculto(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 

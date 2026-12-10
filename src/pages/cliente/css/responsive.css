@@ -69,6 +69,7 @@
 @media (max-width: 991.98px) {
   :where(.cliente-scope) .sidebar,
   :where(.cliente-scope) .cl-sidebar {
+    display: flex;
     position: fixed !important;
     top: 0;
     left: 0;
@@ -79,6 +80,13 @@
     transition: transform 0.3s ease;
     box-shadow: 6px 0 28px rgba(0, 0, 0, 0.22);
     overflow-y: auto;
+  }
+  :where(.cliente-scope) .btn-toggle-sidebar {
+    left: min(var(--sidebar-w, 260px), 82vw) !important;
+    top: 28px;
+  }
+  :where(.cliente-scope) .cliente-portal.sidebar-oculto .btn-toggle-sidebar {
+    left: 28px !important;
   }
   :where(.cliente-scope) .cliente-portal.sidebar-oculto .sidebar,
   :where(.cliente-scope) .cliente-portal.sidebar-oculto .cl-sidebar {

@@ -18,6 +18,7 @@ function exactCase(file) {
   }
 }
 let imports = 0;
+let resources = 0;
 const files = walk(resolve('src'));
 const graph = new Map();
 const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
@@ -26,6 +27,12 @@ for (const file of files.filter(file => /\.(jsx?|css)$/.test(file))) {
   const source = readFileSync(file, 'utf8');
   const edges = [];
   assert.doesNotMatch(source, /^(?:<{7}|>{7}|={7}$|\|{7})/m, `Conflicto en ${file}`);
+  for (const match of source.matchAll(/['"](\/(?!\/)[^'"\n]+\.(?:png|jpe?g|svg|webp|gif|ico))(?:[?#][^'"]*)?['"]/gi)) {
+    const resource = resolve('public', decodeURIComponent(match[1].slice(1)));
+    assert.ok(existsSync(resource), `Recurso inexistente: ${file} -> ${match[1]}`);
+    exactCase(resource);
+    resources++;
+  }
   for (const match of source.matchAll(/(?:\bfrom\s*|\bimport\s*|\bimport\s*\()['"](\.[^'"]+)['"]/g)) {
     const target = resolve(dirname(file), match[1].split('?')[0]);
     const resolved = [target, target + '.js', target + '.jsx', resolve(target, 'index.js'), resolve(target, 'index.jsx')].find(existsSync);
@@ -63,4 +70,4 @@ const source = files.filter(file => /\.jsx?$/.test(file)).map(file => readFileSy
 assert.equal((source.match(/<BrowserRouter(?:\s|>)/g) || []).length, 1, 'Debe existir un solo BrowserRouter');
 assert.equal((source.match(/createRoot\(/g) || []).length, 1, 'Debe existir un solo punto de montaje');
 assert.doesNotMatch(source, /<HashRouter(?:\s|>)/, 'No deben existir routers de módulo');
-console.log(`PASS: ${imports} importaciones con nombres exactos; dependencias declaradas, sin ciclos, colisiones ni conflictos; un router y una entrada`);
+console.log(`PASS: ${imports} importaciones y ${resources} recursos con nombres exactos; dependencias declaradas, sin ciclos, colisiones ni conflictos; un router y una entrada`);

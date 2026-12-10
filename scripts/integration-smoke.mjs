@@ -69,13 +69,33 @@ async function screenshot(name) {
   const shot = await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
   await writeFile(resolve(output, `${name.replace(/[^a-z0-9-]/gi, '-')}.png`), Buffer.from(shot.data, 'base64'));
 }
-async function click(selector) {
-  await evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) throw new Error('Control ausente: ' + ${JSON.stringify(selector)}); if (el.disabled) throw new Error('Control deshabilitado'); el.scrollIntoView({block:'center'}); el.click(); })()`);
+async function physicalClick(elementExpression, description) {
+  const point = await evaluate(`(() => {
+    const el = ${elementExpression};
+    if (!el) throw new Error('Control ausente: ' + ${JSON.stringify(description)});
+    if (el.disabled) throw new Error('Control deshabilitado: ' + ${JSON.stringify(description)});
+    if (!el.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})) throw new Error('Control oculto: ' + ${JSON.stringify(description)});
+    el.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
+    const rect=el.getBoundingClientRect();
+    const left=Math.max(0,rect.left), right=Math.min(innerWidth,rect.right), top=Math.max(0,rect.top), bottom=Math.min(innerHeight,rect.bottom);
+    if(right<=left || bottom<=top) throw new Error('Control fuera del viewport: ' + ${JSON.stringify(description)});
+    for(const [fx,fy] of [[.5,.5],[.9,.5],[.1,.5],[.5,.1],[.5,.9],[.9,.1],[.9,.9]]) {
+      const x=left+(right-left)*fx,y=top+(bottom-top)*fy;
+      const hit=document.elementFromPoint(x,y);
+      if(hit===el || el.contains(hit)) return {x,y};
+    }
+    throw new Error('Control tapado: ' + ${JSON.stringify(description)});
+  })()`);
+  await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',...point});
+  await cdp('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',clickCount:1});
+  await cdp('Input.dispatchMouseEvent',{type:'mouseReleased',...point,button:'left',clickCount:1});
   await pause(130);
 }
+async function click(selector) {
+  await physicalClick(`document.querySelector(${JSON.stringify(selector)})`,selector);
+}
 async function button(text, within = 'document') {
-  await evaluate(`(() => { const el = [...${within}.querySelectorAll('button')].find(el => el.textContent.trim() === ${JSON.stringify(text)}); if (!el) throw new Error('Boton ausente: ' + ${JSON.stringify(text)}); if (el.disabled) throw new Error('Boton deshabilitado'); el.scrollIntoView({block:'center'}); el.click(); })()`);
-  await pause(130);
+  await physicalClick(`[...${within}.querySelectorAll('button')].find(el => el.textContent.trim() === ${JSON.stringify(text)} && el.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}))`,text);
 }
 async function input(selector, value) {
   await evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) throw new Error('Campo ausente: ' + ${JSON.stringify(selector)}); const proto = el.tagName === 'SELECT' ? HTMLSelectElement.prototype : el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype; Object.getOwnPropertyDescriptor(proto,'value').set.call(el, ${JSON.stringify(String(value))}); el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input',{bubbles:true})); })()`);
@@ -127,10 +147,21 @@ async function login(role) {
 async function logout(role) {
   if (role === 'admin') { await button('Cerrar Sesión'); await button('Cerrar sesión', "document.querySelector('dialog')"); }
   else if (role === 'tecnico') await click('.sidebar-tecnico__logout');
-  else if (role === 'cliente') await click('.cl-sidebar-footer button');
+  else if (role === 'cliente') {
+    if (await evaluate(`document.body.classList.contains('sidebar-oculto')`)) await click('.btn-toggle-sidebar');
+    await click('.cl-sidebar-footer button');
+  }
   else await button('Cerrar sesión');
   await until(`location.pathname === '/login' && document.querySelector('#correo')`, `logout ${role}`);
   assert.equal(await stored('usuarioPrintSmart'), null, 'sesión conservada después del logout');
+}
+async function clientMobileSection(id) {
+  if (await evaluate(`document.body.classList.contains('sidebar-oculto')`)) await click('.btn-toggle-sidebar');
+  await until(`(() => { const menu=document.querySelector('.cl-sidebar'); const rect=menu.getBoundingClientRect(); return getComputedStyle(menu).display !== 'none' && rect.right > 0 && rect.left < innerWidth; })()`, 'menú cliente visible en móvil');
+  await click(`#nav-${id}`);
+  await until(`document.querySelector('#sec-${id}') && document.body.classList.contains('sidebar-oculto')`, `sección ${id} y cierre del menú móvil`);
+  const menuClosed = await evaluate(`document.querySelector('.cl-sidebar').getBoundingClientRect().right <= 1`);
+  assert.equal(menuClosed,true,'El menú sigue encima del contenido después de navegar');
 }
 async function verifyIsolatedProfile() {
   const expected = resolve('.qa', 'browser-profile').replaceAll('/', '\\').toLowerCase();
@@ -274,12 +305,12 @@ try {
       assert.equal(clientOrder.nombre,`Pedido cliente QA ${stage}`); assert.equal(clientOrder.cantidad,2); assert.equal(clientOrder.archivo,'reference.stl'); assert.equal(clientOrder.pago.metodo,'Efectivo contra entrega'); assert.equal(clientOrder.envio.direccion,'Calle QA 123');
       await click('#nav-pedidos'); await button('Ver detalles');
       await until(`document.querySelector('#sec-estado')?.textContent.includes(${JSON.stringify(clientOrder.id)})`,'detalle pedido guardado');
-      await evaluate(`(() => { const b=[...document.querySelectorAll('#sec-estado button')].find(b=>b.textContent.includes('Simular avance:')); if(!b) throw new Error('Avance local ausente'); b.click(); })()`); await pause(130);
+      await physicalClick(`[...document.querySelectorAll('#sec-estado button')].find(b=>b.textContent.includes('Simular avance:'))`,'Simular avance local');
       assert.notEqual((await stored(clientKey+':pedidos'))[0].estado,'recibido');
       await button('Cancelar pedido'); await button('Confirmar cancelación'); assert.equal((await stored(clientKey+':pedidos'))[0].estado,'cancelado');
       await navigate('/cliente','.cl-sidebar'); await click('#nav-pedidos'); assert.ok(await evaluate(`document.querySelector('#sec-pedidos')?.textContent.includes(${JSON.stringify(clientOrder.nombre)}) || document.querySelector('.cl-main')?.textContent.includes(${JSON.stringify(clientOrder.nombre)})`));
       }
-      await mobile(); for (const id of ['dashboard','catalogo','pedidos','config']) { await click(`#nav-${id}`); await pageHealth(`client-${id}-mobile`); } await screenshot('client-mobile'); await desktop();
+      await mobile(); for (const id of ['dashboard','catalogo','pedidos','config']) { await clientMobileSection(id); await pageHealth(`client-${id}-mobile`); } await screenshot('client-mobile'); await desktop();
       await navigate('/admin','.cl-sidebar'); assert.ok((await evaluate('location.pathname')).startsWith('/cliente'));
       if (stage !== 'master') {
         await navigate('/#/cliente','.cl-sidebar'); assert.equal(await evaluate('location.pathname'),'/cliente');
@@ -312,7 +343,7 @@ try {
       await until(`!document.querySelector('.materiales-modal')`,'solicitud de reposición'); assert.ok(await evaluate(`document.querySelector('.materiales-contenedor').textContent.includes('Pendiente')`));
       await navigate('/operario/pedidos','.pedidos-contenedor'); await click('.pedidos-btn-detalle'); await until(`document.querySelector('.pedidos-modal')`,'detalle pedido operario'); await click('.pedidos-btn-impresion'); await until(`document.querySelector('.impresiones-contenedor')`,'navegación pedido a impresión');
       const openPrintJob = async () => {
-        await evaluate(`(() => { const row=[...document.querySelectorAll('.impresiones-contenedor tbody tr')].find(row=>row.textContent.includes('P002')); if(!row) throw new Error('Trabajo original P002 ausente'); row.querySelector('button').click(); })()`); await pause(130);
+        await physicalClick(`[...document.querySelectorAll('.impresiones-contenedor tbody tr')].find(row=>row.textContent.includes('P002'))?.querySelector('button')`,'Acción del trabajo original P002');
       };
       await openPrintJob(); await button('Confirmar preparación'); await openPrintJob(); await input('.impresiones-modal select','IMP003'); await button('Asignar impresora'); await openPrintJob(); await button('Iniciar impresión');
       await openPrintJob(); await input('.impresiones-modal input[type="range"]','100'); await button('Actualizar progreso'); await openPrintJob(); await input('.impresiones-modal textarea','Resultado QA aprobado'); await button('Registrar resultado');

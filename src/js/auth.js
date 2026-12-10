@@ -1,5 +1,5 @@
-// Adaptador del portal original a las sesiones existentes de la aplicaci?n.
-// La verificaci?n de credenciales pertenece al contrato del backend.
+// Adaptador del portal original a las sesiones existentes de la aplicación.
+// La verificación de credenciales pertenece al contrato del backend.
 import { clearSession, getSession, normalizeRole } from '../utils/session.js';
 const ROLES = Object.freeze(['Admin', 'Cliente', 'Operador', 'Tecnico']);
 const RUTAS = Object.freeze({ Admin: '/admin', Cliente: '/cliente', Operador: '/operario', Tecnico: '/tecnico' });

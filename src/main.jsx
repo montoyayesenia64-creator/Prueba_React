@@ -11,6 +11,7 @@ import "./styles/native.css";
 import "./styles/admin-base.css";
 import "./styles/public-base.css";
 import "./styles/tecnico/base.css";
+import "./styles/operario-base.css";
 import App from "./App.jsx";
 
 // React administra el contenido del contenedor #root declarado en index.html.
