@@ -34,7 +34,7 @@
   --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 
   /* Tipografía */
-  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -94,7 +94,10 @@
   display: block;
 }
 
-:where(.tecnico-scope) h1, :where(.tecnico-scope) h2, :where(.tecnico-scope) h3, :where(.tecnico-scope) h4 {
+:where(.tecnico-scope) h1,
+:where(.tecnico-scope) h2,
+:where(.tecnico-scope) h3,
+:where(.tecnico-scope) h4 {
   color: var(--text-primary);
   font-weight: 600;
   line-height: 1.3;

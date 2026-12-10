@@ -5,230 +5,221 @@
 ========================================== */
 
 :where(.public-scope) .login-contenedor {
-    width: 100%;
-    min-height: calc(100vh - 75px);
-    background-color: #100B19;
+  width: 100%;
+  min-height: calc(100vh - 75px);
+  background-color: #100b19;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    padding: 40px 20px;
-    box-sizing: border-box;
+  padding: 40px 20px;
+  box-sizing: border-box;
 }
 
 /* Tarjeta que contiene las dos secciones */
 
 :where(.public-scope) .login-tarjeta {
-    width: 900px;
-    max-width: 100%;
+  width: 900px;
+  max-width: 100%;
 
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 
-    border-radius: 18px;
-    overflow: hidden;
+  border-radius: 18px;
+  overflow: hidden;
 
-    border: 1px solid #543474;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+  border: 1px solid #543474;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
 }
-
 
 /* ==========================================
    SECCIÓN IZQUIERDA
 ========================================== */
 
 :where(.public-scope) .login-presentacion {
-    background: linear-gradient(
-        145deg,
-        #160D24,
-        #32164D
-    );
+  background: linear-gradient(145deg, #160d24, #32164d);
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 
-    text-align: center;
-    padding: 45px 30px;
+  text-align: center;
+  padding: 45px 30px;
 }
 
 /* Tamaño del logo de PrintSmart 3D */
 
 :where(.public-scope) .login-logo {
-    width: 150px;
-    height: 150px;
+  width: 150px;
+  height: 150px;
 
-    object-fit: contain;
-    border-radius: 15px;
+  object-fit: contain;
+  border-radius: 15px;
 
-    margin-bottom: 20px;
+  margin-bottom: 20px;
 }
 
 /* Nombre de la empresa */
 
 :where(.public-scope) .login-presentacion h2 {
-    font-size: 30px;
-    color: #C9A7F5;
-    margin: 0 0 25px;
+  font-size: 30px;
+  color: #c9a7f5;
+  margin: 0 0 25px;
 }
 
 :where(.public-scope) .login-presentacion h2 span {
-    color: #A855F7;
+  color: #a855f7;
 }
 
 /* Mensaje de presentación */
 
 :where(.public-scope) .login-presentacion h3 {
-    color: #FFFFFF;
-    font-size: 23px;
-    line-height: 1.4;
-    margin: 0 0 15px;
+  color: #ffffff;
+  font-size: 23px;
+  line-height: 1.4;
+  margin: 0 0 15px;
 }
 
 :where(.public-scope) .login-presentacion p {
-    color: #C5A7E8;
-    font-size: 15px;
-    line-height: 1.6;
-    margin: 0;
+  color: #c5a7e8;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
 }
-
 
 /* ==========================================
    SECCIÓN DEL FORMULARIO
 ========================================== */
 
 :where(.public-scope) .login-formulario {
-    background-color: #FFFFFF;
-    color: #241A30;
+  background-color: #ffffff;
+  color: #241a30;
 
-    padding: 45px 35px;
-    box-sizing: border-box;
+  padding: 45px 35px;
+  box-sizing: border-box;
 }
 
 /* Título principal */
 
 :where(.public-scope) .login-formulario h1 {
-    color: #7915D5;
-    font-size: 30px;
-    margin: 0 0 8px;
+  color: #7915d5;
+  font-size: 30px;
+  margin: 0 0 8px;
 }
 
 /* Subtítulo */
 
 :where(.public-scope) .login-subtitulo {
-    color: #6B7280;
-    font-size: 15px;
-    margin: 0 0 30px;
+  color: #6b7280;
+  font-size: 15px;
+  margin: 0 0 30px;
 }
 
 /* Contenedor de cada campo */
 
 :where(.public-scope) .login-campo {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 
-    margin-bottom: 22px;
+  margin-bottom: 22px;
 }
 
 /* Etiquetas de los campos */
 
 :where(.public-scope) .login-campo label {
-    font-size: 14px;
-    font-weight: 600;
-    color: #374151;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
 }
 
 /* Campos de texto */
 
 :where(.public-scope) .login-campo input {
-    width: 100%;
-    height: 46px;
+  width: 100%;
+  height: 46px;
 
-    padding: 12px;
-    border: 1px solid #D1D5DB;
-    border-radius: 8px;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
 
-    background-color: #FFFFFF;
-    color: #241A30;
+  background-color: #ffffff;
+  color: #241a30;
 
-    font-size: 14px;
-    outline: none;
-    box-sizing: border-box;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
 }
 
 /* Borde morado al seleccionar un campo */
 
 :where(.public-scope) .login-campo input:focus {
-    border-color: #7915D5;
-    box-shadow: 0 0 0 3px rgba(121, 21, 213, 0.08);
+  border-color: #7915d5;
+  box-shadow: 0 0 0 3px rgba(121, 21, 213, 0.08);
 }
-
 
 /* ==========================================
    CAMPO DE CONTRASEÑA
 ========================================== */
 
 :where(.public-scope) .login-contrasena {
-    position: relative;
-    width: 100%;
+  position: relative;
+  width: 100%;
 }
 
 /* Espacio para el botón Mostrar */
 
 :where(.public-scope) .login-contrasena input {
-    padding-right: 80px;
+  padding-right: 80px;
 }
 
 /* Botón mostrar u ocultar contraseña */
 
 :where(.public-scope) .login-mostrar {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
 
-    background-color: transparent;
-    border: none;
+  background-color: transparent;
+  border: none;
 
-    color: #7915D5;
-    font-size: 12px;
-    font-weight: 600;
+  color: #7915d5;
+  font-size: 12px;
+  font-weight: 600;
 
-    padding: 0;
-    cursor: pointer;
+  padding: 0;
+  cursor: pointer;
 }
-
 
 /* ==========================================
    BOTÓN DE INICIO DE SESIÓN
 ========================================== */
 
 :where(.public-scope) .login-btn-ingresar {
-    width: 100%;
-    height: 46px;
+  width: 100%;
+  height: 46px;
 
-    background-color: #7915D5;
-    color: #FFFFFF;
+  background-color: #7915d5;
+  color: #ffffff;
 
-    border: none;
-    border-radius: 8px;
+  border: none;
+  border-radius: 8px;
 
-    font-size: 15px;
-    font-weight: 600;
+  font-size: 15px;
+  font-weight: 600;
 
-    cursor: pointer;
-    transition: background-color 0.3s;
+  cursor: pointer;
+  transition: background-color 0.3s;
 }
 
 /* Efecto al pasar el cursor */
 
 :where(.public-scope) .login-btn-ingresar:hover {
-    background-color: #A855F7;
+  background-color: #a855f7;
 }
-
 
 /* ==========================================
    MENSAJES DE VALIDACIÓN
@@ -237,113 +228,109 @@
 /* Mensaje cuando los datos son incorrectos */
 
 :where(.public-scope) .login-error {
-    background-color: #FEE2E2;
-    color: #B91C1C;
+  background-color: #fee2e2;
+  color: #b91c1c;
 
-    padding: 12px;
-    border-radius: 8px;
+  padding: 12px;
+  border-radius: 8px;
 
-    font-size: 13px;
-    margin-bottom: 18px;
+  font-size: 13px;
+  margin-bottom: 18px;
 }
 
 /* Mensaje cuando los datos son correctos */
 
 :where(.public-scope) .login-exito {
-    background-color: #DCFCE7;
-    color: #166534;
+  background-color: #dcfce7;
+  color: #166534;
 
-    padding: 12px;
-    border-radius: 8px;
+  padding: 12px;
+  border-radius: 8px;
 
-    font-size: 13px;
-    margin-bottom: 18px;
+  font-size: 13px;
+  margin-bottom: 18px;
 }
-
 
 /* ==========================================
    ENLACES INFERIORES
 ========================================== */
 
 :where(.public-scope) .login-registro {
-    text-align: center;
-    font-size: 13px;
-    color: #6B7280;
+  text-align: center;
+  font-size: 13px;
+  color: #6b7280;
 
-    margin: 25px 0 18px;
+  margin: 25px 0 18px;
 }
 
 :where(.public-scope) .login-registro span {
-    color: #7915D5;
-    font-weight: 600;
+  color: #7915d5;
+  font-weight: 600;
 }
 
 /* Nuevo enlace para crear una cuenta */
 
 :where(.public-scope) .login-enlace-registro {
-    color: #7915D5;
-    font-weight: 600;
-    text-decoration: none;
+  color: #7915d5;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 :where(.public-scope) .login-enlace-registro:hover {
-    color: #A855F7;
-    text-decoration: underline;
+  color: #a855f7;
+  text-decoration: underline;
 }
 
 /* Enlace para regresar al inicio */
 
 :where(.public-scope) .login-volver {
-    display: block;
+  display: block;
 
-    text-align: center;
-    text-decoration: none;
+  text-align: center;
+  text-decoration: none;
 
-    color: #7915D5;
-    font-size: 14px;
+  color: #7915d5;
+  font-size: 14px;
 }
 
 :where(.public-scope) .login-volver:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }
-
 
 /* ==========================================
    ADAPTACIÓN PARA CELULARES
 ========================================== */
 
 @media (max-width: 750px) {
+  :where(.public-scope) .login-tarjeta {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+  }
 
-    :where(.public-scope) .login-tarjeta {
-        grid-template-columns: 1fr;
-        max-width: 450px;
-    }
+  :where(.public-scope) .login-presentacion {
+    padding: 25px;
+  }
 
-    :where(.public-scope) .login-presentacion {
-        padding: 25px;
-    }
+  :where(.public-scope) .login-logo {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 10px;
+  }
 
-    :where(.public-scope) .login-logo {
-        width: 90px;
-        height: 90px;
-        margin-bottom: 10px;
-    }
+  :where(.public-scope) .login-presentacion h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+  }
 
-    :where(.public-scope) .login-presentacion h2 {
-        font-size: 24px;
-        margin-bottom: 15px;
-    }
+  :where(.public-scope) .login-presentacion h3 {
+    font-size: 19px;
+  }
 
-    :where(.public-scope) .login-presentacion h3 {
-        font-size: 19px;
-    }
+  :where(.public-scope) .login-formulario {
+    padding: 30px 25px;
+  }
 
-    :where(.public-scope) .login-formulario {
-        padding: 30px 25px;
-    }
-
-    :where(.public-scope) .login-contenedor {
-        padding: 25px 15px;
-    }
-
+  :where(.public-scope) .login-contenedor {
+    padding: 25px 15px;
+  }
 }

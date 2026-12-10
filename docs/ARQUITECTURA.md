@@ -65,13 +65,13 @@ scripts/browser-smoke.mjs          Recorrido administrativo histórico
 
 `main.jsx → App → BrowserRouter → layout de área → Outlet/página`. El router principal es único; los componentes de los compañeros no crean routers propios. El Navbar y el carrito comerciales se montan en el layout público. `AppProvider` suministra los datos administrativos dentro del layout de administrador, sin imponer sus entidades a otros módulos.
 
-| Área | Rutas |
-| --- | --- |
-| Pública | `/`, `/login`, `/registro` |
+| Área          | Rutas                                                                                                                                                |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pública       | `/`, `/login`, `/registro`                                                                                                                           |
 | Administrador | `/admin`, `/admin/dashboard`, `/admin/materiales`, `/admin/pedidos`, `/admin/calculos`, `/admin/reportes`, `/admin/usuarios`, `/admin/configuracion` |
-| Técnico | `/tecnico`, `/tecnico/impresoras`, `/tecnico/diagnosticos`, `/tecnico/mantenimientos` |
-| Cliente | `/cliente`; secciones internas `dashboard`, `catalogo`, `realizar`, `pedidos`, `estado`, `config` mediante estado React |
-| Operario | `/operario`, `/operario/pedidos`, `/operario/impresiones`, `/operario/materiales`, `/operario/configuracion`, `/operario/calculos` |
+| Técnico       | `/tecnico`, `/tecnico/impresoras`, `/tecnico/diagnosticos`, `/tecnico/mantenimientos`                                                                |
+| Cliente       | `/cliente`; secciones internas `dashboard`, `catalogo`, `realizar`, `pedidos`, `estado`, `config` mediante estado React                              |
+| Operario      | `/operario`, `/operario/pedidos`, `/operario/impresiones`, `/operario/materiales`, `/operario/configuracion`, `/operario/calculos`                   |
 
 `/admin` abre su dashboard. `/administrador` y sus descendientes se redirigen al área administrativa, junto con `/dashboard`, `/materiales`, `/pedidos`, `/calculos`, `/reportes`, `/usuarios` y `/configuracion`. Los hashes administrativos históricos se compatibilizan; `#inicio`, `#catalogo`, `#nosotros` y `#contacto` mantienen el desplazamiento comercial. Las rutas inexistentes tienen una vista común, sin un comodín administrativo que capture todos los roles.
 
@@ -89,15 +89,15 @@ Las páginas administrativas comparten materiales, pedidos, usuarios, configurac
 
 `usePersistentState` recupera datos serializados al iniciar. Si el JSON o su tipo principal son incompatibles, muestra la semilla en memoria y conserva intacto el valor guardado para recuperación; no lo reemplaza automáticamente. Comprueba también el valor almacenado antes de escribir. Los fallos de permisos o escritura generan avisos y no impiden montar la interfaz. No existe migración exhaustiva de esquemas ni validación de cada campo modificado manualmente en DevTools.
 
-| Claves originales | Uso |
-| --- | --- |
-| `printsmart.materials.v1`, `printsmart.orders.v1`, `printsmart.users.v1`, `printsmart.settings.v1`, `printsmart.activity.v1` | Registros administrativos en localStorage |
-| `carritoPrintSmart` | Productos y cantidades del carrito público |
-| `usuarioPrintSmart` | Sesión provisional de la página pública |
-| `rolActual`, `clienteNombre`, `clienteEmail` | Compatibilidad de sesión del cliente en sessionStorage |
-| `ps3d_sidebar_oculto` | Preferencia de navegación del cliente |
-| `printsmart_nombre_operario` | Nombre del perfil del operario |
-| `solicitudes_reposicion` | Solicitudes guardadas desde el inicio del operario |
+| Claves originales                                                                                                            | Uso                                                    |
+| ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `printsmart.materials.v1`, `printsmart.orders.v1`, `printsmart.users.v1`, `printsmart.settings.v1`, `printsmart.activity.v1` | Registros administrativos en localStorage              |
+| `carritoPrintSmart`                                                                                                          | Productos y cantidades del carrito público             |
+| `usuarioPrintSmart`                                                                                                          | Sesión provisional de la página pública                |
+| `rolActual`, `clienteNombre`, `clienteEmail`                                                                                 | Compatibilidad de sesión del cliente en sessionStorage |
+| `ps3d_sidebar_oculto`                                                                                                        | Preferencia de navegación del cliente                  |
+| `printsmart_nombre_operario`                                                                                                 | Nombre del perfil del operario                         |
+| `solicitudes_reposicion`                                                                                                     | Solicitudes guardadas desde el inicio del operario     |
 
 El cierre de sesión elimina únicamente las claves de acceso. No vacía localStorage ni elimina pedidos, inventario o carrito. La aplicación tampoco borra datos como parte del arranque.
 

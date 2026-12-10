@@ -1,5 +1,4 @@
-
-import { useState } from 'react'
+import { useState } from "react";
 import {
   Plus,
   Search,
@@ -9,168 +8,176 @@ import {
   Activity,
   Eye,
   Play,
-  CheckCircle
-} from 'lucide-react'
+  CheckCircle,
+} from "lucide-react";
 
-import "../../styles/tecnico/Diagnosticos.css"
+import "../../styles/tecnico/Diagnosticos.css";
 
 const formularioInicial = {
-  codigo: '',
-  impresoraId: '',
-  falla: '',
-  diagnostico: '',
-  prioridad: 'Media'
-}
+  codigo: "",
+  impresoraId: "",
+  falla: "",
+  diagnostico: "",
+  prioridad: "Media",
+};
 
 const resultadoInicial = {
-  resultado: '',
-  observaciones: '',
-  requiereMantenimiento: false
-}
+  resultado: "",
+  observaciones: "",
+  requiereMantenimiento: false,
+};
 
 function leerLista(clave) {
   try {
-    const datos = JSON.parse(localStorage.getItem(clave) || '[]')
-    if (!Array.isArray(datos) || datos.some(item => !item || typeof item !== 'object')) {
-      throw new Error('Formato de almacenamiento incompatible')
+    const datos = JSON.parse(localStorage.getItem(clave) || "[]");
+    if (
+      !Array.isArray(datos) ||
+      datos.some((item) => !item || typeof item !== "object")
+    ) {
+      throw new Error("Formato de almacenamiento incompatible");
     }
-    return { datos, error: '' }
+    return { datos, error: "" };
   } catch {
     return {
       datos: [],
-      error: `No se pudieron leer los datos de ${clave}. Se conservó el almacenamiento original; recupera esos datos antes de modificarlos.`
-    }
+      error: `No se pudieron leer los datos de ${clave}. Se conservó el almacenamiento original; recupera esos datos antes de modificarlos.`,
+    };
   }
 }
 
 function Diagnosticos() {
-  const [lecturaDiagnosticos] = useState(() => leerLista('diagnosticos'))
-  const [lecturaImpresoras] = useState(() => leerLista('impresoras'))
-  const [diagnosticos, setDiagnosticos] = useState(lecturaDiagnosticos.datos)
-  const [impresoras, setImpresoras] = useState(lecturaImpresoras.datos)
+  const [lecturaDiagnosticos] = useState(() => leerLista("diagnosticos"));
+  const [lecturaImpresoras] = useState(() => leerLista("impresoras"));
+  const [diagnosticos, setDiagnosticos] = useState(lecturaDiagnosticos.datos);
+  const [impresoras, setImpresoras] = useState(lecturaImpresoras.datos);
 
-  const [busqueda, setBusqueda] = useState('')
-  const [modalAbierto, setModalAbierto] = useState(false)
-  const [modalDetalles, setModalDetalles] = useState(false)
-  const [modalFinalizar, setModalFinalizar] = useState(false)
+  const [busqueda, setBusqueda] = useState("");
+  const [modalAbierto, setModalAbierto] = useState(false);
+  const [modalDetalles, setModalDetalles] = useState(false);
+  const [modalFinalizar, setModalFinalizar] = useState(false);
 
-  const [diagnosticoEditando, setDiagnosticoEditando] = useState(null)
-  const [diagnosticoSeleccionado, setDiagnosticoSeleccionado] = useState(null)
+  const [diagnosticoEditando, setDiagnosticoEditando] = useState(null);
+  const [diagnosticoSeleccionado, setDiagnosticoSeleccionado] = useState(null);
 
-  const [formulario, setFormulario] = useState(formularioInicial)
-  const [formularioResultado, setFormularioResultado] = useState(resultadoInicial)
+  const [formulario, setFormulario] = useState(formularioInicial);
+  const [formularioResultado, setFormularioResultado] =
+    useState(resultadoInicial);
 
   // Solo los eventos de edición escriben datos. Montar esta pantalla nunca
   // reemplaza valores corruptos o incompatibles por un arreglo vacío.
   function guardarDiagnosticos(nuevos, nuevasImpresoras = null) {
-    const lecturaActual = leerLista('diagnosticos')
+    const lecturaActual = leerLista("diagnosticos");
     if (lecturaDiagnosticos.error || lecturaActual.error) {
-      alert(lecturaDiagnosticos.error || lecturaActual.error)
-      return false
+      alert(lecturaDiagnosticos.error || lecturaActual.error);
+      return false;
     }
 
-    let respaldoDiagnosticos
+    let respaldoDiagnosticos;
     try {
-      respaldoDiagnosticos = localStorage.getItem('diagnosticos')
-      localStorage.setItem('diagnosticos', JSON.stringify(nuevos))
+      respaldoDiagnosticos = localStorage.getItem("diagnosticos");
+      localStorage.setItem("diagnosticos", JSON.stringify(nuevos));
       if (nuevasImpresoras) {
-        localStorage.setItem('impresoras', JSON.stringify(nuevasImpresoras))
+        localStorage.setItem("impresoras", JSON.stringify(nuevasImpresoras));
       }
     } catch {
       // Si falla la segunda escritura, conservamos ambos conjuntos anteriores.
       if (respaldoDiagnosticos !== undefined) {
         try {
-          if (respaldoDiagnosticos === null) localStorage.removeItem('diagnosticos')
-          else localStorage.setItem('diagnosticos', respaldoDiagnosticos)
+          if (respaldoDiagnosticos === null)
+            localStorage.removeItem("diagnosticos");
+          else localStorage.setItem("diagnosticos", respaldoDiagnosticos);
         } catch {
           // El navegador también puede impedir la restauración del respaldo.
         }
       }
-      alert('No se pudieron guardar los cambios. Revisa el almacenamiento del navegador.')
-      return false
+      alert(
+        "No se pudieron guardar los cambios. Revisa el almacenamiento del navegador.",
+      );
+      return false;
     }
 
-    setDiagnosticos(nuevos)
-    if (nuevasImpresoras) setImpresoras(nuevasImpresoras)
-    return true
+    setDiagnosticos(nuevos);
+    if (nuevasImpresoras) setImpresoras(nuevasImpresoras);
+    return true;
   }
 
   const impresorasActivas = impresoras.filter(
-    (impresora) => impresora.activa !== false
-  )
+    (impresora) => impresora.activa !== false,
+  );
 
   const diagnosticosFiltrados = diagnosticos.filter((item) =>
     `${item.codigo} ${item.impresora} ${item.falla} ${item.diagnostico}`
       .toLowerCase()
-      .includes(busqueda.toLowerCase())
-  )
+      .includes(busqueda.toLowerCase()),
+  );
 
   const pendientes = diagnosticos.filter(
-    (item) => item.estado === 'Pendiente'
-  ).length
+    (item) => item.estado === "Pendiente",
+  ).length;
 
   const enRevision = diagnosticos.filter(
-    (item) => item.estado === 'En revisión'
-  ).length
+    (item) => item.estado === "En revisión",
+  ).length;
 
   const finalizados = diagnosticos.filter(
-    (item) => item.estado === 'Finalizado'
-  ).length
+    (item) => item.estado === "Finalizado",
+  ).length;
 
   function abrirFormulario(diagnostico = null) {
-    setDiagnosticoEditando(diagnostico)
+    setDiagnosticoEditando(diagnostico);
 
     if (diagnostico) {
       setFormulario({
         codigo: diagnostico.codigo,
-        impresoraId: diagnostico.impresoraId || '',
+        impresoraId: diagnostico.impresoraId || "",
         falla: diagnostico.falla,
         diagnostico: diagnostico.diagnostico,
-        prioridad: diagnostico.prioridad
-      })
+        prioridad: diagnostico.prioridad,
+      });
     } else {
-      setFormulario(formularioInicial)
+      setFormulario(formularioInicial);
     }
 
-    setModalAbierto(true)
+    setModalAbierto(true);
   }
 
   function cerrarFormulario() {
-    setModalAbierto(false)
-    setDiagnosticoEditando(null)
-    setFormulario(formularioInicial)
+    setModalAbierto(false);
+    setDiagnosticoEditando(null);
+    setFormulario(formularioInicial);
   }
 
   function manejarCambio(event) {
-    const { name, value } = event.target
+    const { name, value } = event.target;
 
     setFormulario((actual) => ({
       ...actual,
-      [name]: value
-    }))
+      [name]: value,
+    }));
   }
 
   function guardarDiagnostico(event) {
-    event.preventDefault()
+    event.preventDefault();
 
     const codigoExiste = diagnosticos.some(
       (item) =>
-        String(item.codigo || '').toLowerCase() === formulario.codigo.trim().toLowerCase() &&
-        item.id !== diagnosticoEditando?.id
-    )
+        String(item.codigo || "").toLowerCase() ===
+          formulario.codigo.trim().toLowerCase() &&
+        item.id !== diagnosticoEditando?.id,
+    );
 
     if (codigoExiste) {
-      alert('Ya existe un diagnóstico con ese código.')
-      return
+      alert("Ya existe un diagnóstico con ese código.");
+      return;
     }
 
     const impresoraSeleccionada = impresorasActivas.find(
-      (item) => String(item.id) === String(formulario.impresoraId)
-    )
+      (item) => String(item.id) === String(formulario.impresoraId),
+    );
 
     if (!impresoraSeleccionada) {
-      alert('Debes seleccionar una impresora activa.')
-      return
+      alert("Debes seleccionar una impresora activa.");
+      return;
     }
 
     const datos = {
@@ -179,154 +186,150 @@ function Diagnosticos() {
       impresoraId: impresoraSeleccionada.id,
       impresora: `${impresoraSeleccionada.codigo} - ${impresoraSeleccionada.nombre}`,
       falla: formulario.falla.trim(),
-      diagnostico: formulario.diagnostico.trim()
-    }
+      diagnostico: formulario.diagnostico.trim(),
+    };
 
-    let nuevos
+    let nuevos;
     if (diagnosticoEditando) {
       nuevos = diagnosticos.map((item) =>
-          item.id === diagnosticoEditando.id
-            ? { ...item, ...datos }
-            : item
-      )
+        item.id === diagnosticoEditando.id ? { ...item, ...datos } : item,
+      );
     } else {
-      const fechaRegistro = new Date()
+      const fechaRegistro = new Date();
       nuevos = [
         ...diagnosticos,
         {
           id: fechaRegistro.getTime(),
           ...datos,
-          estado: 'Pendiente',
-          fechaRegistro: fechaRegistro.toLocaleString('es-CO'),
-          fechaFinalizacion: '',
-          resultado: '',
-          observaciones: '',
-          requiereMantenimiento: false
-        }
-      ]
+          estado: "Pendiente",
+          fechaRegistro: fechaRegistro.toLocaleString("es-CO"),
+          fechaFinalizacion: "",
+          resultado: "",
+          observaciones: "",
+          requiereMantenimiento: false,
+        },
+      ];
     }
 
-    if (guardarDiagnosticos(nuevos)) cerrarFormulario()
+    if (guardarDiagnosticos(nuevos)) cerrarFormulario();
   }
 
   function iniciarRevision(diagnostico) {
     const confirmar = window.confirm(
-      `¿Deseas iniciar la revisión del diagnóstico ${diagnostico.codigo}?`
-    )
+      `¿Deseas iniciar la revisión del diagnóstico ${diagnostico.codigo}?`,
+    );
 
-    if (!confirmar) return
+    if (!confirmar) return;
 
     guardarDiagnosticos(
       diagnosticos.map((item) =>
         item.id === diagnostico.id
           ? {
               ...item,
-              estado: 'En revisión',
-              fechaInicioRevision: new Date().toLocaleString('es-CO')
+              estado: "En revisión",
+              fechaInicioRevision: new Date().toLocaleString("es-CO"),
             }
-          : item
-      )
-    )
+          : item,
+      ),
+    );
   }
 
   function abrirFinalizacion(diagnostico) {
-    setDiagnosticoSeleccionado(diagnostico)
-    setFormularioResultado(resultadoInicial)
-    setModalFinalizar(true)
+    setDiagnosticoSeleccionado(diagnostico);
+    setFormularioResultado(resultadoInicial);
+    setModalFinalizar(true);
   }
 
   function manejarCambioResultado(event) {
-    const { name, value, type, checked } = event.target
+    const { name, value, type, checked } = event.target;
 
     setFormularioResultado((actual) => ({
       ...actual,
-      [name]: type === 'checkbox' ? checked : value
-    }))
+      [name]: type === "checkbox" ? checked : value,
+    }));
   }
   function prepararEstadoImpresora(impresoraId, nuevoEstado) {
-  const lectura = leerLista('impresoras')
-  if (lectura.error) throw new Error(lectura.error)
-  const guardadas = lectura.datos
+    const lectura = leerLista("impresoras");
+    if (lectura.error) throw new Error(lectura.error);
+    const guardadas = lectura.datos;
 
-  const impresoraExiste = guardadas.some(
-    (item) => String(item.id) === String(impresoraId)
-  )
+    const impresoraExiste = guardadas.some(
+      (item) => String(item.id) === String(impresoraId),
+    );
 
-  if (!impresoraExiste) {
-    throw new Error('No se encontró la impresora relacionada.')
+    if (!impresoraExiste) {
+      throw new Error("No se encontró la impresora relacionada.");
+    }
+
+    const actualizadas = guardadas.map((item) => {
+      if (String(item.id) !== String(impresoraId)) {
+        return item;
+      }
+
+      // Si ya hay una intervención en marcha, no la sobrescribimos.
+      if (item.estado === "En mantenimiento") {
+        return item;
+      }
+
+      return {
+        ...item,
+        estado: nuevoEstado,
+      };
+    });
+
+    return actualizadas;
   }
-
-  const actualizadas = guardadas.map((item) => {
-    if (String(item.id) !== String(impresoraId)) {
-      return item
-    }
-
-    // Si ya hay una intervención en marcha, no la sobrescribimos.
-    if (item.estado === 'En mantenimiento') {
-      return item
-    }
-
-    return {
-      ...item,
-      estado: nuevoEstado
-    }
-  })
-
-  return actualizadas
-}
 
   function finalizarDiagnostico(event) {
-  event.preventDefault()
+    event.preventDefault();
 
-  if (!diagnosticoSeleccionado) return
+    if (!diagnosticoSeleccionado) return;
 
-  let nuevasImpresoras = null
-  if (formularioResultado.requiereMantenimiento) {
-    try {
-      nuevasImpresoras = prepararEstadoImpresora(
-        diagnosticoSeleccionado.impresoraId,
-        'Fuera de servicio'
-      )
-    } catch (error) {
-      alert(error.message)
-      return
+    let nuevasImpresoras = null;
+    if (formularioResultado.requiereMantenimiento) {
+      try {
+        nuevasImpresoras = prepararEstadoImpresora(
+          diagnosticoSeleccionado.impresoraId,
+          "Fuera de servicio",
+        );
+      } catch (error) {
+        alert(error.message);
+        return;
+      }
     }
-  }
 
-  const nuevos = diagnosticos.map((item) =>
+    const nuevos = diagnosticos.map((item) =>
       item.id === diagnosticoSeleccionado.id
         ? {
             ...item,
-            estado: 'Finalizado',
+            estado: "Finalizado",
             resultado: formularioResultado.resultado.trim(),
             observaciones: formularioResultado.observaciones.trim(),
-            requiereMantenimiento:
-              formularioResultado.requiereMantenimiento,
-            fechaFinalizacion: new Date().toLocaleString('es-CO')
+            requiereMantenimiento: formularioResultado.requiereMantenimiento,
+            fechaFinalizacion: new Date().toLocaleString("es-CO"),
           }
-        : item
-  )
+        : item,
+    );
 
-  if (!guardarDiagnosticos(nuevos, nuevasImpresoras)) return
+    if (!guardarDiagnosticos(nuevos, nuevasImpresoras)) return;
 
-  setModalFinalizar(false)
-  setDiagnosticoSeleccionado(null)
-  setFormularioResultado(resultadoInicial)
-}
+    setModalFinalizar(false);
+    setDiagnosticoSeleccionado(null);
+    setFormularioResultado(resultadoInicial);
+  }
 
   function verDetalles(diagnostico) {
-    setDiagnosticoSeleccionado(diagnostico)
-    setModalDetalles(true)
+    setDiagnosticoSeleccionado(diagnostico);
+    setModalDetalles(true);
   }
 
   function cerrarDetalles() {
-    setModalDetalles(false)
-    setDiagnosticoSeleccionado(null)
+    setModalDetalles(false);
+    setDiagnosticoSeleccionado(null);
   }
 
   return (
     <div className="diagnosticos">
-
       {(lecturaDiagnosticos.error || lecturaImpresoras.error) && (
         <p className="diagnosticos-aviso" role="alert">
           {lecturaDiagnosticos.error || lecturaImpresoras.error}
@@ -343,7 +346,9 @@ function Diagnosticos() {
         <button
           className="diagnosticos-boton-nuevo"
           onClick={() => abrirFormulario()}
-          disabled={Boolean(lecturaDiagnosticos.error || lecturaImpresoras.error)}
+          disabled={Boolean(
+            lecturaDiagnosticos.error || lecturaImpresoras.error,
+          )}
         >
           <Plus size={18} />
           Nuevo diagnóstico
@@ -351,7 +356,6 @@ function Diagnosticos() {
       </div>
 
       <div className="diagnosticos-resumen">
-
         <div className="diagnosticos-tarjeta">
           <div className="diagnosticos-tarjeta-icono morado">
             <ClipboardList size={21} />
@@ -383,11 +387,9 @@ function Diagnosticos() {
           <span>Finalizados</span>
           <strong>{finalizados}</strong>
         </div>
-
       </div>
 
       <div className="diagnosticos-contenido">
-
         <div className="diagnosticos-contenido-encabezado">
           <div>
             <h3>Historial de diagnósticos</h3>
@@ -407,7 +409,6 @@ function Diagnosticos() {
 
         <div className="diagnosticos-tabla-contenedor">
           <table className="diagnosticos-tabla">
-
             <thead>
               <tr>
                 <th>Código</th>
@@ -424,31 +425,36 @@ function Diagnosticos() {
               {diagnosticosFiltrados.length > 0 ? (
                 diagnosticosFiltrados.map((item) => (
                   <tr key={item.id}>
-                    <td className="diagnosticos-codigo">
-                      {item.codigo}
-                    </td>
+                    <td className="diagnosticos-codigo">{item.codigo}</td>
 
                     <td>{item.impresora}</td>
 
                     <td>{item.falla}</td>
 
                     <td>
-                      <span className={`diagnosticos-etiqueta prioridad-${String(item.prioridad || '').toLowerCase()}`}>
+                      <span
+                        className={`diagnosticos-etiqueta prioridad-${String(item.prioridad || "").toLowerCase()}`}
+                      >
                         {item.prioridad}
                       </span>
                     </td>
 
                     <td>
-                      <span className={`diagnosticos-etiqueta estado-${String(item.estado || '').toLowerCase().replace(' ', '-')}`}>
+                      <span
+                        className={`diagnosticos-etiqueta estado-${String(
+                          item.estado || "",
+                        )
+                          .toLowerCase()
+                          .replace(" ", "-")}`}
+                      >
                         {item.estado}
                       </span>
                     </td>
 
-                    <td>{item.fechaRegistro || 'Sin fecha'}</td>
+                    <td>{item.fechaRegistro || "Sin fecha"}</td>
 
                     <td>
                       <div className="diagnosticos-acciones-tabla">
-
                         <button
                           className="diagnosticos-accion ver"
                           onClick={() => verDetalles(item)}
@@ -457,7 +463,7 @@ function Diagnosticos() {
                           <Eye size={16} />
                         </button>
 
-                        {item.estado !== 'Finalizado' && (
+                        {item.estado !== "Finalizado" && (
                           <button
                             className="diagnosticos-accion editar"
                             onClick={() => abrirFormulario(item)}
@@ -467,7 +473,7 @@ function Diagnosticos() {
                           </button>
                         )}
 
-                        {item.estado === 'Pendiente' && (
+                        {item.estado === "Pendiente" && (
                           <button
                             className="diagnosticos-accion iniciar"
                             onClick={() => iniciarRevision(item)}
@@ -477,7 +483,7 @@ function Diagnosticos() {
                           </button>
                         )}
 
-                        {item.estado === 'En revisión' && (
+                        {item.estado === "En revisión" && (
                           <button
                             className="diagnosticos-accion finalizar"
                             onClick={() => abrirFinalizacion(item)}
@@ -486,7 +492,6 @@ function Diagnosticos() {
                             <CheckCircle size={16} />
                           </button>
                         )}
-
                       </div>
                     </td>
                   </tr>
@@ -496,12 +501,13 @@ function Diagnosticos() {
                   <td colSpan="7" className="diagnosticos-vacio">
                     <ClipboardList size={32} />
                     <span>No hay diagnósticos registrados.</span>
-                    <small>Los diagnósticos que registres aparecerán aquí.</small>
+                    <small>
+                      Los diagnósticos que registres aparecerán aquí.
+                    </small>
                   </td>
                 </tr>
               )}
             </tbody>
-
           </table>
         </div>
       </div>
@@ -511,14 +517,13 @@ function Diagnosticos() {
       {modalAbierto && (
         <div className="diagnosticos-modal-fondo">
           <div className="diagnosticos-modal">
-
             <div className="diagnosticos-modal-encabezado">
               <div>
                 <span>GESTIÓN TÉCNICA</span>
                 <h3>
                   {diagnosticoEditando
-                    ? 'Editar diagnóstico'
-                    : 'Nuevo diagnóstico'}
+                    ? "Editar diagnóstico"
+                    : "Nuevo diagnóstico"}
                 </h3>
                 <p>Registra la información inicial de la falla.</p>
               </div>
@@ -534,7 +539,6 @@ function Diagnosticos() {
 
             <form onSubmit={guardarDiagnostico}>
               <div className="diagnosticos-formulario">
-
                 <label>
                   Código del diagnóstico
                   <input
@@ -559,11 +563,11 @@ function Diagnosticos() {
 
                     {impresorasActivas.map((impresora) => (
                       <option key={impresora.id} value={impresora.id}>
-                        {impresora.codigo} - {impresora.nombre} ({impresora.estado})
+                        {impresora.codigo} - {impresora.nombre} (
+                        {impresora.estado})
                       </option>
                     ))}
                   </select>
-
                   {impresorasActivas.length === 0 && (
                     <small className="diagnosticos-aviso">
                       No hay impresoras activas registradas.
@@ -605,7 +609,6 @@ function Diagnosticos() {
                     <option value="Alta">Alta</option>
                   </select>
                 </label>
-
               </div>
 
               <div className="diagnosticos-modal-acciones">
@@ -623,8 +626,8 @@ function Diagnosticos() {
                   disabled={impresorasActivas.length === 0}
                 >
                   {diagnosticoEditando
-                    ? 'Guardar cambios'
-                    : 'Registrar diagnóstico'}
+                    ? "Guardar cambios"
+                    : "Registrar diagnóstico"}
                 </button>
               </div>
             </form>
@@ -637,13 +640,13 @@ function Diagnosticos() {
       {modalFinalizar && diagnosticoSeleccionado && (
         <div className="diagnosticos-modal-fondo">
           <div className="diagnosticos-modal">
-
             <div className="diagnosticos-modal-encabezado">
               <div>
                 <span>CIERRE DEL REPORTE</span>
                 <h3>Finalizar diagnóstico</h3>
                 <p>
-                  Registra el resultado de la revisión de {diagnosticoSeleccionado.codigo}.
+                  Registra el resultado de la revisión de{" "}
+                  {diagnosticoSeleccionado.codigo}.
                 </p>
               </div>
 
@@ -658,7 +661,6 @@ function Diagnosticos() {
 
             <form onSubmit={finalizarDiagnostico}>
               <div className="diagnosticos-formulario diagnosticos-formulario-finalizar">
-
                 <label className="diagnosticos-campo-completo">
                   Resultado del diagnóstico
                   <textarea
@@ -687,11 +689,8 @@ function Diagnosticos() {
                     checked={formularioResultado.requiereMantenimiento}
                     onChange={manejarCambioResultado}
                   />
-                  <span>
-                    La impresora requiere mantenimiento correctivo.
-                  </span>
+                  <span>La impresora requiere mantenimiento correctivo.</span>
                 </label>
-
               </div>
 
               <div className="diagnosticos-modal-acciones">
@@ -703,10 +702,7 @@ function Diagnosticos() {
                   Cancelar
                 </button>
 
-                <button
-                  type="submit"
-                  className="diagnosticos-boton-guardar"
-                >
+                <button type="submit" className="diagnosticos-boton-guardar">
                   <CheckCircle size={16} />
                   Finalizar diagnóstico
                 </button>
@@ -721,7 +717,6 @@ function Diagnosticos() {
       {modalDetalles && diagnosticoSeleccionado && (
         <div className="diagnosticos-modal-fondo">
           <div className="diagnosticos-modal diagnosticos-modal-detalles">
-
             <div className="diagnosticos-modal-encabezado">
               <div>
                 <span>INFORMACIÓN DEL REPORTE</span>
@@ -739,7 +734,6 @@ function Diagnosticos() {
             </div>
 
             <div className="diagnosticos-detalles">
-
               <div className="diagnosticos-detalle-dato">
                 <span>Impresora</span>
                 <strong>{diagnosticoSeleccionado.impresora}</strong>
@@ -747,7 +741,9 @@ function Diagnosticos() {
 
               <div className="diagnosticos-detalle-dato">
                 <span>Fecha de registro</span>
-                <strong>{diagnosticoSeleccionado.fechaRegistro || 'Sin fecha'}</strong>
+                <strong>
+                  {diagnosticoSeleccionado.fechaRegistro || "Sin fecha"}
+                </strong>
               </div>
 
               <div className="diagnosticos-detalle-dato">
@@ -777,7 +773,7 @@ function Diagnosticos() {
                 </div>
               )}
 
-              {diagnosticoSeleccionado.estado === 'Finalizado' && (
+              {diagnosticoSeleccionado.estado === "Finalizado" && (
                 <>
                   <div className="diagnosticos-detalle-dato completo">
                     <span>Resultado del diagnóstico</span>
@@ -786,25 +782,29 @@ function Diagnosticos() {
 
                   <div className="diagnosticos-detalle-dato completo">
                     <span>Observaciones técnicas</span>
-                    <p>{diagnosticoSeleccionado.observaciones || 'Sin observaciones adicionales.'}</p>
+                    <p>
+                      {diagnosticoSeleccionado.observaciones ||
+                        "Sin observaciones adicionales."}
+                    </p>
                   </div>
 
                   <div className="diagnosticos-detalle-dato completo">
                     <span>Mantenimiento correctivo</span>
                     <p>
                       {diagnosticoSeleccionado.requiereMantenimiento
-                        ? 'Sí, requiere mantenimiento correctivo.'
-                        : 'No requiere mantenimiento correctivo.'}
+                        ? "Sí, requiere mantenimiento correctivo."
+                        : "No requiere mantenimiento correctivo."}
                     </p>
                   </div>
 
                   <div className="diagnosticos-detalle-dato completo">
                     <span>Fecha de finalización</span>
-                    <p>{diagnosticoSeleccionado.fechaFinalizacion || 'Sin fecha'}</p>
+                    <p>
+                      {diagnosticoSeleccionado.fechaFinalizacion || "Sin fecha"}
+                    </p>
                   </div>
                 </>
               )}
-
             </div>
 
             <div className="diagnosticos-modal-acciones">
@@ -816,13 +816,11 @@ function Diagnosticos() {
                 Cerrar
               </button>
             </div>
-
           </div>
         </div>
       )}
-
     </div>
-  )
+  );
 }
 
-export default Diagnosticos
+export default Diagnosticos;

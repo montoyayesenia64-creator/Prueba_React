@@ -34,9 +34,11 @@ export function usePersistentState(key, initialValue) {
     // El proveedor registra su listener después de los efectos de estos hooks.
     // Diferir el aviso permite que también se vea el fallo de la lectura inicial.
     const notification = setTimeout(() => {
-      window.dispatchEvent(new CustomEvent("printsmart:storage-error", {
-        detail: { message: persistentErrorMessage(result.error) },
-      }));
+      window.dispatchEvent(
+        new CustomEvent("printsmart:storage-error", {
+          detail: { message: persistentErrorMessage(result.error) },
+        }),
+      );
     }, 0);
     return () => clearTimeout(notification);
   }, [initialRead, key, value]);

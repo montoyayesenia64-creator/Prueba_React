@@ -6,161 +6,157 @@
 
 /* Contenedor principal */
 :where(.public-scope) .navbar {
-    width: 100%;
-    min-height: 75px;
+  width: 100%;
+  min-height: 75px;
 
-    background-color: #0D0816;
+  background-color: #0d0816;
 
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
-    gap: 30px;
+  gap: 30px;
 
-    /* Espacios a los lados */
-    padding: 12px 7%;
+  /* Espacios a los lados */
+  padding: 12px 7%;
 
-    box-sizing: border-box;
+  box-sizing: border-box;
 
-    border-bottom: 1px solid #543474;
+  border-bottom: 1px solid #543474;
 }
-
 
 /* ==========================================
    LOGO Y NOMBRE DE LA EMPRESA
 ========================================== */
 
 :where(.public-scope) .navbar .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 
-    flex-shrink: 0;
+  flex-shrink: 0;
 
-    /* Quita el subrayado del enlace */
-    text-decoration: none;
+  /* Quita el subrayado del enlace */
+  text-decoration: none;
 }
 
 /* Imagen del logo */
 :where(.public-scope) .navbar .imagen-logo {
-    width: 48px;
-    height: 48px;
+  width: 48px;
+  height: 48px;
 
-    object-fit: contain;
+  object-fit: contain;
 }
 
 /* Nombre de la empresa */
 :where(.public-scope) .navbar .logo h2 {
-    color: #C9A7F5;
-    font-size: 21px;
-    font-weight: 700;
-    margin: 0;
+  color: #c9a7f5;
+  font-size: 21px;
+  font-weight: 700;
+  margin: 0;
 
-    white-space: nowrap;
+  white-space: nowrap;
 }
 
 /* Color morado de 3D */
 :where(.public-scope) .navbar .logo span {
-    color: #A855F7;
+  color: #a855f7;
 }
-
 
 /* ==========================================
    MENÚ DE NAVEGACIÓN
 ========================================== */
 
 :where(.public-scope) .navbar .menu {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    list-style: none;
+  list-style: none;
 
-    gap: 25px;
+  gap: 25px;
 
-    margin: 0;
-    padding: 0;
+  margin: 0;
+  padding: 0;
 }
 
 /* Botones de navegación */
 :where(.public-scope) .navbar .menu button {
-    background: transparent;
-    border: none;
+  background: transparent;
+  border: none;
 
-    color: #C5A7E8;
+  color: #c5a7e8;
 
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 500;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
 
-    padding: 5px 0;
+  padding: 5px 0;
 
-    white-space: nowrap;
+  white-space: nowrap;
 
-    cursor: pointer;
+  cursor: pointer;
 
-    transition: color 0.3s;
+  transition: color 0.3s;
 }
 
 /* Efecto al pasar el mouse */
 :where(.public-scope) .navbar .menu button:hover {
-    color: white;
+  color: white;
 }
-
 
 /* ==========================================
    BOTONES DE ACCESO
 ========================================== */
 
 :where(.public-scope) .navbar .botones-navbar {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    gap: 15px;
+  gap: 15px;
 
-    margin-left: auto;
+  margin-left: auto;
 
-    flex-shrink: 0;
+  flex-shrink: 0;
 }
 
 /* Estilos compartidos */
 :where(.public-scope) .navbar .btn-login,
 :where(.public-scope) .navbar .btn-registro {
-    text-decoration: none;
+  text-decoration: none;
 
-    padding: 10px 15px;
+  padding: 10px 15px;
 
-    border-radius: 9px;
+  border-radius: 9px;
 
-    font-size: 15px;
-    font-weight: 600;
+  font-size: 15px;
+  font-weight: 600;
 
-    white-space: nowrap;
+  white-space: nowrap;
 
-    transition: 0.3s;
+  transition: 0.3s;
 }
 
 /* Botón Iniciar sesión */
 :where(.public-scope) .navbar .btn-login {
-    color: white;
+  color: white;
 
-    border: 1px solid #79529C;
+  border: 1px solid #79529c;
 }
 
 /* Botón Crear cuenta */
 :where(.public-scope) .navbar .btn-registro {
-    background-color: #7915D5;
-    color: white;
+  background-color: #7915d5;
+  color: white;
 
-    border: 1px solid #7915D5;
+  border: 1px solid #7915d5;
 }
 
 /* Efecto al pasar el mouse */
 :where(.public-scope) .navbar .btn-login:hover,
 :where(.public-scope) .navbar .btn-registro:hover {
-    background-color: #A855F7;
-    color: white;
+  background-color: #a855f7;
+  color: white;
 }
-
 
 /* ==========================================
    CARRITO DE COMPRAS
@@ -168,162 +164,153 @@
 
 /* Botón que contiene el icono */
 :where(.public-scope) .btn-carrito-navbar {
-    position: relative;
+  position: relative;
 
-    width: 44px;
-    height: 42px;
+  width: 44px;
+  height: 42px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    background-color: transparent;
+  background-color: transparent;
 
-    color: #C9A7F5;
+  color: #c9a7f5;
 
-    border: 1px solid #79529C;
-    border-radius: 9px;
+  border: 1px solid #79529c;
+  border-radius: 9px;
 
-    cursor: pointer;
+  cursor: pointer;
 
-    flex-shrink: 0;
+  flex-shrink: 0;
 
-    transition: 0.3s;
+  transition: 0.3s;
 }
 
 /* Efecto al pasar el mouse */
 :where(.public-scope) .btn-carrito-navbar:hover {
-    background-color: #7915D5;
-    color: white;
+  background-color: #7915d5;
+  color: white;
 }
 
 /* Contador de productos */
 :where(.public-scope) .contador-carrito {
-    position: absolute;
+  position: absolute;
 
-    top: -7px;
-    right: -7px;
+  top: -7px;
+  right: -7px;
 
-    min-width: 19px;
-    height: 19px;
+  min-width: 19px;
+  height: 19px;
 
-    padding: 0 4px;
+  padding: 0 4px;
 
-    box-sizing: border-box;
+  box-sizing: border-box;
 
-    background-color: #A855F7;
-    color: white;
+  background-color: #a855f7;
+  color: white;
 
-    border-radius: 20px;
+  border-radius: 20px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    font-size: 11px;
-    font-weight: bold;
+  font-size: 11px;
+  font-weight: bold;
 }
-
 
 /* ==========================================
    PANTALLAS MEDIANAS
 ========================================== */
 
 @media (max-width: 1200px) {
+  :where(.public-scope) .navbar {
+    padding: 12px 4%;
+    gap: 20px;
+  }
 
-    :where(.public-scope) .navbar {
-        padding: 12px 4%;
-        gap: 20px;
-    }
+  :where(.public-scope) .navbar .menu {
+    gap: 18px;
+  }
 
-    :where(.public-scope) .navbar .menu {
-        gap: 18px;
-    }
-
-    :where(.public-scope) .navbar .botones-navbar {
-        gap: 12px;
-    }
-
+  :where(.public-scope) .navbar .botones-navbar {
+    gap: 12px;
+  }
 }
-
 
 /* ==========================================
    TABLETAS
 ========================================== */
 
 @media (max-width: 1000px) {
+  :where(.public-scope) .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
 
-    :where(.public-scope) .navbar {
-        flex-wrap: wrap;
-        justify-content: center;
+    padding: 15px 5%;
 
-        padding: 15px 5%;
+    gap: 20px;
+  }
 
-        gap: 20px;
-    }
-
-    :where(.public-scope) .navbar .botones-navbar {
-        margin-left: 0;
-    }
-
+  :where(.public-scope) .navbar .botones-navbar {
+    margin-left: 0;
+  }
 }
-
 
 /* ==========================================
    CELULARES
 ========================================== */
 
 @media (max-width: 650px) {
+  :where(.public-scope) .navbar {
+    flex-direction: column;
 
-    :where(.public-scope) .navbar {
-        flex-direction: column;
+    gap: 18px;
+    padding: 15px;
+  }
 
-        gap: 18px;
-        padding: 15px;
-    }
+  :where(.public-scope) .navbar .logo {
+    justify-content: center;
+  }
 
-    :where(.public-scope) .navbar .logo {
-        justify-content: center;
-    }
+  :where(.public-scope) .navbar .imagen-logo {
+    width: 45px;
+    height: 45px;
+  }
 
-    :where(.public-scope) .navbar .imagen-logo {
-        width: 45px;
-        height: 45px;
-    }
+  :where(.public-scope) .navbar .logo h2 {
+    font-size: 20px;
+  }
 
-    :where(.public-scope) .navbar .logo h2 {
-        font-size: 20px;
-    }
+  /* Permite acomodar los enlaces */
+  :where(.public-scope) .navbar .menu {
+    flex-wrap: wrap;
+    justify-content: center;
 
-    /* Permite acomodar los enlaces */
-    :where(.public-scope) .navbar .menu {
-        flex-wrap: wrap;
-        justify-content: center;
+    gap: 15px;
+  }
 
-        gap: 15px;
-    }
+  :where(.public-scope) .navbar .menu button {
+    font-size: 15px;
+  }
 
-    :where(.public-scope) .navbar .menu button {
-        font-size: 15px;
-    }
+  /* Centra los botones */
+  :where(.public-scope) .navbar .botones-navbar {
+    justify-content: center;
+    flex-wrap: wrap;
 
-    /* Centra los botones */
-    :where(.public-scope) .navbar .botones-navbar {
-        justify-content: center;
-        flex-wrap: wrap;
+    margin-left: 0;
+  }
 
-        margin-left: 0;
-    }
+  :where(.public-scope) .navbar .btn-login,
+  :where(.public-scope) .navbar .btn-registro {
+    font-size: 14px;
+    padding: 9px 13px;
+  }
 
-    :where(.public-scope) .navbar .btn-login,
-    :where(.public-scope) .navbar .btn-registro {
-        font-size: 14px;
-        padding: 9px 13px;
-    }
-
-    :where(.public-scope) .btn-carrito-navbar {
-        width: 40px;
-        height: 38px;
-    }
-
+  :where(.public-scope) .btn-carrito-navbar {
+    width: 40px;
+    height: 38px;
+  }
 }

@@ -79,7 +79,9 @@
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
 }
 
 :where(.tecnico-scope) .dashboard-hero-boton:hover {
@@ -247,7 +249,9 @@
   border-radius: 15px;
   text-decoration: none;
   box-shadow: 0 3px 12px rgba(37, 27, 62, 0.025);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 :where(.tecnico-scope) .dashboard-tarjeta::after {
@@ -313,7 +317,9 @@
 
 :where(.tecnico-scope) .dashboard-flecha {
   color: #b3afbd;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 :where(.tecnico-scope) .dashboard-tarjeta:hover .dashboard-flecha {
@@ -390,7 +396,9 @@
   border: 1px solid #f0edf5;
   border-radius: 11px;
   text-decoration: none;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
 :where(.tecnico-scope) .dashboard-acceso:hover {

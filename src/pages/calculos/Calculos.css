@@ -109,7 +109,7 @@
 :where(.operario-scope) .calculos-tab.active {
   background: #faf6ff;
   border: 1px solid #a66add;
-  box-shadow: 0 5px 16px rgba(121, 21, 213, 0.10);
+  box-shadow: 0 5px 16px rgba(121, 21, 213, 0.1);
 }
 
 :where(.operario-scope) .calculos-tab.active .calculos-tab-icon {

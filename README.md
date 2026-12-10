@@ -27,13 +27,13 @@ Instala las dependencias del manifiesto con `npm ci`; no hace falta añadir Boot
 
 Un único `BrowserRouter`, declarado en `src/App.jsx`, coordina la navegación. `src/main.jsx` realiza el único montaje de React. Las rutas de los roles comprueban la sesión local y redirigen al login cuando falta, o al panel correspondiente cuando el rol no coincide.
 
-| Área | Rutas y navegación |
-| --- | --- |
-| Pública | `/`, `/login`, `/registro`; catálogo, carrito persistido y secciones `#inicio`, `#catalogo`, `#nosotros`, `#contacto` |
-| Administrador | `/admin` redirige a `/admin/dashboard`; materiales, pedidos, cálculos, reportes, usuarios y configuración bajo `/admin/` |
-| Cliente | `/cliente`; navegación interna por estado entre dashboard, catálogo, realizar pedido, pedidos, estado del pedido y configuración |
-| Técnico | `/tecnico`, `/tecnico/impresoras`, `/tecnico/diagnosticos`, `/tecnico/mantenimientos` |
-| Operario | `/operario` y rutas anidadas `pedidos`, `impresiones`, `materiales`, `configuracion`, `calculos` |
+| Área          | Rutas y navegación                                                                                                               |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Pública       | `/`, `/login`, `/registro`; catálogo, carrito persistido y secciones `#inicio`, `#catalogo`, `#nosotros`, `#contacto`            |
+| Administrador | `/admin` redirige a `/admin/dashboard`; materiales, pedidos, cálculos, reportes, usuarios y configuración bajo `/admin/`         |
+| Cliente       | `/cliente`; navegación interna por estado entre dashboard, catálogo, realizar pedido, pedidos, estado del pedido y configuración |
+| Técnico       | `/tecnico`, `/tecnico/impresoras`, `/tecnico/diagnosticos`, `/tecnico/mantenimientos`                                            |
+| Operario      | `/operario` y rutas anidadas `pedidos`, `impresiones`, `materiales`, `configuracion`, `calculos`                                 |
 
 Se conservan los enlaces antiguos `/administrador` y `/administrador/...`, las rutas administrativas sin prefijo (`/dashboard`, `/materiales`, `/pedidos`, `/calculos`, `/reportes`, `/usuarios`, `/configuracion`) y sus hashes históricos como `/#/dashboard`, mediante redirecciones al área administrativa. Los hashes comerciales siguen desplazándose a secciones de la página pública. Las direcciones inexistentes muestran la página de ruta no encontrada.
 
@@ -41,15 +41,15 @@ Para alojar la aplicación con `BrowserRouter`, el servidor debe devolver `index
 
 ## Pantallas y funciones
 
-| Pantalla | Ruta | Funciones |
-| --- | --- | --- |
-| Panel de Control | `/admin/dashboard` | Indicadores, gráfico con tooltips, periodos de 7/30/90 días, búsqueda de pedidos/materiales/actividad, historial y PDF. |
-| Materiales | `/admin/materiales` | Registrar y editar materiales, color, proveedor, stock, precio, unidad, re-pedido y caducidad; filtrar por estado/tipo, buscar y exportar CSV. Selecciona el nombre de un material para editarlo. |
-| Pedidos | `/admin/pedidos` | Seleccionar detalle, filtrar, buscar, aprobar revisión técnica/financiera, iniciar impresión, completar o rechazar; exportar CSV. |
-| Cálculos | `/admin/calculos` | Cargar o arrastrar STL ASCII/binario, modelo de referencia, material, relleno, capa, horas de mano de obra, recargo, desglose, PDF y creación de pedido con la cotización. |
-| Informes | `/admin/reportes` | Gráfico de ingresos/gastos, filtro por cliente/periodo, búsqueda, ROI de ejemplo, PDF y hoja Excel XML. Los totales y exportaciones respetan los filtros. |
-| Usuarios | `/admin/usuarios` | Añadir y editar usuarios, roles, estado, búsqueda, pestañas de operadores/clientes y preferencias de seguridad. El administrador principal conserva su rol y estado. |
-| Configuración | `/admin/configuracion` | Moneda/símbolo, formato regional, zona horaria, modo mantenimiento con vista de visitante y limpieza de cachés temporales de PrintSmart. |
+| Pantalla         | Ruta                   | Funciones                                                                                                                                                                                         |
+| ---------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Panel de Control | `/admin/dashboard`     | Indicadores, gráfico con tooltips, periodos de 7/30/90 días, búsqueda de pedidos/materiales/actividad, historial y PDF.                                                                           |
+| Materiales       | `/admin/materiales`    | Registrar y editar materiales, color, proveedor, stock, precio, unidad, re-pedido y caducidad; filtrar por estado/tipo, buscar y exportar CSV. Selecciona el nombre de un material para editarlo. |
+| Pedidos          | `/admin/pedidos`       | Seleccionar detalle, filtrar, buscar, aprobar revisión técnica/financiera, iniciar impresión, completar o rechazar; exportar CSV.                                                                 |
+| Cálculos         | `/admin/calculos`      | Cargar o arrastrar STL ASCII/binario, modelo de referencia, material, relleno, capa, horas de mano de obra, recargo, desglose, PDF y creación de pedido con la cotización.                        |
+| Informes         | `/admin/reportes`      | Gráfico de ingresos/gastos, filtro por cliente/periodo, búsqueda, ROI de ejemplo, PDF y hoja Excel XML. Los totales y exportaciones respetan los filtros.                                         |
+| Usuarios         | `/admin/usuarios`      | Añadir y editar usuarios, roles, estado, búsqueda, pestañas de operadores/clientes y preferencias de seguridad. El administrador principal conserva su rol y estado.                              |
+| Configuración    | `/admin/configuracion` | Moneda/símbolo, formato regional, zona horaria, modo mantenimiento con vista de visitante y limpieza de cachés temporales de PrintSmart.                                                          |
 
 La barra superior administrativa permite buscar dentro del módulo, consultar notificaciones, historial y perfil. El menú se puede contraer en escritorio y abrir como panel en móvil. El botón **Nuevo Trabajo de Impresión** abre un formulario desde cualquier pantalla del administrador. El técnico conserva sus formularios de impresoras, diagnósticos y mantenimientos. El operario conserva el flujo de preparación, asignación, seguimiento y resultado de impresiones, además de sus calculadoras de material y costos.
 

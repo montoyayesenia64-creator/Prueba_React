@@ -1,5 +1,8 @@
 import { useState, useEffect } from "react";
-import { decodePersistentValue, persistentErrorMessage } from "../utils/persistence.js";
+import {
+  decodePersistentValue,
+  persistentErrorMessage,
+} from "../utils/persistence.js";
 
 function decodificarValor(guardado, valorInicial) {
   if (guardado === null) return { value: valorInicial, canPersist: true };
@@ -28,7 +31,10 @@ function leerValor(clave, valorInicial) {
 // Conserva el contrato [valor, setter] y admite objetos, arrays y valores JSON simples.
 // Un original ilegible permanece intacto; tampoco se pisa si cambia después del montaje.
 export function useLocalStorage(clave, valorInicial) {
-  const [lecturaInicial] = useState(() => ({ ...leerValor(clave, valorInicial), valorInicial }));
+  const [lecturaInicial] = useState(() => ({
+    ...leerValor(clave, valorInicial),
+    valorInicial,
+  }));
   const [valor, setValor] = useState(lecturaInicial.value);
 
   useEffect(() => {
@@ -40,7 +46,10 @@ export function useLocalStorage(clave, valorInicial) {
       } else {
         try {
           const serializado = JSON.stringify(valor);
-          const siguiente = decodificarValor(serializado, lecturaInicial.valorInicial);
+          const siguiente = decodificarValor(
+            serializado,
+            lecturaInicial.valorInicial,
+          );
           if (siguiente.canPersist) {
             localStorage.setItem(clave, serializado);
             return;
@@ -52,9 +61,11 @@ export function useLocalStorage(clave, valorInicial) {
       }
     }
     const aviso = setTimeout(() => {
-      window.dispatchEvent(new CustomEvent("printsmart:storage-error", {
-        detail: { message: persistentErrorMessage(error) },
-      }));
+      window.dispatchEvent(
+        new CustomEvent("printsmart:storage-error", {
+          detail: { message: persistentErrorMessage(error) },
+        }),
+      );
     }, 0);
     return () => clearTimeout(aviso);
   }, [clave, valor, lecturaInicial]);

@@ -38,7 +38,11 @@ export default function Sidebar({
       className={`sidebar ${collapsed ? "collapsed" : ""}`}
       aria-label="Menú principal"
     >
-      <NavLink className="sidebar-marca" to="/admin/dashboard" onClick={onNavigate}>
+      <NavLink
+        className="sidebar-marca"
+        to="/admin/dashboard"
+        onClick={onNavigate}
+      >
         <img
           className="sidebar-logo"
           src={`${import.meta.env.BASE_URL}logo2.jpeg`}
@@ -96,7 +100,11 @@ export default function Sidebar({
             className="sidebar-link logout"
             onClick={onLogout}
             disabled={logoutDisabled}
-            title={logoutDisabled ? "Disponible al conectar el login" : "Cerrar sesión"}
+            title={
+              logoutDisabled
+                ? "Disponible al conectar el login"
+                : "Cerrar sesión"
+            }
           >
             <Icon name="box-arrow-left" />
             <span className="nav-label">Cerrar Sesión</span>

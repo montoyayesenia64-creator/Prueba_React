@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { clearSession, getSession } from "../../utils/session.js";
@@ -19,7 +18,7 @@ import {
   PackageCheck,
   Clock,
   Eye,
-  ArrowLeft
+  ArrowLeft,
 } from "lucide-react";
 
 import "./Operario.css";
@@ -27,7 +26,9 @@ import "./Operario.css";
 function leerNombreOperario() {
   const nombreSesion = getSession()?.name || "Usuario";
   try {
-    return localStorage.getItem("printsmart_nombre_operario")?.trim() || nombreSesion;
+    return (
+      localStorage.getItem("printsmart_nombre_operario")?.trim() || nombreSesion
+    );
   } catch {
     return nombreSesion;
   }
@@ -38,12 +39,11 @@ function Operario() {
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mostrarNotificaciones, setMostrarNotificaciones] = useState(false);
-  const [notificacionSeleccionada, setNotificacionSeleccionada] = useState(null);
+  const [notificacionSeleccionada, setNotificacionSeleccionada] =
+    useState(null);
 
   // Nombre del operario guardado
-  const [nombreOperario, setNombreOperario] = useState(
-    leerNombreOperario
-  );
+  const [nombreOperario, setNombreOperario] = useState(leerNombreOperario);
 
   // Actualizar el nombre del perfil superior
   useEffect(() => {
@@ -63,7 +63,7 @@ function Operario() {
     return () => {
       window.removeEventListener(
         "printsmart_nombre_actualizado",
-        actualizarNombre
+        actualizarNombre,
       );
 
       window.removeEventListener("storage", actualizarNombre);
@@ -80,7 +80,7 @@ function Operario() {
         "El inventario de PLA Premium - Jet Black se encuentra por debajo de la cantidad mínima establecida. Actualmente hay 80 gramos disponibles y se recomienda realizar una reposición para evitar inconvenientes en los próximos trabajos de impresión.",
       tiempo: "Hace 5 minutos",
       tipo: "alerta",
-      leida: false
+      leida: false,
     },
     {
       id: 2,
@@ -90,7 +90,7 @@ function Operario() {
         "El material PETG azul necesita una revisión de inventario. Se recomienda verificar la cantidad disponible y programar una reposición antes de iniciar nuevos trabajos que requieran este material.",
       tiempo: "Hace 20 minutos",
       tipo: "reposicion",
-      leida: false
+      leida: false,
     },
     {
       id: 3,
@@ -100,45 +100,45 @@ function Operario() {
         "Se ha registrado un nuevo pedido que requiere revisión por parte del operario. Ingresa al apartado Pedidos para consultar sus características y verificar la información antes de continuar con el proceso.",
       tiempo: "Hace 1 hora",
       tipo: "pedido",
-      leida: false
-    }
+      leida: false,
+    },
   ]);
 
   const cantidadNoLeidas = notificaciones.filter(
-    (notificacion) => !notificacion.leida
+    (notificacion) => !notificacion.leida,
   ).length;
 
   const modulos = [
     {
       nombre: "Inicio",
       ruta: "/operario",
-      icono: <LayoutDashboard size={20} />
+      icono: <LayoutDashboard size={20} />,
     },
     {
       nombre: "Pedidos",
       ruta: "/operario/pedidos",
-      icono: <ClipboardList size={20} />
+      icono: <ClipboardList size={20} />,
     },
     {
       nombre: "Impresiones",
       ruta: "/operario/impresiones",
-      icono: <Printer size={20} />
+      icono: <Printer size={20} />,
     },
     {
       nombre: "Materiales",
       ruta: "/operario/materiales",
-      icono: <Package size={20} />
+      icono: <Package size={20} />,
     },
     {
       nombre: "Cálculos",
       ruta: "/operario/calculos",
-      icono: <Calculator size={20} />
+      icono: <Calculator size={20} />,
     },
     {
       nombre: "Configuración",
       ruta: "/operario/configuracion",
-      icono: <Settings size={20} />
-    }
+      icono: <Settings size={20} />,
+    },
   ];
 
   const marcarComoLeida = (id) => {
@@ -146,8 +146,8 @@ function Operario() {
       anteriores.map((notificacion) =>
         notificacion.id === id
           ? { ...notificacion, leida: true }
-          : notificacion
-      )
+          : notificacion,
+      ),
     );
   };
 
@@ -155,14 +155,14 @@ function Operario() {
     setNotificaciones((anteriores) =>
       anteriores.map((notificacion) => ({
         ...notificacion,
-        leida: true
-      }))
+        leida: true,
+      })),
     );
 
     if (notificacionSeleccionada) {
       setNotificacionSeleccionada({
         ...notificacionSeleccionada,
-        leida: true
+        leida: true,
       });
     }
   };
@@ -190,11 +190,11 @@ function Operario() {
   };
 
   return (
-    <div className={`operario-layout ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}>
-
+    <div
+      className={`operario-layout ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}
+    >
       {/* MENÚ LATERAL */}
       <aside className="operario-sidebar">
-
         <div className="sidebar-logo">
           <img src="/Imagenes/logo.jpeg" alt="PrintSmart3D" />
           {!sidebarCollapsed && <span>PrintSmart3D</span>}
@@ -250,7 +250,6 @@ function Operario() {
 
       {/* ÁREA PRINCIPAL */}
       <div className="operario-main">
-
         {/* BARRA SUPERIOR */}
         <header className="operario-header">
           <div className="header-left">
@@ -258,10 +257,8 @@ function Operario() {
           </div>
 
           <div className="header-right">
-
             {/* NOTIFICACIONES */}
             <div className="notificaciones-container">
-
               <button
                 type="button"
                 className="notification-btn"
@@ -275,21 +272,16 @@ function Operario() {
                 <Bell size={21} />
 
                 {cantidadNoLeidas > 0 && (
-                  <span className="notification-count">
-                    {cantidadNoLeidas}
-                  </span>
+                  <span className="notification-count">{cantidadNoLeidas}</span>
                 )}
               </button>
 
               {mostrarNotificaciones && (
                 <div className="notificaciones-panel">
-
                   <div className="notificaciones-header">
                     <div>
                       <h3>Centro de notificaciones</h3>
-                      <p>
-                        Tienes {cantidadNoLeidas} avisos pendientes
-                      </p>
+                      <p>Tienes {cantidadNoLeidas} avisos pendientes</p>
                     </div>
 
                     <button
@@ -314,11 +306,8 @@ function Operario() {
                   </div>
 
                   <div className="notificaciones-lista">
-
                     {notificacionSeleccionada ? (
-
                       <div className="notificacion-detalle">
-
                         <button
                           type="button"
                           className="volver-notificaciones"
@@ -328,7 +317,9 @@ function Operario() {
                           Volver a notificaciones
                         </button>
 
-                        <div className={`detalle-icono detalle-${notificacionSeleccionada.tipo}`}>
+                        <div
+                          className={`detalle-icono detalle-${notificacionSeleccionada.tipo}`}
+                        >
                           {obtenerIcono(notificacionSeleccionada.tipo, 30)}
                         </div>
 
@@ -336,8 +327,8 @@ function Operario() {
                           {notificacionSeleccionada.tipo === "alerta"
                             ? "ALERTA DE INVENTARIO"
                             : notificacionSeleccionada.tipo === "reposicion"
-                            ? "REPOSICIÓN DE MATERIAL"
-                            : "INFORMACIÓN DE PEDIDOS"}
+                              ? "REPOSICIÓN DE MATERIAL"
+                              : "INFORMACIÓN DE PEDIDOS"}
                         </span>
 
                         <h3>{notificacionSeleccionada.titulo}</h3>
@@ -370,7 +361,7 @@ function Operario() {
                               marcarComoLeida(notificacionSeleccionada.id);
                               setNotificacionSeleccionada({
                                 ...notificacionSeleccionada,
-                                leida: true
+                                leida: true,
                               });
                             }}
                           >
@@ -378,11 +369,8 @@ function Operario() {
                             Marcar como leída
                           </button>
                         )}
-
                       </div>
-
                     ) : (
-
                       <>
                         {notificaciones.length === 0 ? (
                           <p className="sin-notificaciones">
@@ -398,7 +386,9 @@ function Operario() {
                               }`}
                               onClick={() => abrirNotificacion(notificacion)}
                             >
-                              <div className={`tarjeta-icono tarjeta-icono-${notificacion.tipo}`}>
+                              <div
+                                className={`tarjeta-icono tarjeta-icono-${notificacion.tipo}`}
+                              >
                                 {obtenerIcono(notificacion.tipo)}
                               </div>
 
@@ -425,7 +415,6 @@ function Operario() {
                         )}
                       </>
                     )}
-
                   </div>
                 </div>
               )}
@@ -447,7 +436,6 @@ function Operario() {
                 <span>OPERARIO</span>
               </div>
             </button>
-
           </div>
         </header>
 
@@ -455,7 +443,6 @@ function Operario() {
         <main className="operario-content">
           <Outlet />
         </main>
-
       </div>
     </div>
   );

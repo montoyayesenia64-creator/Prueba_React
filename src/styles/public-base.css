@@ -2,32 +2,32 @@
 
 /* Quitamos los espacios predeterminados */
 :where(.public-scope) * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 /* Estilos generales de la página */
 .public-scope {
-    margin: 0;
-    min-width: 320px;
-    background-color: #09090D;
-    font-family: Arial, sans-serif;
+  margin: 0;
+  min-width: 320px;
+  background-color: #09090d;
+  font-family: Arial, sans-serif;
 }
 
 /* Permite desplazarse suavemente entre secciones */
 .public-scope {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 :where(.public-scope) .public-storage-error {
-    position: fixed;
-    bottom: 16px;
-    left: 16px;
-    right: 16px;
-    z-index: 1500;
-    padding: 16px;
-    margin: 0;
-    border: 1px solid #fca5a5;
-    border-radius: 8px;
-    background: #450a0a;
-    color: #fff;
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 1500;
+  padding: 16px;
+  margin: 0;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  background: #450a0a;
+  color: #fff;
 }

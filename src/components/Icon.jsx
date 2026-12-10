@@ -7,7 +7,8 @@ const paths = {
   cart3: "M2 4h3l2 12h12l2-9H6M10 21h.01M18 21h.01",
   calculator: "M5 2h14v20H5ZM8 5h8v4H8ZM8 13h1M15 13h1M8 17h1M15 17h1",
   "bar-chart-line": "M3 3v18h18M7 16v-4M12 16V8M17 16V5",
-  people: "M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 4v2",
+  people:
+    "M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 4v2",
   gear: "m10 3 .5-1h3l.5 3 2 .8 2.5-1.3 2 2-1.3 2.5.8 2 3 .5v3l-3 .5-.8 2 1.3 2.5-2 2-2.5-1.3-2 .8-.5 3h-3l-.5-3-2-.8-2.5 1.3-2-2L5.8 16 5 14l-3-.5v-3L5 10l.8-2-1.3-2.5 2-2L9 4.8l2-.8M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
   "chevron-right": "m9 5 7 7-7 7",
   "chevron-left": "m15 5-7 7 7 7",
@@ -32,10 +33,12 @@ const paths = {
   "file-earmark-text": `${file}M9 12h6M9 15h6M9 18h4`,
   "file-earmark-excel": `${file}m9 12 6 6M15 12l-6 6`,
   "file-earmark-pdf": `${file}M9 18v-6h3a2 2 0 0 1 0 4H9`,
-  "arrow-repeat": "M4 9a8 8 0 0 1 14-4l2 3M20 3v5h-5M20 15a8 8 0 0 1-14 4l-2-3M4 21v-5h5",
+  "arrow-repeat":
+    "M4 9a8 8 0 0 1 14-4l2 3M20 3v5h-5M20 15a8 8 0 0 1-14 4l-2-3M4 21v-5h5",
   "arrow-clockwise": "M20 9a8 8 0 1 0 0 6M20 3v6h-6",
   "bag-plus": "M5 7h14l2 14H3ZM8 7V5a4 4 0 0 1 8 0v2M12 11v6M9 14h6",
-  "gear-wide-connected": "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 3v4M12 17v4M3 12h4M17 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3",
+  "gear-wide-connected":
+    "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 3v4M12 17v4M3 12h4M17 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3",
   funnel: "M3 4h18l-7 8v7l-4 2v-9Z",
   clock: `${circle}M12 6v6l4 2`,
   "cursor-fill": "m4 3 16 10-7 1-3 7Z",
@@ -48,19 +51,24 @@ const paths = {
   floppy: "M3 3h15l3 3v15H3ZM7 3v7h10V3M7 21v-7h10v7M14 6v1",
   save: "M3 3h15l3 3v15H3ZM7 3v7h10V3M7 21v-7h10v7M14 6v1",
   pencil: "m3 21 2-7L17 2l5 5L10 19ZM14 5l5 5M5 14l5 5",
-  "person-plus": "M8 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM1 21v-3a7 7 0 0 1 14 0v3M19 8v8M15 12h8",
+  "person-plus":
+    "M8 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM1 21v-3a7 7 0 0 1 14 0v3M19 8v8M15 12h8",
   "lightning-charge": "m13 2-9 12h7l-1 8 10-13h-8Z",
-  "shield-exclamation": "m12 2 8 3v6c0 5-4 8-8 11-4-3-8-6-8-11V5ZM12 7v6M12 17h.01",
+  "shield-exclamation":
+    "m12 2 8 3v6c0 5-4 8-8 11-4-3-8-6-8-11V5ZM12 7v6M12 17h.01",
   "three-dots-vertical": "M12 4h.01M12 12h.01M12 20h.01",
   globe: `${circle}M3 12h18M5 6h14M5 18h14M12 3a20 20 0 0 1 0 18 20 20 0 0 1 0-18Z`,
   "device-hdd": "M5 3h14l3 13v5H2v-5ZM2 16h20M6 19h.01M10 19h.01",
   trash3: "M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7",
-  speedometer2: "M4 19a10 10 0 1 1 16 0ZM12 14l5-7M5 12h1M7 6l1 1M12 3v2M18 12h1",
+  speedometer2:
+    "M4 19a10 10 0 1 1 16 0ZM12 14l5-7M5 12h1M7 6l1 1M12 3v2M18 12h1",
 };
 
 /** Decorativo: el botón o enlace contenedor conserva el nombre accesible. */
 export default function Icon({ name, className = "" }) {
-  const path = Object.hasOwn(paths, name) ? paths[name] : paths["question-circle"];
+  const path = Object.hasOwn(paths, name)
+    ? paths[name]
+    : paths["question-circle"];
   return (
     <svg
       className={`app-icon ${className}`}

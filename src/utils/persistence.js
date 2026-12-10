@@ -1,21 +1,22 @@
 /** Decodifica sin mutar ni reparar datos que todavía pueden recuperarse. */
 export function decodePersistentValue(raw, initialValue) {
-  if (raw === null) return { value: initialValue, canPersist: true, error: null };
+  if (raw === null)
+    return { value: initialValue, canPersist: true, error: null };
 
   let stored;
   try {
     stored = JSON.parse(raw);
   } catch {
-    return { value: initialValue, canPersist: false, error: 'invalid-json' };
+    return { value: initialValue, canPersist: false, error: "invalid-json" };
   }
 
   const isCollection = Array.isArray(initialValue);
   const valid = isCollection
     ? Array.isArray(stored)
-    : stored !== null && typeof stored === 'object' && !Array.isArray(stored);
+    : stored !== null && typeof stored === "object" && !Array.isArray(stored);
 
   if (!valid) {
-    return { value: initialValue, canPersist: false, error: 'invalid-shape' };
+    return { value: initialValue, canPersist: false, error: "invalid-shape" };
   }
 
   return {
@@ -31,7 +32,7 @@ export function readPersistentValue(key, initialValue, storage) {
     const target = storage ?? globalThis.localStorage;
     return decodePersistentValue(target.getItem(key), initialValue);
   } catch {
-    return { value: initialValue, canPersist: false, error: 'unavailable' };
+    return { value: initialValue, canPersist: false, error: "unavailable" };
   }
 }
 
@@ -48,12 +49,12 @@ export function writePersistentValue(key, value, initialValue, storage) {
     target.setItem(key, serialized);
     return { ok: true, error: null };
   } catch {
-    return { ok: false, error: 'unavailable' };
+    return { ok: false, error: "unavailable" };
   }
 }
 
 export function persistentErrorMessage(error) {
-  return error === 'invalid-json' || error === 'invalid-shape'
-    ? 'Los datos guardados tienen un formato incompatible. Se conserva el contenido original; recupera esos datos antes de guardar cambios.'
-    : 'No se pudo guardar en este navegador. Verifica el espacio disponible o los permisos de almacenamiento.';
+  return error === "invalid-json" || error === "invalid-shape"
+    ? "Los datos guardados tienen un formato incompatible. Se conserva el contenido original; recupera esos datos antes de guardar cambios."
+    : "No se pudo guardar en este navegador. Verifica el espacio disponible o los permisos de almacenamiento.";
 }

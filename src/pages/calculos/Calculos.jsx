@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Calculator, Package } from "lucide-react";
 
@@ -12,18 +11,15 @@ function Calculos() {
 
   return (
     <div className="calculos-container">
-
       <div className="calculos-header">
         <h1>Cálculos</h1>
         <p>
-          Herramientas para calcular materiales y costos
-          de las impresiones 3D.
+          Herramientas para calcular materiales y costos de las impresiones 3D.
         </p>
       </div>
 
       {/* SELECTOR DE CALCULADORAS */}
       <div className="calculos-tabs">
-
         <button
           type="button"
           className={`calculos-tab ${pestana === "material" ? "active" : ""}`}
@@ -57,7 +53,6 @@ function Calculos() {
 
           <div className="calculos-tab-indicator"></div>
         </button>
-
       </div>
 
       {/* CONTENIDO */}
@@ -66,7 +61,6 @@ function Calculos() {
 
         {pestana === "costos" && <CalculadoraCostos />}
       </div>
-
     </div>
   );
 }

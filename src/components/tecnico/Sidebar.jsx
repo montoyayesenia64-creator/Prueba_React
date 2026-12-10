@@ -1,6 +1,5 @@
-
-import { NavLink, useNavigate } from 'react-router-dom'
-import { clearSession } from '../../utils/session.js'
+import { NavLink, useNavigate } from "react-router-dom";
+import { clearSession } from "../../utils/session.js";
 import {
   LayoutDashboard,
   Printer,
@@ -8,33 +7,30 @@ import {
   Wrench,
   UserRound,
   LogOut,
-} from 'lucide-react'
+} from "lucide-react";
 
-import '../../styles/tecnico/Sidebar.css'
+import "../../styles/tecnico/Sidebar.css";
 
 const menuItems = [
-  { name: 'Panel principal', path: '/tecnico', icon: LayoutDashboard },
-  { name: 'Impresoras', path: '/tecnico/impresoras', icon: Printer },
-  { name: 'Diagnósticos', path: '/tecnico/diagnosticos', icon: Stethoscope },
-  { name: 'Mantenimientos', path: '/tecnico/mantenimientos', icon: Wrench },
-]
+  { name: "Panel principal", path: "/tecnico", icon: LayoutDashboard },
+  { name: "Impresoras", path: "/tecnico/impresoras", icon: Printer },
+  { name: "Diagnósticos", path: "/tecnico/diagnosticos", icon: Stethoscope },
+  { name: "Mantenimientos", path: "/tecnico/mantenimientos", icon: Wrench },
+];
 
 function Sidebar() {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   function cerrarSesion() {
-    clearSession()
-    navigate('/login', { replace: true })
+    clearSession();
+    navigate("/login", { replace: true });
   }
 
   return (
     <aside className="sidebar-tecnico">
       <div className="sidebar-tecnico__logo">
         <div className="sidebar-tecnico__logo-icon">
-          <img
-            src="/logo-smartprint.jpeg"
-            alt="Logo PrintSmart 3D"
-          />
+          <img src="/logo-smartprint.jpeg" alt="Logo PrintSmart 3D" />
         </div>
 
         <div>
@@ -47,21 +43,21 @@ function Sidebar() {
 
         <nav className="sidebar-tecnico__nav">
           {menuItems.map((item) => {
-            const Icon = item.icon
+            const Icon = item.icon;
 
             return (
               <NavLink
                 key={item.path}
                 to={item.path}
-                end={item.path === '/tecnico'}
+                end={item.path === "/tecnico"}
                 className={({ isActive }) =>
-                  `sidebar-tecnico__link ${isActive ? 'active' : ''}`
+                  `sidebar-tecnico__link ${isActive ? "active" : ""}`
                 }
               >
                 <Icon size={19} />
                 <span>{item.name}</span>
               </NavLink>
-            )
+            );
           })}
         </nav>
       </div>
@@ -77,13 +73,17 @@ function Sidebar() {
           </div>
         </div>
 
-        <button type="button" className="sidebar-tecnico__logout" onClick={cerrarSesion}>
+        <button
+          type="button"
+          className="sidebar-tecnico__logout"
+          onClick={cerrarSesion}
+        >
           <LogOut size={18} />
           <span>Cerrar sesión</span>
         </button>
       </div>
     </aside>
-  )
+  );
 }
 
-export default Sidebar
+export default Sidebar;

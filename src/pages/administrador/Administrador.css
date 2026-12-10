@@ -357,26 +357,64 @@
   border-color: #5900b7;
   font-weight: 600;
 }
-:where(.admin-scope) .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
-:where(.admin-scope) .btn-primary:active:not(:disabled) { background: #431080; border-color: #431080; }
-:where(.admin-scope) .btn-primary:disabled { background: #8e65c7; border-color: #8e65c7; }
+:where(.admin-scope) .btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+:where(.admin-scope) .btn-primary:active:not(:disabled) {
+  background: #431080;
+  border-color: #431080;
+}
+:where(.admin-scope) .btn-primary:disabled {
+  background: #8e65c7;
+  border-color: #8e65c7;
+}
 :where(.admin-scope) .btn-outline-primary {
   color: #6e00ff;
   border-color: #6e00ff;
   background: transparent;
 }
-:where(.admin-scope) .btn-outline-primary:hover:not(:disabled) { color: #5c1fb8; background: #f5efff; border-color: #5c1fb8; }
-:where(.admin-scope) .btn-outline-primary:active:not(:disabled) { color: white; background: #5c1fb8; border-color: #5c1fb8; }
+:where(.admin-scope) .btn-outline-primary:hover:not(:disabled) {
+  color: #5c1fb8;
+  background: #f5efff;
+  border-color: #5c1fb8;
+}
+:where(.admin-scope) .btn-outline-primary:active:not(:disabled) {
+  color: white;
+  background: #5c1fb8;
+  border-color: #5c1fb8;
+}
 :where(.admin-scope) .btn-outline-secondary {
   color: #394b66;
   border-color: #dfe3eb;
   background: transparent;
 }
-:where(.admin-scope) .btn-outline-secondary:hover:not(:disabled), :where(.admin-scope) .btn-outline-secondary:active:not(:disabled) { color: #5c1fb8; background: #f3f0fa; border-color: #bda5e0; }
-:where(.admin-scope) .btn-danger { color: white; background: #dc3545; border-color: #dc3545; }
-:where(.admin-scope) .btn-danger:hover:not(:disabled), :where(.admin-scope) .btn-danger:active:not(:disabled) { background: #b02a37; border-color: #b02a37; }
-:where(.admin-scope) .btn-outline-danger { color: #dc3545; background: transparent; border-color: #dc3545; }
-:where(.admin-scope) .btn-outline-danger:hover:not(:disabled), :where(.admin-scope) .btn-outline-danger:active:not(:disabled) { color: white; background: #dc3545; }
+:where(.admin-scope) .btn-outline-secondary:hover:not(:disabled),
+:where(.admin-scope) .btn-outline-secondary:active:not(:disabled) {
+  color: #5c1fb8;
+  background: #f3f0fa;
+  border-color: #bda5e0;
+}
+:where(.admin-scope) .btn-danger {
+  color: white;
+  background: #dc3545;
+  border-color: #dc3545;
+}
+:where(.admin-scope) .btn-danger:hover:not(:disabled),
+:where(.admin-scope) .btn-danger:active:not(:disabled) {
+  background: #b02a37;
+  border-color: #b02a37;
+}
+:where(.admin-scope) .btn-outline-danger {
+  color: #dc3545;
+  background: transparent;
+  border-color: #dc3545;
+}
+:where(.admin-scope) .btn-outline-danger:hover:not(:disabled),
+:where(.admin-scope) .btn-outline-danger:active:not(:disabled) {
+  color: white;
+  background: #dc3545;
+}
 :where(.admin-scope) .btn-sm {
   min-height: 28px;
   padding: 3px 10px;

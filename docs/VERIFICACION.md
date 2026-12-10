@@ -26,20 +26,20 @@ La historia verificada es: un administrador registra un material, crea o cotiza 
 
 ## Verificación realizada
 
-| Comprobación                          | Resultado                                                                                                                                                      
-| Compilación Vite de producción        | Correcta, genera `dist/`.                                                                                                                                                  |
-| Pruebas de negocio con Node           | 6 pruebas correctas: cotización de referencia, efecto de peso/capa, volumen STL ASCII y binario, archivo inválido y escapado CSV.                                          |
-| Siete rutas en escritorio, 1348 × 700 | Renderizan sin desbordamiento horizontal.                                                                                                                                  |
-| Siete rutas en móvil, 390 × 844       | Renderizan sin desbordamiento de página; menú lateral abre.                                                                                                                |
-| Materiales                            | Registro, búsqueda, filtro de críticos, persistencia local y renombrado con actualización de pedidos asociados.                                                            |
-| Pedidos                               | Alta desde el menú, selección, aprobación técnica/financiera, impresión, descuento de stock y finalización; conversión de resina a litros y bloqueo de stock insuficiente. |
-| Usuarios                              | Alta y filtro por pestañas.                                                                                                                                                |
-| Calculadora                           | Cotización inicial 201,76, variación al cambiar de capa, rechazo de extensión incorrecta y posterior carga real de un STL.                                                 |
-| Descargas                             | CSV de pedidos, cotización PDF, informe PDF y Excel XML; se comprobó el encabezado `%PDF` del archivo de cotización.                                                       |
-| Informes                              | Cambiar cliente modifica el agregado y la exportación.                                                                                                                     |
-| Configuración                         | Guardado de símbolo, mantenimiento y su vista de visitante, retorno al administrador, optimización.                                                                        |
-| Acceso y almacenamiento               | Entrada directa incluso con el indicador antiguo; los registros sobreviven a recarga. El cierre espera la conexión al login. |
-| Consola del navegador                 | Sin excepciones JavaScript ni errores de consola durante el recorrido.                                                                                                     |
+| Comprobación | Resultado  
+| Compilación Vite de producción | Correcta, genera `dist/`. |
+| Pruebas de negocio con Node | 6 pruebas correctas: cotización de referencia, efecto de peso/capa, volumen STL ASCII y binario, archivo inválido y escapado CSV. |
+| Siete rutas en escritorio, 1348 × 700 | Renderizan sin desbordamiento horizontal. |
+| Siete rutas en móvil, 390 × 844 | Renderizan sin desbordamiento de página; menú lateral abre. |
+| Materiales | Registro, búsqueda, filtro de críticos, persistencia local y renombrado con actualización de pedidos asociados. |
+| Pedidos | Alta desde el menú, selección, aprobación técnica/financiera, impresión, descuento de stock y finalización; conversión de resina a litros y bloqueo de stock insuficiente. |
+| Usuarios | Alta y filtro por pestañas. |
+| Calculadora | Cotización inicial 201,76, variación al cambiar de capa, rechazo de extensión incorrecta y posterior carga real de un STL. |
+| Descargas | CSV de pedidos, cotización PDF, informe PDF y Excel XML; se comprobó el encabezado `%PDF` del archivo de cotización. |
+| Informes | Cambiar cliente modifica el agregado y la exportación. |
+| Configuración | Guardado de símbolo, mantenimiento y su vista de visitante, retorno al administrador, optimización. |
+| Acceso y almacenamiento | Entrada directa incluso con el indicador antiguo; los registros sobreviven a recarga. El cierre espera la conexión al login. |
+| Consola del navegador | Sin excepciones JavaScript ni errores de consola durante el recorrido. |
 
 Las capturas y el resultado JSON de la ejecución se guardan en `.qa/`, excluido de Git. Se utilizó Microsoft Edge sin interfaz, con un perfil de prueba independiente. La verificación es local; no se realizó despliegue ni pruebas contra un backend, porque el proyecto no incluye uno. Las capturas se inspeccionaron visualmente; no se afirma equivalencia píxel a píxel con las imágenes de referencia.
 

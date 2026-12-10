@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from "react";
 import {
   CalendarDays,
   Printer,
@@ -11,135 +10,127 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Clock3,
-  X
-} from 'lucide-react'
-import { Link } from 'react-router-dom'
+  X,
+} from "lucide-react";
+import { Link } from "react-router-dom";
 
-import '../../styles/tecnico/Dashboard.css'
+import "../../styles/tecnico/Dashboard.css";
 
 function leerDatos(clave) {
   try {
-    const datos = JSON.parse(localStorage.getItem(clave) || '[]')
-    return Array.isArray(datos) ? datos : []
+    const datos = JSON.parse(localStorage.getItem(clave) || "[]");
+    return Array.isArray(datos) ? datos : [];
   } catch {
-    return []
+    return [];
   }
 }
 
 function obtenerOrden(item) {
-  const id = Number(item.id)
+  const id = Number(item.id);
 
-  if (Number.isFinite(id) && id > 0) return id
+  if (Number.isFinite(id) && id > 0) return id;
 
   const fecha = new Date(
-    item.fechaRegistro ||
-    item.fechaInicio ||
-    item.fechaFinalizacion ||
-    0
-  ).getTime()
+    item.fechaRegistro || item.fechaInicio || item.fechaFinalizacion || 0,
+  ).getTime();
 
-  return Number.isFinite(fecha) ? fecha : 0
+  return Number.isFinite(fecha) ? fecha : 0;
 }
 
 function fechaActual() {
-  return new Date().toLocaleDateString('es-CO', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  })
+  return new Date().toLocaleDateString("es-CO", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 }
 
 function Dashboard() {
-  const [impresoras, setImpresoras] = useState(() => leerDatos('impresoras'))
-  const [diagnosticos, setDiagnosticos] = useState(() => leerDatos('diagnosticos'))
-  const [mantenimientos, setMantenimientos] = useState(() => leerDatos('mantenimientos'))
-  const [fecha, setFecha] = useState(fechaActual)
+  const [impresoras, setImpresoras] = useState(() => leerDatos("impresoras"));
+  const [diagnosticos, setDiagnosticos] = useState(() =>
+    leerDatos("diagnosticos"),
+  );
+  const [mantenimientos, setMantenimientos] = useState(() =>
+    leerDatos("mantenimientos"),
+  );
+  const [fecha, setFecha] = useState(fechaActual);
 
-  const [modalActividadAbierto, setModalActividadAbierto] = useState(false)
+  const [modalActividadAbierto, setModalActividadAbierto] = useState(false);
 
   useEffect(() => {
     function cargarInformacion() {
-      setImpresoras(leerDatos('impresoras'))
-      setDiagnosticos(leerDatos('diagnosticos'))
-      setMantenimientos(leerDatos('mantenimientos'))
-      setFecha(fechaActual())
+      setImpresoras(leerDatos("impresoras"));
+      setDiagnosticos(leerDatos("diagnosticos"));
+      setMantenimientos(leerDatos("mantenimientos"));
+      setFecha(fechaActual());
     }
 
     function actualizarAlVolver() {
-      if (document.visibilityState === 'visible') {
-        cargarInformacion()
+      if (document.visibilityState === "visible") {
+        cargarInformacion();
       }
     }
 
-    window.addEventListener('focus', cargarInformacion)
-    window.addEventListener('storage', cargarInformacion)
-    document.addEventListener('visibilitychange', actualizarAlVolver)
+    window.addEventListener("focus", cargarInformacion);
+    window.addEventListener("storage", cargarInformacion);
+    document.addEventListener("visibilitychange", actualizarAlVolver);
 
     return () => {
-      window.removeEventListener('focus', cargarInformacion)
-      window.removeEventListener('storage', cargarInformacion)
-      document.removeEventListener('visibilitychange', actualizarAlVolver)
-    }
-  }, [])
+      window.removeEventListener("focus", cargarInformacion);
+      window.removeEventListener("storage", cargarInformacion);
+      document.removeEventListener("visibilitychange", actualizarAlVolver);
+    };
+  }, []);
 
-  const impresorasActivas = impresoras.filter(
-    (item) => item.activa !== false
-  )
+  const impresorasActivas = impresoras.filter((item) => item.activa !== false);
 
   const mantenimientosPendientes = mantenimientos.filter(
-    (item) =>
-      item.estado === 'Programado' ||
-      item.estado === 'En proceso'
-  )
+    (item) => item.estado === "Programado" || item.estado === "En proceso",
+  );
 
   const diagnosticosPendientes = diagnosticos.filter(
-    (item) => item.estado === 'Pendiente'
-  )
+    (item) => item.estado === "Pendiente",
+  );
 
   const pruebasPendientes = mantenimientos.filter(
     (item) =>
-      item.resultadoPrueba === 'Pendiente' &&
-      item.estado !== 'Finalizado'
-  )
+      item.resultadoPrueba === "Pendiente" && item.estado !== "Finalizado",
+  );
 
   const actividad = [
     ...diagnosticos.map((item) => ({
       id: `diagnostico-${item.id}`,
       orden: obtenerOrden(item),
       codigo: item.codigo,
-      equipo: item.impresora || 'Impresora sin identificar',
-      descripcion: item.falla || 'Diagnóstico registrado',
-      tipo: 'Diagnóstico',
-      estado: item.estado || 'Sin estado',
-      fecha: item.fechaRegistro || 'Sin fecha'
+      equipo: item.impresora || "Impresora sin identificar",
+      descripcion: item.falla || "Diagnóstico registrado",
+      tipo: "Diagnóstico",
+      estado: item.estado || "Sin estado",
+      fecha: item.fechaRegistro || "Sin fecha",
     })),
 
     ...mantenimientos.map((item) => ({
       id: `mantenimiento-${item.id}`,
       orden: obtenerOrden(item),
       codigo: item.codigo,
-      equipo: item.impresora || 'Impresora sin identificar',
+      equipo: item.impresora || "Impresora sin identificar",
       descripcion:
-        item.descripcion ||
-        `${item.tipo || 'Mantenimiento'} registrado`,
-      tipo: 'Mantenimiento',
-      estado: item.estado || 'Sin estado',
-      fecha: item.fechaRegistro || 'Sin fecha'
-    }))
+        item.descripcion || `${item.tipo || "Mantenimiento"} registrado`,
+      tipo: "Mantenimiento",
+      estado: item.estado || "Sin estado",
+      fecha: item.fechaRegistro || "Sin fecha",
+    })),
   ]
     .sort((a, b) => b.orden - a.orden)
-    .slice(0, 10000)
+    .slice(0, 10000);
 
   function cerrarModalActividad() {
-    setModalActividadAbierto(false)
+    setModalActividadAbierto(false);
   }
 
   function obtenerClaseEstado(estado) {
-    return estado
-      .toLowerCase()
-      .replaceAll(' ', '-')
-      .replace('ó', 'o')
+    return estado.toLowerCase().replaceAll(" ", "-").replace("ó", "o");
   }
 
   function mostrarActividad(item) {
@@ -147,7 +138,7 @@ function Dashboard() {
       <tr key={item.id}>
         <td>
           <strong className="dashboard-codigo">
-            {item.codigo || 'Sin código'}
+            {item.codigo || "Sin código"}
           </strong>
         </td>
 
@@ -155,12 +146,12 @@ function Dashboard() {
           <div className="dashboard-tipo-actividad">
             <span
               className={
-                item.tipo === 'Diagnóstico'
-                  ? 'dashboard-tipo-icono diagnostico'
-                  : 'dashboard-tipo-icono mantenimiento'
+                item.tipo === "Diagnóstico"
+                  ? "dashboard-tipo-icono diagnostico"
+                  : "dashboard-tipo-icono mantenimiento"
               }
             >
-              {item.tipo === 'Diagnóstico' ? (
+              {item.tipo === "Diagnóstico" ? (
                 <ClipboardList size={17} />
               ) : (
                 <Wrench size={17} />
@@ -184,16 +175,13 @@ function Dashboard() {
           </span>
         </td>
 
-        <td className="dashboard-fecha-tabla">
-          {item.fecha}
-        </td>
+        <td className="dashboard-fecha-tabla">{item.fecha}</td>
       </tr>
-    )
+    );
   }
 
   return (
     <div className="dashboard-tecnico">
-
       {/* Encabezado principal */}
 
       <section className="dashboard-hero">
@@ -206,8 +194,8 @@ function Dashboard() {
           <h1>Todo bajo control.</h1>
 
           <p>
-            Gestiona tus impresoras, supervisa los diagnósticos
-            y mantén al día las intervenciones técnicas.
+            Gestiona tus impresoras, supervisa los diagnósticos y mantén al día
+            las intervenciones técnicas.
           </p>
 
           <div className="dashboard-hero-fecha">
@@ -215,10 +203,7 @@ function Dashboard() {
             <span>{fecha}</span>
           </div>
 
-          <Link
-            to="/tecnico/impresoras"
-            className="dashboard-hero-boton"
-          >
+          <Link to="/tecnico/impresoras" className="dashboard-hero-boton">
             Explorar impresoras
             <ArrowUpRight size={17} />
           </Link>
@@ -256,9 +241,7 @@ function Dashboard() {
       <section className="dashboard-seccion">
         <div className="dashboard-seccion-encabezado">
           <div>
-            <span className="dashboard-seccion-etiqueta">
-              VISTA GENERAL
-            </span>
+            <span className="dashboard-seccion-etiqueta">VISTA GENERAL</span>
 
             <h2>Resumen del área técnica</h2>
           </div>
@@ -270,7 +253,6 @@ function Dashboard() {
         </div>
 
         <div className="dashboard-indicadores">
-
           <Link
             to="/tecnico/impresoras"
             className="dashboard-tarjeta tarjeta-impresoras"
@@ -283,9 +265,7 @@ function Dashboard() {
               <ArrowUpRight size={19} className="dashboard-flecha" />
             </div>
 
-            <span className="dashboard-tarjeta-titulo">
-              Impresoras activas
-            </span>
+            <span className="dashboard-tarjeta-titulo">Impresoras activas</span>
 
             <strong>{impresorasActivas.length}</strong>
 
@@ -346,15 +326,12 @@ function Dashboard() {
               <ArrowUpRight size={19} className="dashboard-flecha" />
             </div>
 
-            <span className="dashboard-tarjeta-titulo">
-              Pruebas pendientes
-            </span>
+            <span className="dashboard-tarjeta-titulo">Pruebas pendientes</span>
 
             <strong>{pruebasPendientes.length}</strong>
 
             <small>Intervenciones sin prueba final</small>
           </Link>
-
         </div>
       </section>
 
@@ -362,9 +339,7 @@ function Dashboard() {
 
       <section className="dashboard-accesos">
         <div className="dashboard-accesos-texto">
-          <span className="dashboard-seccion-etiqueta">
-            ACCESOS DIRECTOS
-          </span>
+          <span className="dashboard-seccion-etiqueta">ACCESOS DIRECTOS</span>
 
           <h2>¿Qué necesitas hacer?</h2>
 
@@ -372,7 +347,6 @@ function Dashboard() {
         </div>
 
         <div className="dashboard-accesos-lista">
-
           <Link to="/tecnico/impresoras" className="dashboard-acceso">
             <span className="dashboard-acceso-icono morado">
               <Printer size={20} />
@@ -411,14 +385,12 @@ function Dashboard() {
 
             <ArrowUpRight size={17} />
           </Link>
-
         </div>
       </section>
 
       {/* Actividad reciente */}
 
       <section className="dashboard-actividad">
-
         <div className="dashboard-actividad-encabezado">
           <div>
             <span className="dashboard-seccion-etiqueta">
@@ -427,13 +399,10 @@ function Dashboard() {
 
             <h2>Actividad reciente</h2>
 
-            <p>
-              Los últimos diagnósticos y mantenimientos registrados.
-            </p>
+            <p>Los últimos diagnósticos y mantenimientos registrados.</p>
           </div>
 
           <div className="dashboard-actividad-derecha">
-
             {actividad.length > 5 && (
               <button
                 className="dashboard-ver-mas"
@@ -447,7 +416,6 @@ function Dashboard() {
             <div className="dashboard-actividad-icono">
               <Activity size={22} />
             </div>
-
           </div>
         </div>
 
@@ -464,9 +432,7 @@ function Dashboard() {
                 </tr>
               </thead>
 
-              <tbody>
-                {actividad.slice(0, 5).map(mostrarActividad)}
-              </tbody>
+              <tbody>{actividad.slice(0, 5).map(mostrarActividad)}</tbody>
             </table>
           </div>
         ) : (
@@ -478,12 +444,10 @@ function Dashboard() {
             <strong>Todo está por comenzar</strong>
 
             <span>
-              Cuando registres diagnósticos o mantenimientos,
-              aparecerán aquí.
+              Cuando registres diagnósticos o mantenimientos, aparecerán aquí.
             </span>
           </div>
         )}
-
       </section>
 
       {/* Ventana con toda la actividad */}
@@ -493,12 +457,11 @@ function Dashboard() {
           className="dashboard-modal-fondo"
           onClick={(event) => {
             if (event.target === event.currentTarget) {
-              cerrarModalActividad()
+              cerrarModalActividad();
             }
           }}
         >
           <div className="dashboard-modal">
-
             <div className="dashboard-modal-encabezado">
               <div>
                 <span className="dashboard-seccion-etiqueta">
@@ -507,9 +470,7 @@ function Dashboard() {
 
                 <h2>Toda la actividad</h2>
 
-                <p>
-                  Consulta los diagnósticos y mantenimientos registrados.
-                </p>
+                <p>Consulta los diagnósticos y mantenimientos registrados.</p>
               </div>
 
               <button
@@ -525,9 +486,7 @@ function Dashboard() {
             <div className="dashboard-modal-resumen">
               <Activity size={17} />
 
-              <span>
-                {actividad.length} registros encontrados
-              </span>
+              <span>{actividad.length} registros encontrados</span>
             </div>
 
             <div className="dashboard-modal-contenido">
@@ -542,23 +501,17 @@ function Dashboard() {
                   </tr>
                 </thead>
 
-                <tbody>
-                  {actividad.map(mostrarActividad)}
-                </tbody>
+                <tbody>{actividad.map(mostrarActividad)}</tbody>
               </table>
             </div>
 
             <div className="dashboard-modal-pie">
               <span>PrintSmart 3D · Área técnica</span>
 
-              <button
-                onClick={cerrarModalActividad}
-                type="button"
-              >
+              <button onClick={cerrarModalActividad} type="button">
                 Cerrar
               </button>
             </div>
-
           </div>
         </div>
       )}
@@ -569,9 +522,8 @@ function Dashboard() {
         <span>PrintSmart 3D</span>
         <span>Panel de gestión técnica</span>
       </div>
-
     </div>
-  )
+  );
 }
 
-export default Dashboard
+export default Dashboard;

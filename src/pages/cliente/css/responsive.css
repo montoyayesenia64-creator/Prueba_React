@@ -244,7 +244,9 @@
 /* Nombre/rol del usuario: en topbars angostos basta con el avatar */
 @media (max-width: 575.98px) {
   :where(.cliente-scope) .usuario-perfil > div:not(.avatar):not([id*="Avatar"]),
-  :where(.cliente-scope) .cl-usuario-perfil > div:not(.avatar):not([id*="Avatar"]) {
+  :where(.cliente-scope)
+    .cl-usuario-perfil
+    > div:not(.avatar):not([id*="Avatar"]) {
     display: none;
   }
 }
@@ -429,7 +431,8 @@
   :where(.cliente-scope) .campo-form,
   :where(.cliente-scope) .select-form,
   :where(.cliente-scope) textarea,
-  :where(.cliente-scope) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(
+  :where(.cliente-scope)
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(
       [type="color"]
     ) {
     width: 100%;

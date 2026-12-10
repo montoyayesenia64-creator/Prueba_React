@@ -1,6 +1,8 @@
-
-import { useEffect, useState } from 'react'
-import { persistentErrorMessage, readPersistentValue } from '../../utils/persistence.js'
+import { useEffect, useState } from "react";
+import {
+  persistentErrorMessage,
+  readPersistentValue,
+} from "../../utils/persistence.js";
 import {
   Search,
   Bell,
@@ -14,185 +16,186 @@ import {
   Phone,
   Briefcase,
   IdCard,
-  Building2
-} from 'lucide-react'
+  Building2,
+} from "lucide-react";
 
-import '../../styles/tecnico/Navbar.css'
+import "../../styles/tecnico/Navbar.css";
 
 const perfilInicial = {
-  nombre: 'Técnico',
-  documento: '',
-  correo: '',
-  telefono: '',
-  cargo: 'Administrador técnico',
-  area: 'Área técnica',
-  foto: ''
-}
+  nombre: "Técnico",
+  documento: "",
+  correo: "",
+  telefono: "",
+  cargo: "Administrador técnico",
+  area: "Área técnica",
+  foto: "",
+};
 
 function leerPerfil() {
   try {
-    const datos = JSON.parse(localStorage.getItem('tecnicoPerfil'))
+    const datos = JSON.parse(localStorage.getItem("tecnicoPerfil"));
 
-    return datos && typeof datos === 'object' && !Array.isArray(datos)
+    return datos && typeof datos === "object" && !Array.isArray(datos)
       ? {
           ...perfilInicial,
           ...datos,
-          nombre: typeof datos.nombre === 'string' ? datos.nombre : perfilInicial.nombre
+          nombre:
+            typeof datos.nombre === "string"
+              ? datos.nombre
+              : perfilInicial.nombre,
         }
-      : perfilInicial
+      : perfilInicial;
   } catch {
-    return perfilInicial
+    return perfilInicial;
   }
 }
 
-function Navbar({ titulo = 'Panel principal' }) {
-  const [perfil, setPerfil] = useState(leerPerfil)
-  const [formulario, setFormulario] = useState(leerPerfil)
-  const [modalAbierto, setModalAbierto] = useState(false)
-  const [editando, setEditando] = useState(false)
-  const [error, setError] = useState('')
+function Navbar({ titulo = "Panel principal" }) {
+  const [perfil, setPerfil] = useState(leerPerfil);
+  const [formulario, setFormulario] = useState(leerPerfil);
+  const [modalAbierto, setModalAbierto] = useState(false);
+  const [editando, setEditando] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     function actualizarPerfil() {
-      setPerfil(leerPerfil())
+      setPerfil(leerPerfil());
     }
 
-    window.addEventListener('storage', actualizarPerfil)
+    window.addEventListener("storage", actualizarPerfil);
 
     return () => {
-      window.removeEventListener('storage', actualizarPerfil)
-    }
-  }, [])
+      window.removeEventListener("storage", actualizarPerfil);
+    };
+  }, []);
 
   useEffect(() => {
-    if (!modalAbierto) return
+    if (!modalAbierto) return;
 
     function cerrarConEscape(event) {
-      if (event.key === 'Escape') {
-        cerrarModal()
+      if (event.key === "Escape") {
+        cerrarModal();
       }
     }
 
-    window.addEventListener('keydown', cerrarConEscape)
+    window.addEventListener("keydown", cerrarConEscape);
 
     return () => {
-      window.removeEventListener('keydown', cerrarConEscape)
-    }
-  }, [modalAbierto])
+      window.removeEventListener("keydown", cerrarConEscape);
+    };
+  }, [modalAbierto]);
 
   function abrirModal() {
-    setFormulario({ ...perfil })
-    setEditando(false)
-    setError('')
-    setModalAbierto(true)
+    setFormulario({ ...perfil });
+    setEditando(false);
+    setError("");
+    setModalAbierto(true);
   }
 
   function cerrarModal() {
-    setModalAbierto(false)
-    setEditando(false)
-    setError('')
+    setModalAbierto(false);
+    setEditando(false);
+    setError("");
   }
 
   function cambiarCampo(event) {
-    const { name, value } = event.target
+    const { name, value } = event.target;
 
     setFormulario((actual) => ({
       ...actual,
-      [name]: value
-    }))
+      [name]: value,
+    }));
   }
 
   function activarEdicion() {
-    setFormulario({ ...perfil })
-    setEditando(true)
-    setError('')
+    setFormulario({ ...perfil });
+    setEditando(true);
+    setError("");
   }
 
   function cancelarEdicion() {
-    setFormulario({ ...perfil })
-    setEditando(false)
-    setError('')
+    setFormulario({ ...perfil });
+    setEditando(false);
+    setError("");
   }
 
   function cambiarFoto(event) {
-    const archivo = event.target.files?.[0]
+    const archivo = event.target.files?.[0];
 
-    if (!archivo) return
+    if (!archivo) return;
 
-    if (!archivo.type.startsWith('image/')) {
-      setError('Selecciona un archivo de imagen válido.')
-      event.target.value = ''
-      return
+    if (!archivo.type.startsWith("image/")) {
+      setError("Selecciona un archivo de imagen válido.");
+      event.target.value = "";
+      return;
     }
 
     if (archivo.size > 1024 * 1024) {
-      setError('La imagen debe pesar máximo 1 MB.')
-      event.target.value = ''
-      return
+      setError("La imagen debe pesar máximo 1 MB.");
+      event.target.value = "";
+      return;
     }
 
-    const lector = new FileReader()
+    const lector = new FileReader();
 
     lector.onload = () => {
       setFormulario((actual) => ({
         ...actual,
-        foto: lector.result
-      }))
+        foto: lector.result,
+      }));
 
-      setError('')
-    }
+      setError("");
+    };
 
     lector.onerror = () => {
-      setError('No se pudo cargar la imagen. Inténtalo nuevamente.')
-    }
+      setError("No se pudo cargar la imagen. Inténtalo nuevamente.");
+    };
 
-    lector.readAsDataURL(archivo)
-    event.target.value = ''
+    lector.readAsDataURL(archivo);
+    event.target.value = "";
   }
 
   function guardarPerfil(event) {
-    event.preventDefault()
+    event.preventDefault();
 
-    const actual = readPersistentValue('tecnicoPerfil', perfilInicial)
+    const actual = readPersistentValue("tecnicoPerfil", perfilInicial);
     if (!actual.canPersist) {
-      setError(persistentErrorMessage(actual.error))
-      return
+      setError(persistentErrorMessage(actual.error));
+      return;
     }
 
     if (!formulario.nombre.trim()) {
-      setError('El nombre del técnico es obligatorio.')
-      return
+      setError("El nombre del técnico es obligatorio.");
+      return;
     }
 
     try {
       const perfilActualizado = {
         ...formulario,
-        nombre: formulario.nombre.trim()
-      }
+        nombre: formulario.nombre.trim(),
+      };
 
-      localStorage.setItem(
-        'tecnicoPerfil',
-        JSON.stringify(perfilActualizado)
-      )
+      localStorage.setItem("tecnicoPerfil", JSON.stringify(perfilActualizado));
 
-      setPerfil(perfilActualizado)
-      setFormulario(perfilActualizado)
-      setEditando(false)
-      setError('')
+      setPerfil(perfilActualizado);
+      setFormulario(perfilActualizado);
+      setEditando(false);
+      setError("");
     } catch {
       setError(
-        'No se pudieron guardar los cambios. Prueba con una imagen más pequeña.'
-      )
+        "No se pudieron guardar los cambios. Prueba con una imagen más pequeña.",
+      );
     }
   }
 
-  const iniciales = perfil.nombre
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((palabra) => palabra[0].toUpperCase())
-    .join('') || 'T'
+  const iniciales =
+    perfil.nombre
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((palabra) => palabra[0].toUpperCase())
+      .join("") || "T";
 
   return (
     <>
@@ -205,11 +208,7 @@ function Navbar({ titulo = 'Panel principal' }) {
         <div className="navbar-tecnico__actions">
           <div className="navbar-tecnico__search">
             <Search size={18} />
-            <input
-              type="text"
-              placeholder="Buscar..."
-              aria-label="Buscar"
-            />
+            <input type="text" placeholder="Buscar..." aria-label="Buscar" />
           </div>
 
           <button
@@ -252,7 +251,7 @@ function Navbar({ titulo = 'Panel principal' }) {
           className="perfil-modal-fondo"
           onClick={(event) => {
             if (event.target === event.currentTarget) {
-              cerrarModal()
+              cerrarModal();
             }
           }}
         >
@@ -268,13 +267,9 @@ function Navbar({ titulo = 'Panel principal' }) {
                   CONFIGURACIÓN DE CUENTA
                 </span>
 
-                <h2 id="perfil-modal-titulo">
-                  Perfil del técnico
-                </h2>
+                <h2 id="perfil-modal-titulo">Perfil del técnico</h2>
 
-                <p>
-                  Consulta y administra tu información personal.
-                </p>
+                <p>Consulta y administra tu información personal.</p>
               </div>
 
               <button
@@ -289,17 +284,13 @@ function Navbar({ titulo = 'Panel principal' }) {
 
             <form onSubmit={guardarPerfil}>
               <div className="perfil-modal-contenido">
-
                 {/* FOTO Y DATOS PRINCIPALES */}
 
                 <div className="perfil-presentacion">
                   <div className="perfil-foto-contenedor">
                     <div className="perfil-foto">
                       {formulario.foto ? (
-                        <img
-                          src={formulario.foto}
-                          alt="Foto del técnico"
-                        />
+                        <img src={formulario.foto} alt="Foto del técnico" />
                       ) : (
                         <span>{iniciales}</span>
                       )}
@@ -321,9 +312,9 @@ function Navbar({ titulo = 'Panel principal' }) {
                   </div>
 
                   <div className="perfil-presentacion-info">
-                    <h3>{formulario.nombre || 'Técnico'}</h3>
-                    <span>{formulario.cargo || 'Cargo sin definir'}</span>
-                    <small>{formulario.area || 'Área técnica'}</small>
+                    <h3>{formulario.nombre || "Técnico"}</h3>
+                    <span>{formulario.cargo || "Cargo sin definir"}</span>
+                    <small>{formulario.area || "Área técnica"}</small>
                   </div>
 
                   {!editando && (
@@ -344,11 +335,8 @@ function Navbar({ titulo = 'Panel principal' }) {
                 </div>
 
                 <div className="perfil-campos">
-
                   <div className="perfil-campo">
-                    <label htmlFor="perfil-nombre">
-                      Nombre completo
-                    </label>
+                    <label htmlFor="perfil-nombre">Nombre completo</label>
 
                     <div className="perfil-input-contenedor">
                       <UserRound size={17} />
@@ -387,9 +375,7 @@ function Navbar({ titulo = 'Panel principal' }) {
                   </div>
 
                   <div className="perfil-campo">
-                    <label htmlFor="perfil-correo">
-                      Correo electrónico
-                    </label>
+                    <label htmlFor="perfil-correo">Correo electrónico</label>
 
                     <div className="perfil-input-contenedor">
                       <Mail size={17} />
@@ -407,9 +393,7 @@ function Navbar({ titulo = 'Panel principal' }) {
                   </div>
 
                   <div className="perfil-campo">
-                    <label htmlFor="perfil-telefono">
-                      Teléfono
-                    </label>
+                    <label htmlFor="perfil-telefono">Teléfono</label>
 
                     <div className="perfil-input-contenedor">
                       <Phone size={17} />
@@ -425,7 +409,6 @@ function Navbar({ titulo = 'Panel principal' }) {
                       />
                     </div>
                   </div>
-
                 </div>
 
                 <div className="perfil-formulario-titulo perfil-titulo-laboral">
@@ -434,11 +417,8 @@ function Navbar({ titulo = 'Panel principal' }) {
                 </div>
 
                 <div className="perfil-campos">
-
                   <div className="perfil-campo">
-                    <label htmlFor="perfil-cargo">
-                      Cargo
-                    </label>
+                    <label htmlFor="perfil-cargo">Cargo</label>
 
                     <div className="perfil-input-contenedor">
                       <Briefcase size={17} />
@@ -456,9 +436,7 @@ function Navbar({ titulo = 'Panel principal' }) {
                   </div>
 
                   <div className="perfil-campo">
-                    <label htmlFor="perfil-area">
-                      Área de trabajo
-                    </label>
+                    <label htmlFor="perfil-area">Área de trabajo</label>
 
                     <div className="perfil-input-contenedor">
                       <Building2 size={17} />
@@ -474,15 +452,9 @@ function Navbar({ titulo = 'Panel principal' }) {
                       />
                     </div>
                   </div>
-
                 </div>
 
-                {error && (
-                  <div className="perfil-error">
-                    {error}
-                  </div>
-                )}
-
+                {error && <div className="perfil-error">{error}</div>}
               </div>
 
               <div className="perfil-modal-pie">
@@ -498,10 +470,7 @@ function Navbar({ titulo = 'Panel principal' }) {
                       Cancelar
                     </button>
 
-                    <button
-                      className="perfil-boton-guardar"
-                      type="submit"
-                    >
+                    <button className="perfil-boton-guardar" type="submit">
                       <Save size={16} />
                       Guardar cambios
                     </button>
@@ -521,7 +490,7 @@ function Navbar({ titulo = 'Panel principal' }) {
         </div>
       )}
     </>
-  )
+  );
 }
 
-export default Navbar
+export default Navbar;

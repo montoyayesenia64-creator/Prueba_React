@@ -1,11 +1,10 @@
-
 import { useState } from "react";
 import {
   Calculator,
   RotateCcw,
   DollarSign,
   TrendingUp,
-  Package
+  Package,
 } from "lucide-react";
 import "./CalculadoraCostos.css";
 
@@ -19,7 +18,7 @@ function CalculadoraCostos() {
     precioKwh: "",
     manoObra: "",
     otrosGastos: "",
-    ganancia: "30"
+    ganancia: "30",
   });
 
   const [resultado, setResultado] = useState(false);
@@ -28,7 +27,7 @@ function CalculadoraCostos() {
     const { name, value } = e.target;
     setFormulario((anterior) => ({
       ...anterior,
-      [name]: value
+      [name]: value,
     }));
     setResultado(false);
   };
@@ -41,17 +40,14 @@ function CalculadoraCostos() {
     precioKwh: Number(formulario.precioKwh),
     manoObra: Number(formulario.manoObra),
     otrosGastos: Number(formulario.otrosGastos),
-    ganancia: Number(formulario.ganancia)
+    ganancia: Number(formulario.ganancia),
   };
 
   const costoMaterial = (valores.peso * valores.precioKg) / 1000;
   const costoEnergia =
     (valores.consumo * valores.tiempo * valores.precioKwh) / 1000;
   const costoProduccion =
-    costoMaterial +
-    costoEnergia +
-    valores.manoObra +
-    valores.otrosGastos;
+    costoMaterial + costoEnergia + valores.manoObra + valores.otrosGastos;
 
   const ganancia = costoProduccion * (valores.ganancia / 100);
   const precioVenta = costoProduccion + ganancia;
@@ -60,7 +56,7 @@ function CalculadoraCostos() {
     valor.toLocaleString("es-CO", {
       style: "currency",
       currency: "COP",
-      maximumFractionDigits: 0
+      maximumFractionDigits: 0,
     });
 
   const calcular = (e) => {
@@ -100,7 +96,7 @@ function CalculadoraCostos() {
       precioKwh: "",
       manoObra: "",
       otrosGastos: "",
-      ganancia: "30"
+      ganancia: "30",
     });
     setResultado(false);
   };
@@ -114,7 +110,8 @@ function CalculadoraCostos() {
         <div>
           <h2>Calculadora de costos</h2>
           <p>
-            Calcula el costo de producción y el precio de venta de tus impresiones 3D.
+            Calcula el costo de producción y el precio de venta de tus
+            impresiones 3D.
           </p>
         </div>
       </div>
@@ -150,18 +147,18 @@ function CalculadoraCostos() {
                 onChange={actualizar}
               />
             </div>
-<div className="costos-field">
-  <label>Precio del material por kg (COP)</label>
-  <input
-    type="number"
-    name="precioKg"
-    min="0.01"
-    step="any"
-    placeholder="Ej. 80000"
-    value={formulario.precioKg}
-    onChange={actualizar}
-  />
-</div>
+            <div className="costos-field">
+              <label>Precio del material por kg (COP)</label>
+              <input
+                type="number"
+                name="precioKg"
+                min="0.01"
+                step="any"
+                placeholder="Ej. 80000"
+                value={formulario.precioKg}
+                onChange={actualizar}
+              />
+            </div>
           </div>
         </div>
 

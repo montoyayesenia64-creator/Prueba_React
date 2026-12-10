@@ -58,7 +58,9 @@
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
+  transition:
+    background 0.2s,
+    transform 0.2s;
 }
 
 :where(.tecnico-scope) .impresoras-boton-principal:hover {
@@ -544,7 +546,9 @@
   gap: 17px;
 }
 
-:where(.tecnico-scope) .impresoras-formulario label:not(.impresoras-foto-boton) {
+:where(.tecnico-scope)
+  .impresoras-formulario
+  label:not(.impresoras-foto-boton) {
   display: flex;
   flex-direction: column;
   gap: 8px;

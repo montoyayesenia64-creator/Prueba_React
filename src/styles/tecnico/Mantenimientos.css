@@ -29,9 +29,13 @@
   border-radius: 17px;
   color: #fff;
   background:
-    radial-gradient(circle at 85% 15%, rgba(255,255,255,.15), transparent 28%),
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(255, 255, 255, 0.15),
+      transparent 28%
+    ),
     linear-gradient(115deg, #30203f, #56376f 58%, #79529a);
-  box-shadow: 0 10px 25px rgba(54,34,72,.14);
+  box-shadow: 0 10px 25px rgba(54, 34, 72, 0.14);
 }
 
 :where(.tecnico-scope) .mantenimientos-hero-texto span {
@@ -63,7 +67,7 @@
   gap: 9px;
   min-height: 43px;
   padding: 0 18px;
-  border: 1px solid rgba(255,255,255,.35);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 9px;
   color: #49305d;
   background: #fff;
@@ -71,7 +75,7 @@
   font-weight: 750;
   white-space: nowrap;
   cursor: pointer;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 :where(.tecnico-scope) .mantenimientos-boton-nuevo:hover {
@@ -99,8 +103,8 @@
   border-radius: 12px;
   background: #fff;
   text-align: left;
-  box-shadow: 0 3px 12px rgba(53,34,70,.035);
-  transition: .2s;
+  box-shadow: 0 3px 12px rgba(53, 34, 70, 0.035);
+  transition: 0.2s;
 }
 
 :where(.tecnico-scope) button.resumen-item {
@@ -110,7 +114,7 @@
 :where(.tecnico-scope) button.resumen-item:hover,
 :where(.tecnico-scope) .resumen-item.activo {
   border-color: #b99bce;
-  box-shadow: 0 6px 17px rgba(80,49,105,.09);
+  box-shadow: 0 6px 17px rgba(80, 49, 105, 0.09);
   transform: translateY(-2px);
 }
 
@@ -156,7 +160,7 @@
   color: #85768f;
   font-size: 8px;
   font-weight: 800;
-  letter-spacing: .65px;
+  letter-spacing: 0.65px;
   line-height: 1.4;
 }
 
@@ -186,7 +190,7 @@
   border: 1px solid #ebe4f0;
   border-radius: 13px;
   background: #fff;
-  box-shadow: 0 3px 12px rgba(53,34,70,.035);
+  box-shadow: 0 3px 12px rgba(53, 34, 70, 0.035);
 }
 
 :where(.tecnico-scope) .pendientes-encabezado {
@@ -252,13 +256,13 @@
   border: 1px solid #eee8f2;
   border-radius: 10px;
   background: #fdfcfe;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 :where(.tecnico-scope) .pendiente-card:hover {
   border-color: #d8c7e4;
   background: #fcfaff;
-  box-shadow: 0 4px 12px rgba(68,42,87,.05);
+  box-shadow: 0 4px 12px rgba(68, 42, 87, 0.05);
 }
 
 :where(.tecnico-scope) .pendiente-icono {
@@ -354,7 +358,7 @@
   font-weight: 750;
   white-space: nowrap;
   cursor: pointer;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 :where(.tecnico-scope) .pendiente-boton.principal {
@@ -473,7 +477,7 @@
 
 :where(.tecnico-scope) .mantenimientos-panel-operativo {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(260px, .85fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.85fr);
   gap: 17px;
   margin-bottom: 20px;
 }
@@ -487,7 +491,7 @@
   border: 1px solid #ebe4f0;
   border-radius: 13px;
   background: #fff;
-  box-shadow: 0 3px 12px rgba(53,34,70,.035);
+  box-shadow: 0 3px 12px rgba(53, 34, 70, 0.035);
 }
 
 :where(.tecnico-scope) .panel-titulo {
@@ -603,7 +607,7 @@
   color: #795b91;
   background: #fff;
   cursor: pointer;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 :where(.tecnico-scope) .agenda-registro > button:hover {
@@ -727,7 +731,7 @@
   font-size: 9px;
   font-weight: 750;
   cursor: pointer;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 :where(.tecnico-scope) .atencion-boton:hover {
@@ -742,7 +746,7 @@
   border: 1px solid #ebe4f0;
   border-radius: 13px;
   background: #fff;
-  box-shadow: 0 3px 12px rgba(53,34,70,.035);
+  box-shadow: 0 3px 12px rgba(53, 34, 70, 0.035);
 }
 
 :where(.tecnico-scope) .consulta-encabezado {
@@ -827,7 +831,7 @@
 :where(.tecnico-scope) .consulta-filtros select:focus,
 :where(.tecnico-scope) .consulta-busqueda input:focus {
   border-color: #9974b5;
-  box-shadow: 0 0 0 3px rgba(153,116,181,.1);
+  box-shadow: 0 0 0 3px rgba(153, 116, 181, 0.1);
 }
 
 :where(.tecnico-scope) .consulta-busqueda {
@@ -899,7 +903,7 @@
   color: #766580;
   font-size: 9px;
   font-weight: 800;
-  letter-spacing: .4px;
+  letter-spacing: 0.4px;
   white-space: nowrap;
 }
 
@@ -944,7 +948,7 @@
   color: #795b91;
   background: #fff;
   cursor: pointer;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 :where(.tecnico-scope) .consulta-acciones button:hover {
@@ -1019,7 +1023,7 @@
 }
 
 :where(.tecnico-scope) .consulta-paginas button:disabled {
-  opacity: .4;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
@@ -1039,7 +1043,7 @@
   justify-content: center;
   padding: 20px;
   overflow-y: auto;
-  background: rgba(31,20,40,.58);
+  background: rgba(31, 20, 40, 0.58);
   backdrop-filter: blur(3px);
 }
 
@@ -1052,7 +1056,7 @@
   border: 1px solid #eee6f2;
   border-radius: 14px;
   background: #fff;
-  box-shadow: 0 15px 50px rgba(30,15,40,.2);
+  box-shadow: 0 15px 50px rgba(30, 15, 40, 0.2);
 }
 
 :where(.tecnico-scope) .mantenimientos-modal-encabezado {
@@ -1139,7 +1143,7 @@
 :where(.tecnico-scope) .mantenimientos-formulario select:focus,
 :where(.tecnico-scope) .mantenimientos-formulario textarea:focus {
   border-color: #9871b5;
-  box-shadow: 0 0 0 3px rgba(152,113,181,.1);
+  box-shadow: 0 0 0 3px rgba(152, 113, 181, 0.1);
 }
 
 :where(.tecnico-scope) .mantenimientos-campo-completo {
@@ -1232,7 +1236,7 @@
 }
 
 :where(.tecnico-scope) .mantenimientos-boton-guardar:disabled {
-  opacity: .45;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 

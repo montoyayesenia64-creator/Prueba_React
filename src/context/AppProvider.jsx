@@ -53,7 +53,8 @@ export default function AppProvider({ children }) {
     const handleError = (event) =>
       setToast({
         type: "warning",
-        message: event.detail?.message ||
+        message:
+          event.detail?.message ||
           "No se pudo guardar en este navegador. Verifica el espacio disponible o los permisos de almacenamiento.",
       });
     window.addEventListener("printsmart:storage-error", handleError);
@@ -106,7 +107,11 @@ export default function AppProvider({ children }) {
       {children}
       {toast && (
         <div className={`app-toast ${toast.type}`} role="status">
-          <Icon name={toast.type === "success" ? "check-circle" : "exclamation-circle"} />
+          <Icon
+            name={
+              toast.type === "success" ? "check-circle" : "exclamation-circle"
+            }
+          />
           <span>{toast.message}</span>
           <button
             type="button"

@@ -5,486 +5,475 @@
 ========================================== */
 
 :where(.public-scope) .fondo-carrito {
-    position: fixed;
+  position: fixed;
 
-    top: 0;
-    left: 0;
+  top: 0;
+  left: 0;
 
-    width: 100%;
-    height: 100%;
+  width: 100%;
+  height: 100%;
 
-    /* Oscurece la página principal */
-    background-color: rgba(0, 0, 0, 0.65);
+  /* Oscurece la página principal */
+  background-color: rgba(0, 0, 0, 0.65);
 
-    display: flex;
-    justify-content: flex-end;
+  display: flex;
+  justify-content: flex-end;
 
-    /* Ubica el carrito sobre los demás elementos */
-    z-index: 2000;
+  /* Ubica el carrito sobre los demás elementos */
+  z-index: 2000;
 }
-
 
 /* ==========================================
    PANEL LATERAL
 ========================================== */
 
 :where(.public-scope) .panel-carrito {
-    width: 440px;
-    max-width: 100%;
+  width: 440px;
+  max-width: 100%;
 
-    height: 100%;
+  height: 100%;
 
-    background-color: #15121D;
+  background-color: #15121d;
 
-    color: white;
+  color: white;
 
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 
-    box-sizing: border-box;
+  box-sizing: border-box;
 
-    border-left: 1px solid #543474;
+  border-left: 1px solid #543474;
 
-    box-shadow: -5px 0 30px rgba(0, 0, 0, 0.4);
+  box-shadow: -5px 0 30px rgba(0, 0, 0, 0.4);
 
-    /* Animación de entrada */
-    animation: public-scope-carrito-entradaCarrito 0.3s ease;
+  /* Animación de entrada */
+  animation: public-scope-carrito-entradaCarrito 0.3s ease;
 }
 
 /* Desplazamiento desde la derecha */
 @keyframes public-scope-carrito-entradaCarrito {
+  from {
+    transform: translateX(100%);
+  }
 
-    from {
-        transform: translateX(100%);
-    }
-
-    to {
-        transform: translateX(0);
-    }
-
+  to {
+    transform: translateX(0);
+  }
 }
-
 
 /* ==========================================
    ENCABEZADO DEL CARRITO
 ========================================== */
 
 :where(.public-scope) .encabezado-carrito {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
-    padding: 25px 22px 10px;
+  padding: 25px 22px 10px;
 }
 
 /* Título e icono */
 :where(.public-scope) .titulo-carrito {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    gap: 12px;
+  gap: 12px;
 
-    color: #B66AFF;
+  color: #b66aff;
 }
 
 :where(.public-scope) .titulo-carrito h2 {
-    color: white;
+  color: white;
 
-    font-size: 24px;
+  font-size: 24px;
 
-    margin: 0;
+  margin: 0;
 }
 
 /* Botón para cerrar */
 :where(.public-scope) .cerrar-carrito {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    width: 35px;
-    height: 35px;
+  width: 35px;
+  height: 35px;
 
-    background-color: transparent;
+  background-color: transparent;
 
-    border: none;
+  border: none;
 
-    color: #C9A7F5;
+  color: #c9a7f5;
 
-    border-radius: 8px;
+  border-radius: 8px;
 
-    cursor: pointer;
+  cursor: pointer;
 }
 
 :where(.public-scope) .cerrar-carrito:hover {
-    background-color: #30213E;
+  background-color: #30213e;
 
-    color: white;
+  color: white;
 }
 
 /* Cantidad de productos */
 :where(.public-scope) .cantidad-carrito {
-    color: #B7A7C8;
+  color: #b7a7c8;
 
-    font-size: 14px;
+  font-size: 14px;
 
-    margin: 0;
+  margin: 0;
 
-    padding: 0 22px 20px;
+  padding: 0 22px 20px;
 
-    border-bottom: 1px solid #382B49;
+  border-bottom: 1px solid #382b49;
 }
-
 
 /* ==========================================
    LISTA DE PRODUCTOS
 ========================================== */
 
 :where(.public-scope) .lista-carrito {
-    flex: 1;
+  flex: 1;
 
-    /* Permite desplazarse si hay muchos productos */
-    overflow-y: auto;
+  /* Permite desplazarse si hay muchos productos */
+  overflow-y: auto;
 
-    min-height: 0;
+  min-height: 0;
 
-    padding: 20px;
+  padding: 20px;
 
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 /* Tarjeta de cada producto */
 :where(.public-scope) .producto-carrito {
-    display: flex;
-    align-items: flex-start;
+  display: flex;
+  align-items: flex-start;
 
-    gap: 13px;
+  gap: 13px;
 
-    padding: 15px 0;
+  padding: 15px 0;
 
-    border-bottom: 1px solid #382B49;
+  border-bottom: 1px solid #382b49;
 }
 
 /* Imagen del producto */
 :where(.public-scope) .imagen-producto-carrito {
-    width: 85px;
-    height: 95px;
+  width: 85px;
+  height: 95px;
 
-    /* Evita recortar o deformar las imágenes */
-    object-fit: contain;
+  /* Evita recortar o deformar las imágenes */
+  object-fit: contain;
 
-    background-color: #211A2C;
+  background-color: #211a2c;
 
-    border-radius: 10px;
+  border-radius: 10px;
 
-    flex-shrink: 0;
+  flex-shrink: 0;
 }
 
 /* Información del producto */
 :where(.public-scope) .informacion-carrito {
-    flex: 1;
+  flex: 1;
 
-    min-width: 0;
+  min-width: 0;
 }
 
 :where(.public-scope) .informacion-carrito h3 {
-    font-size: 15px;
+  font-size: 15px;
 
-    color: white;
+  color: white;
 
-    margin: 0 0 8px;
+  margin: 0 0 8px;
 
-    overflow-wrap: anywhere;
+  overflow-wrap: anywhere;
 }
 
 /* Precio individual */
 :where(.public-scope) .precio-carrito {
-    color: #C9A7F5;
+  color: #c9a7f5;
 
-    font-size: 15px;
-    font-weight: 600;
+  font-size: 15px;
+  font-weight: 600;
 
-    margin: 0 0 12px;
+  margin: 0 0 12px;
 }
 
 /* Subtotal del producto */
 :where(.public-scope) .subtotal-carrito {
-    color: #B7A7C8;
+  color: #b7a7c8;
 
-    font-size: 12px;
+  font-size: 12px;
 
-    margin: 10px 0 0;
+  margin: 10px 0 0;
 }
-
 
 /* ==========================================
    CONTROLES DE CANTIDAD
 ========================================== */
 
 :where(.public-scope) .controles-cantidad {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    gap: 12px;
+  gap: 12px;
 }
 
 /* Botones de aumentar y disminuir */
 :where(.public-scope) .controles-cantidad button {
-    width: 28px;
-    height: 28px;
+  width: 28px;
+  height: 28px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    background-color: #281C38;
+  background-color: #281c38;
 
-    color: #C9A7F5;
+  color: #c9a7f5;
 
-    border: 1px solid #543474;
+  border: 1px solid #543474;
 
-    border-radius: 6px;
+  border-radius: 6px;
 
-    cursor: pointer;
+  cursor: pointer;
 }
 
 :where(.public-scope) .controles-cantidad button:hover {
-    background-color: #7915D5;
+  background-color: #7915d5;
 
-    color: white;
+  color: white;
 }
 
 :where(.public-scope) .controles-cantidad span {
-    color: white;
+  color: white;
 
-    font-size: 14px;
+  font-size: 14px;
 
-    min-width: 18px;
+  min-width: 18px;
 
-    text-align: center;
+  text-align: center;
 }
 
 /* Botón para eliminar productos */
 :where(.public-scope) .eliminar-producto {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    background-color: transparent;
+  background-color: transparent;
 
-    border: none;
+  border: none;
 
-    color: #F87171;
+  color: #f87171;
 
-    padding: 5px;
+  padding: 5px;
 
-    border-radius: 6px;
+  border-radius: 6px;
 
-    cursor: pointer;
+  cursor: pointer;
 }
 
 :where(.public-scope) .eliminar-producto:hover {
-    background-color: rgba(248, 113, 113, 0.15);
+  background-color: rgba(248, 113, 113, 0.15);
 }
-
 
 /* ==========================================
    CARRITO VACÍO
 ========================================== */
 
 :where(.public-scope) .carrito-vacio {
-    min-height: 100%;
+  min-height: 100%;
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 
-    text-align: center;
+  text-align: center;
 
-    padding: 25px;
+  padding: 25px;
 
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 /* Círculo decorativo del icono */
 :where(.public-scope) .icono-carrito-vacio {
-    width: 105px;
-    height: 105px;
+  width: 105px;
+  height: 105px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    background-color: #281C38;
+  background-color: #281c38;
 
-    border: 1px solid #543474;
+  border: 1px solid #543474;
 
-    border-radius: 50%;
+  border-radius: 50%;
 
-    color: #B66AFF;
+  color: #b66aff;
 
-    margin-bottom: 20px;
+  margin-bottom: 20px;
 }
 
 :where(.public-scope) .carrito-vacio h3 {
-    font-size: 21px;
+  font-size: 21px;
 
-    color: white;
+  color: white;
 
-    margin: 0 0 12px;
+  margin: 0 0 12px;
 }
 
 :where(.public-scope) .carrito-vacio p {
-    color: #B7A7C8;
+  color: #b7a7c8;
 
-    font-size: 15px;
+  font-size: 15px;
 
-    line-height: 1.6;
+  line-height: 1.6;
 
-    margin: 0 0 25px;
+  margin: 0 0 25px;
 }
 
 /* Botón para regresar al catálogo */
 :where(.public-scope) .btn-explorar-carrito {
-    background-color: #7915D5;
+  background-color: #7915d5;
 
-    color: white;
+  color: white;
 
-    padding: 12px 22px;
+  padding: 12px 22px;
 
-    border-radius: 9px;
+  border-radius: 9px;
 
-    text-decoration: none;
+  text-decoration: none;
 
-    font-size: 15px;
-    font-weight: 600;
+  font-size: 15px;
+  font-weight: 600;
 
-    transition: 0.3s;
+  transition: 0.3s;
 }
 
 :where(.public-scope) .btn-explorar-carrito:hover {
-    background-color: #A855F7;
+  background-color: #a855f7;
 }
-
 
 /* ==========================================
    RESUMEN DE LA COMPRA
 ========================================== */
 
 :where(.public-scope) .resumen-carrito {
-    padding: 22px;
+  padding: 22px;
 
-    background-color: #100C18;
+  background-color: #100c18;
 
-    border-top: 1px solid #543474;
+  border-top: 1px solid #543474;
 }
 
 /* Organiza el título y el precio total */
 :where(.public-scope) .total-carrito {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
-    gap: 10px;
+  gap: 10px;
 
-    margin-bottom: 22px;
+  margin-bottom: 22px;
 }
 
 :where(.public-scope) .total-carrito h3 {
-    font-size: 19px;
+  font-size: 19px;
 
-    color: white;
+  color: white;
 
-    margin: 0;
+  margin: 0;
 }
 
 :where(.public-scope) .total-carrito span {
-    color: #B66AFF;
+  color: #b66aff;
 
-    font-size: 23px;
-    font-weight: 700;
+  font-size: 23px;
+  font-weight: 700;
 }
 
 /* Botón para continuar con la compra */
 :where(.public-scope) .btn-continuar-compra {
-    display: block;
+  display: block;
 
-    width: 100%;
+  width: 100%;
 
-    background-color: #7915D5;
+  background-color: #7915d5;
 
-    color: white;
+  color: white;
 
-    padding: 14px;
+  padding: 14px;
 
-    box-sizing: border-box;
+  box-sizing: border-box;
 
-    border-radius: 9px;
+  border-radius: 9px;
 
-    text-align: center;
-    text-decoration: none;
+  text-align: center;
+  text-decoration: none;
 
-    font-weight: 600;
+  font-weight: 600;
 
-    transition: 0.3s;
+  transition: 0.3s;
 }
 
 :where(.public-scope) .btn-continuar-compra:hover {
-    background-color: #A855F7;
+  background-color: #a855f7;
 }
 
 /* Botón para seguir explorando */
 :where(.public-scope) .btn-seguir-comprando {
-    display: block;
+  display: block;
 
-    text-align: center;
-    text-decoration: none;
+  text-align: center;
+  text-decoration: none;
 
-    color: #C9A7F5;
+  color: #c9a7f5;
 
-    font-size: 14px;
+  font-size: 14px;
 
-    margin-top: 17px;
+  margin-top: 17px;
 }
 
 :where(.public-scope) .btn-seguir-comprando:hover {
-    color: white;
+  color: white;
 }
-
 
 /* ==========================================
    ADAPTACIÓN A CELULARES
 ========================================== */
 
 @media (max-width: 480px) {
+  :where(.public-scope) .panel-carrito {
+    width: 100%;
+  }
 
-    :where(.public-scope) .panel-carrito {
-        width: 100%;
-    }
+  :where(.public-scope) .encabezado-carrito {
+    padding: 20px 16px 10px;
+  }
 
-    :where(.public-scope) .encabezado-carrito {
-        padding: 20px 16px 10px;
-    }
+  :where(.public-scope) .titulo-carrito h2 {
+    font-size: 21px;
+  }
 
-    :where(.public-scope) .titulo-carrito h2 {
-        font-size: 21px;
-    }
+  :where(.public-scope) .lista-carrito {
+    padding: 15px;
+  }
 
-    :where(.public-scope) .lista-carrito {
-        padding: 15px;
-    }
+  :where(.public-scope) .imagen-producto-carrito {
+    width: 70px;
+    height: 85px;
+  }
 
-    :where(.public-scope) .imagen-producto-carrito {
-        width: 70px;
-        height: 85px;
-    }
+  :where(.public-scope) .resumen-carrito {
+    padding: 18px;
+  }
 
-    :where(.public-scope) .resumen-carrito {
-        padding: 18px;
-    }
-
-    :where(.public-scope) .total-carrito span {
-        font-size: 21px;
-    }
-
+  :where(.public-scope) .total-carrito span {
+    font-size: 21px;
+  }
 }

@@ -4,11 +4,7 @@
  * Mientras no se conecte, abre el panel sin simular una sesión autenticada.
  */
 import { useState } from "react";
-import {
-  Outlet,
-  useLocation,
-  useNavigate,
-} from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Sidebar from "../../components/Sidebar";
 import Topbar from "../../components/Topbar";
 import { Button, Icon, Modal } from "../../components/UI";
@@ -140,7 +136,8 @@ export default function Administrador({ user: authenticatedUser, onLogout }) {
           <Outlet context={{ search, onHistory: () => setModal("history") }} />
           <footer className="content-footer">
             <span>
-              PrintSmart 3D <span className="footer-divider">/</span> Panel de gestión
+              PrintSmart 3D <span className="footer-divider">/</span> Panel de
+              gestión
             </span>
             <span>
               {new Intl.DateTimeFormat(settings.language, {
@@ -242,9 +239,7 @@ export default function Administrador({ user: authenticatedUser, onLogout }) {
             if (!loggingOut) setModal(null);
           }}
         >
-          <p>
-            ¿Deseas cerrar tu sesión y salir del panel?
-          </p>
+          <p>¿Deseas cerrar tu sesión y salir del panel?</p>
           <div className="dialog-actions">
             <Button
               variant="outline-secondary"

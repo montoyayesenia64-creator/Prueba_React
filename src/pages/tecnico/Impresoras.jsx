@@ -1,6 +1,8 @@
-
-import { useState } from 'react'
-import { persistentErrorMessage, readPersistentValue } from '../../utils/persistence.js'
+import { useState } from "react";
+import {
+  persistentErrorMessage,
+  readPersistentValue,
+} from "../../utils/persistence.js";
 import {
   Plus,
   Search,
@@ -10,263 +12,255 @@ import {
   Trash2,
   MapPin,
   Cpu,
-  Monitor
-} from 'lucide-react'
+  Monitor,
+} from "lucide-react";
 
-import "../../styles/tecnico/Impresoras.css"
+import "../../styles/tecnico/Impresoras.css";
 
 const formularioInicial = {
-  codigo: '',
-  nombre: '',
-  modelo: '',
-  ubicacion: '',
-  foto: ''
-}
+  codigo: "",
+  nombre: "",
+  modelo: "",
+  ubicacion: "",
+  foto: "",
+};
 
 // Lectura segura de la información almacenada.
 function leerLocal(clave) {
   try {
-    const datos = JSON.parse(localStorage.getItem(clave) || '[]')
-    return Array.isArray(datos) ? datos : []
+    const datos = JSON.parse(localStorage.getItem(clave) || "[]");
+    return Array.isArray(datos) ? datos : [];
   } catch {
-    return []
+    return [];
   }
 }
 
 // Reduce la fotografía para evitar ocupar demasiado espacio.
 async function prepararFoto(archivo) {
-  const url = URL.createObjectURL(archivo)
+  const url = URL.createObjectURL(archivo);
 
   try {
     const imagen = await new Promise((resolve, reject) => {
-      const elemento = new Image()
+      const elemento = new Image();
 
-      elemento.onload = () => resolve(elemento)
+      elemento.onload = () => resolve(elemento);
       elemento.onerror = () => {
-        reject(new Error('No se pudo cargar la imagen'))
-      }
+        reject(new Error("No se pudo cargar la imagen"));
+      };
 
-      elemento.src = url
-    })
+      elemento.src = url;
+    });
 
-    const maximo = 900
+    const maximo = 900;
 
     const escala = Math.min(
       1,
-      maximo / Math.max(
-        imagen.naturalWidth,
-        imagen.naturalHeight
-      )
-    )
+      maximo / Math.max(imagen.naturalWidth, imagen.naturalHeight),
+    );
 
-    const ancho = Math.round(imagen.naturalWidth * escala)
-    const alto = Math.round(imagen.naturalHeight * escala)
+    const ancho = Math.round(imagen.naturalWidth * escala);
+    const alto = Math.round(imagen.naturalHeight * escala);
 
-    const canvas = document.createElement('canvas')
-    canvas.width = ancho
-    canvas.height = alto
+    const canvas = document.createElement("canvas");
+    canvas.width = ancho;
+    canvas.height = alto;
 
-    const contexto = canvas.getContext('2d')
+    const contexto = canvas.getContext("2d");
 
     if (!contexto) {
-      throw new Error('No se pudo procesar la fotografía')
+      throw new Error("No se pudo procesar la fotografía");
     }
 
-    contexto.fillStyle = '#ffffff'
-    contexto.fillRect(0, 0, ancho, alto)
+    contexto.fillStyle = "#ffffff";
+    contexto.fillRect(0, 0, ancho, alto);
 
-    contexto.drawImage(imagen, 0, 0, ancho, alto)
+    contexto.drawImage(imagen, 0, 0, ancho, alto);
 
     const blob = await new Promise((resolve) => {
-      canvas.toBlob(resolve, 'image/jpeg', 0.78)
-    })
+      canvas.toBlob(resolve, "image/jpeg", 0.78);
+    });
 
     if (!blob) {
-      throw new Error('No se pudo convertir la fotografía')
+      throw new Error("No se pudo convertir la fotografía");
     }
 
     return await new Promise((resolve, reject) => {
-      const lector = new FileReader()
+      const lector = new FileReader();
 
-      lector.onload = () => resolve(lector.result)
+      lector.onload = () => resolve(lector.result);
       lector.onerror = () => {
-        reject(new Error('No se pudo leer la fotografía'))
-      }
+        reject(new Error("No se pudo leer la fotografía"));
+      };
 
-      lector.readAsDataURL(blob)
-    })
+      lector.readAsDataURL(blob);
+    });
   } finally {
-    URL.revokeObjectURL(url)
+    URL.revokeObjectURL(url);
   }
 }
 
 function Impresoras() {
-  const [impresoras, setImpresoras] = useState(() =>
-    leerLocal('impresoras')
-  )
+  const [impresoras, setImpresoras] = useState(() => leerLocal("impresoras"));
 
-  const [busqueda, setBusqueda] = useState('')
-  const [filtroEstado, setFiltroEstado] = useState('Todas')
+  const [busqueda, setBusqueda] = useState("");
+  const [filtroEstado, setFiltroEstado] = useState("Todas");
 
-  const [modalAbierto, setModalAbierto] = useState(false)
-  const [impresoraEditando, setImpresoraEditando] = useState(null)
+  const [modalAbierto, setModalAbierto] = useState(false);
+  const [impresoraEditando, setImpresoraEditando] = useState(null);
 
-  const [formulario, setFormulario] = useState(formularioInicial)
+  const [formulario, setFormulario] = useState(formularioInicial);
 
-  const [cargandoFoto, setCargandoFoto] = useState(false)
-  const [errorFoto, setErrorFoto] = useState('')
+  const [cargandoFoto, setCargandoFoto] = useState(false);
+  const [errorFoto, setErrorFoto] = useState("");
 
   // Guarda primero en localStorage y después actualiza la pantalla.
   function guardarEnAlmacenamiento(nuevasImpresoras) {
-    const actual = readPersistentValue('impresoras', [])
+    const actual = readPersistentValue("impresoras", []);
     if (!actual.canPersist) {
-      alert(persistentErrorMessage(actual.error))
-      return false
+      alert(persistentErrorMessage(actual.error));
+      return false;
     }
     try {
-      localStorage.setItem(
-        'impresoras',
-        JSON.stringify(nuevasImpresoras)
-      )
+      localStorage.setItem("impresoras", JSON.stringify(nuevasImpresoras));
 
-      setImpresoras(nuevasImpresoras)
-      return true
+      setImpresoras(nuevasImpresoras);
+      return true;
     } catch {
       alert(
-        'No se pudieron guardar los cambios. Es posible que el almacenamiento del navegador esté lleno. Intenta utilizar una fotografía más pequeña.'
-      )
+        "No se pudieron guardar los cambios. Es posible que el almacenamiento del navegador esté lleno. Intenta utilizar una fotografía más pequeña.",
+      );
 
-      return false
+      return false;
     }
   }
 
   // Equipos que no han sido dados de baja.
   const impresorasActivas = impresoras.filter(
-    (impresora) => impresora.activa !== false
-  )
+    (impresora) => impresora.activa !== false,
+  );
 
   // Indicadores del inventario.
   const disponibles = impresorasActivas.filter(
-    (item) => item.estado === 'Disponible' || !item.estado
-  ).length
+    (item) => item.estado === "Disponible" || !item.estado,
+  ).length;
 
   const enMantenimiento = impresorasActivas.filter(
-    (item) => item.estado === 'En mantenimiento'
-  ).length
+    (item) => item.estado === "En mantenimiento",
+  ).length;
 
   const fueraDeServicio = impresorasActivas.filter(
-    (item) => item.estado === 'Fuera de servicio'
-  ).length
+    (item) => item.estado === "Fuera de servicio",
+  ).length;
 
   // Búsqueda y filtros.
   const impresorasFiltradas = impresorasActivas.filter((impresora) => {
     const coincideBusqueda =
       `${impresora.codigo} ${impresora.nombre} ${impresora.modelo} ${impresora.ubicacion}`
         .toLowerCase()
-        .includes(busqueda.toLowerCase())
+        .includes(busqueda.toLowerCase());
 
     const coincideEstado =
-      filtroEstado === 'Todas' ||
-      (filtroEstado === 'Disponible' &&
-        (impresora.estado === 'Disponible' || !impresora.estado)) ||
-      impresora.estado === filtroEstado
+      filtroEstado === "Todas" ||
+      (filtroEstado === "Disponible" &&
+        (impresora.estado === "Disponible" || !impresora.estado)) ||
+      impresora.estado === filtroEstado;
 
-    return coincideBusqueda && coincideEstado
-  })
+    return coincideBusqueda && coincideEstado;
+  });
 
   // Abrir formulario para registrar o editar.
   function abrirFormulario(impresora = null) {
-    setImpresoraEditando(impresora)
-    setErrorFoto('')
+    setImpresoraEditando(impresora);
+    setErrorFoto("");
 
     if (impresora) {
       setFormulario({
-        codigo: impresora.codigo || '',
-        nombre: impresora.nombre || '',
-        modelo: impresora.modelo || '',
-        ubicacion: impresora.ubicacion || '',
-        foto: impresora.foto || ''
-      })
+        codigo: impresora.codigo || "",
+        nombre: impresora.nombre || "",
+        modelo: impresora.modelo || "",
+        ubicacion: impresora.ubicacion || "",
+        foto: impresora.foto || "",
+      });
     } else {
-      setFormulario({ ...formularioInicial })
+      setFormulario({ ...formularioInicial });
     }
 
-    setModalAbierto(true)
+    setModalAbierto(true);
   }
 
   // Cerrar y limpiar el formulario.
   function cerrarFormulario() {
-    setModalAbierto(false)
-    setImpresoraEditando(null)
-    setFormulario({ ...formularioInicial })
-    setErrorFoto('')
+    setModalAbierto(false);
+    setImpresoraEditando(null);
+    setFormulario({ ...formularioInicial });
+    setErrorFoto("");
   }
 
   // Cambios de los campos de texto.
   function manejarCambio(event) {
-    const { name, value } = event.target
+    const { name, value } = event.target;
 
     setFormulario((actual) => ({
       ...actual,
-      [name]: value
-    }))
+      [name]: value,
+    }));
   }
 
   // Seleccionar y procesar una fotografía.
   async function manejarFoto(event) {
-    const archivo = event.target.files?.[0]
+    const archivo = event.target.files?.[0];
 
     // Permite seleccionar nuevamente el mismo archivo.
-    event.target.value = ''
+    event.target.value = "";
 
-    if (!archivo) return
+    if (!archivo) return;
 
-    if (!archivo.type.startsWith('image/')) {
-      setErrorFoto('Selecciona un archivo de imagen válido.')
-      return
+    if (!archivo.type.startsWith("image/")) {
+      setErrorFoto("Selecciona un archivo de imagen válido.");
+      return;
     }
 
     if (archivo.size > 15 * 1024 * 1024) {
-      setErrorFoto('La imagen no puede superar los 15 MB.')
-      return
+      setErrorFoto("La imagen no puede superar los 15 MB.");
+      return;
     }
 
-    setCargandoFoto(true)
-    setErrorFoto('')
+    setCargandoFoto(true);
+    setErrorFoto("");
 
     try {
-      const foto = await prepararFoto(archivo)
+      const foto = await prepararFoto(archivo);
 
       setFormulario((actual) => ({
         ...actual,
-        foto
-      }))
+        foto,
+      }));
     } catch {
       setErrorFoto(
-        'No se pudo procesar la imagen. Intenta con otra fotografía.'
-      )
+        "No se pudo procesar la imagen. Intenta con otra fotografía.",
+      );
     } finally {
-      setCargandoFoto(false)
+      setCargandoFoto(false);
     }
   }
 
   // Registrar una nueva impresora o actualizar sus datos.
   function guardarImpresora(event) {
-    event.preventDefault()
+    event.preventDefault();
 
-    if (cargandoFoto) return
+    if (cargandoFoto) return;
 
-    const codigo = formulario.codigo.trim().toUpperCase()
+    const codigo = formulario.codigo.trim().toUpperCase();
 
     const codigoExiste = impresoras.some(
       (impresora) =>
         impresora.codigo?.trim().toUpperCase() === codigo &&
-        impresora.id !== impresoraEditando?.id
-    )
+        impresora.id !== impresoraEditando?.id,
+    );
 
     if (codigoExiste) {
-      alert('Ya existe una impresora registrada con ese código.')
-      return
+      alert("Ya existe una impresora registrada con ese código.");
+      return;
     }
 
     const datos = {
@@ -274,18 +268,18 @@ function Impresoras() {
       nombre: formulario.nombre.trim(),
       modelo: formulario.modelo.trim(),
       ubicacion: formulario.ubicacion.trim(),
-      foto: formulario.foto
-    }
+      foto: formulario.foto,
+    };
 
-    let nuevasImpresoras
+    let nuevasImpresoras;
 
     if (impresoraEditando) {
       // Al editar se conserva el estado operativo del equipo.
       nuevasImpresoras = impresoras.map((impresora) =>
         impresora.id === impresoraEditando.id
           ? { ...impresora, ...datos }
-          : impresora
-      )
+          : impresora,
+      );
     } else {
       // Los equipos nuevos comienzan disponibles.
       nuevasImpresoras = [
@@ -293,83 +287,79 @@ function Impresoras() {
         {
           id: Date.now(),
           ...datos,
-          estado: 'Disponible',
-          activa: true
-        }
-      ]
+          estado: "Disponible",
+          activa: true,
+        },
+      ];
     }
 
-    const guardado = guardarEnAlmacenamiento(nuevasImpresoras)
+    const guardado = guardarEnAlmacenamiento(nuevasImpresoras);
 
     if (guardado) {
-      cerrarFormulario()
+      cerrarFormulario();
     }
   }
 
   // Dar de baja un equipo sin eliminar su registro histórico.
   function darDeBaja() {
-    if (!impresoraEditando) return
+    if (!impresoraEditando) return;
 
-    const lecturaMantenimientos = readPersistentValue('mantenimientos', [])
+    const lecturaMantenimientos = readPersistentValue("mantenimientos", []);
     if (!lecturaMantenimientos.canPersist) {
-      alert(persistentErrorMessage(lecturaMantenimientos.error))
-      return
+      alert(persistentErrorMessage(lecturaMantenimientos.error));
+      return;
     }
-    const mantenimientos = leerLocal('mantenimientos')
+    const mantenimientos = leerLocal("mantenimientos");
 
     const tieneIntervencionActiva = mantenimientos.some(
       (mantenimiento) =>
-        String(mantenimiento.impresoraId) ===
-          String(impresoraEditando.id) &&
-        mantenimiento.estado !== 'Finalizado'
-    )
+        String(mantenimiento.impresoraId) === String(impresoraEditando.id) &&
+        mantenimiento.estado !== "Finalizado",
+    );
 
     if (
-      impresoraEditando.estado === 'En mantenimiento' ||
+      impresoraEditando.estado === "En mantenimiento" ||
       tieneIntervencionActiva
     ) {
       alert(
-        'No puedes dar de baja esta impresora mientras tenga un mantenimiento programado o en proceso.'
-      )
-      return
+        "No puedes dar de baja esta impresora mientras tenga un mantenimiento programado o en proceso.",
+      );
+      return;
     }
 
     const confirmar = window.confirm(
-      `¿Estás seguro de dar de baja la impresora ${impresoraEditando.nombre}?`
-    )
+      `¿Estás seguro de dar de baja la impresora ${impresoraEditando.nombre}?`,
+    );
 
-    if (!confirmar) return
+    if (!confirmar) return;
 
     const nuevasImpresoras = impresoras.map((impresora) =>
       impresora.id === impresoraEditando.id
         ? { ...impresora, activa: false }
-        : impresora
-    )
+        : impresora,
+    );
 
-    const guardado = guardarEnAlmacenamiento(nuevasImpresoras)
+    const guardado = guardarEnAlmacenamiento(nuevasImpresoras);
 
     if (guardado) {
-      cerrarFormulario()
+      cerrarFormulario();
     }
   }
 
   // Clase visual según el estado operativo.
   function obtenerClaseEstado(estado) {
-    if (estado === 'Disponible') return 'disponible'
-    if (estado === 'En mantenimiento') return 'mantenimiento'
-    return 'fuera-servicio'
+    if (estado === "Disponible") return "disponible";
+    if (estado === "En mantenimiento") return "mantenimiento";
+    return "fuera-servicio";
   }
 
   return (
     <div className="impresoras">
-
       {/* ENCABEZADO */}
 
       <section className="impresoras-encabezado">
         <div>
-          <span className="impresoras-etiqueta">
-            INVENTARIO TÉCNICO
-          </span>
+          <span className="impresoras-etiqueta">INVENTARIO TÉCNICO</span>
 
           <h2>Parque de equipos</h2>
 
@@ -390,7 +380,6 @@ function Impresoras() {
       {/* RESUMEN DEL INVENTARIO */}
 
       <section className="impresoras-barra-resumen">
-
         <div className="impresoras-total">
           <div className="impresoras-total-icono">
             <Printer size={22} />
@@ -403,7 +392,6 @@ function Impresoras() {
         </div>
 
         <div className="impresoras-resumen-estados">
-
           <span>
             <i className="punto disponible" />
             {disponibles} disponibles
@@ -418,21 +406,17 @@ function Impresoras() {
             <i className="punto fuera-servicio" />
             {fueraDeServicio} fuera de servicio
           </span>
-
         </div>
       </section>
 
       {/* INVENTARIO DE IMPRESORAS */}
 
       <section className="impresoras-inventario">
-
         <div className="impresoras-inventario-encabezado">
           <div>
             <h3>Equipos del área técnica</h3>
 
-            <p>
-              Selecciona un equipo para consultar o editar sus datos.
-            </p>
+            <p>Selecciona un equipo para consultar o editar sus datos.</p>
           </div>
 
           <div className="impresoras-busqueda">
@@ -450,35 +434,34 @@ function Impresoras() {
         {/* FILTROS */}
 
         <div className="impresoras-filtros">
-
           {[
             {
-              nombre: 'Todas',
-              etiqueta: 'Todos los equipos',
-              cantidad: impresorasActivas.length
+              nombre: "Todas",
+              etiqueta: "Todos los equipos",
+              cantidad: impresorasActivas.length,
             },
             {
-              nombre: 'Disponible',
-              etiqueta: 'Disponibles',
-              cantidad: disponibles
+              nombre: "Disponible",
+              etiqueta: "Disponibles",
+              cantidad: disponibles,
             },
             {
-              nombre: 'En mantenimiento',
-              etiqueta: 'En mantenimiento',
-              cantidad: enMantenimiento
+              nombre: "En mantenimiento",
+              etiqueta: "En mantenimiento",
+              cantidad: enMantenimiento,
             },
             {
-              nombre: 'Fuera de servicio',
-              etiqueta: 'Fuera de servicio',
-              cantidad: fueraDeServicio
-            }
+              nombre: "Fuera de servicio",
+              etiqueta: "Fuera de servicio",
+              cantidad: fueraDeServicio,
+            },
           ].map((filtro) => (
             <button
               key={filtro.nombre}
               className={
                 filtroEstado === filtro.nombre
-                  ? 'impresoras-filtro activo'
-                  : 'impresoras-filtro'
+                  ? "impresoras-filtro activo"
+                  : "impresoras-filtro"
               }
               onClick={() => setFiltroEstado(filtro.nombre)}
             >
@@ -486,29 +469,19 @@ function Impresoras() {
               <span>{filtro.cantidad}</span>
             </button>
           ))}
-
         </div>
 
         {/* TARJETAS DE IMPRESORAS */}
 
         {impresorasFiltradas.length > 0 ? (
-
           <div className="impresoras-grid">
-
             {impresorasFiltradas.map((impresora) => {
-
-              const estado = impresora.estado || 'Disponible'
+              const estado = impresora.estado || "Disponible";
 
               return (
-                <article
-                  className="impresora-equipo"
-                  key={impresora.id}
-                >
-
+                <article className="impresora-equipo" key={impresora.id}>
                   <div className="impresora-equipo-superior">
-
                     <div className="impresora-equipo-icono">
-
                       {impresora.foto ? (
                         <img
                           src={impresora.foto}
@@ -517,7 +490,6 @@ function Impresoras() {
                       ) : (
                         <Printer size={25} />
                       )}
-
                     </div>
 
                     <span
@@ -525,7 +497,6 @@ function Impresoras() {
                     >
                       {estado}
                     </span>
-
                   </div>
 
                   <div className="impresora-equipo-identificacion">
@@ -537,7 +508,6 @@ function Impresoras() {
                   </div>
 
                   <div className="impresora-equipo-datos">
-
                     <div>
                       <Cpu size={16} />
                       <span>Modelo</span>
@@ -549,15 +519,12 @@ function Impresoras() {
                       <span>Ubicación</span>
 
                       <strong>
-                        {impresora.ubicacion ||
-                          'Sin ubicación registrada'}
+                        {impresora.ubicacion || "Sin ubicación registrada"}
                       </strong>
                     </div>
-
                   </div>
 
                   <div className="impresora-equipo-pie">
-
                     <button
                       onClick={() => abrirFormulario(impresora)}
                       title="Editar información del equipo"
@@ -565,38 +532,32 @@ function Impresoras() {
                       <Pencil size={16} />
                       Editar equipo
                     </button>
-
                   </div>
-
                 </article>
-              )
+              );
             })}
-
           </div>
-
         ) : (
-
           /* INVENTARIO VACÍO */
 
           <div className="impresoras-vacio">
-
             <div className="impresoras-vacio-icono">
               <Monitor size={30} />
             </div>
 
             <strong>
-              {busqueda || filtroEstado !== 'Todas'
-                ? 'No encontramos equipos'
-                : 'El inventario todavía está vacío'}
+              {busqueda || filtroEstado !== "Todas"
+                ? "No encontramos equipos"
+                : "El inventario todavía está vacío"}
             </strong>
 
             <p>
-              {busqueda || filtroEstado !== 'Todas'
-                ? 'Prueba con otro término o cambia el filtro seleccionado.'
-                : 'Cuando registres una impresora, aparecerá en este espacio.'}
+              {busqueda || filtroEstado !== "Todas"
+                ? "Prueba con otro término o cambia el filtro seleccionado."
+                : "Cuando registres una impresora, aparecerá en este espacio."}
             </p>
 
-            {!busqueda && filtroEstado === 'Todas' && (
+            {!busqueda && filtroEstado === "Todas" && (
               <button
                 className="impresoras-boton-principal"
                 onClick={() => abrirFormulario()}
@@ -605,56 +566,39 @@ function Impresoras() {
                 Registrar primera impresora
               </button>
             )}
-
           </div>
         )}
-
       </section>
 
       {/* MODAL DE REGISTRO Y EDICIÓN */}
 
       {modalAbierto && (
-
         <div className="impresoras-modal-fondo">
-
           <div className="impresoras-modal">
-
             <div className="impresoras-modal-encabezado">
-
               <div>
                 <span>INVENTARIO DE EQUIPOS</span>
 
                 <h3>
                   {impresoraEditando
-                    ? 'Editar equipo'
-                    : 'Registrar nueva impresora'}
+                    ? "Editar equipo"
+                    : "Registrar nueva impresora"}
                 </h3>
 
-                <p>
-                  Ingresa la información de identificación de la impresora.
-                </p>
+                <p>Ingresa la información de identificación de la impresora.</p>
               </div>
 
-              <button
-                type="button"
-                onClick={cerrarFormulario}
-                title="Cerrar"
-              >
+              <button type="button" onClick={cerrarFormulario} title="Cerrar">
                 <X size={20} />
               </button>
-
             </div>
 
             <form onSubmit={guardarImpresora}>
-
               <div className="impresoras-formulario">
-
                 {/* FOTOGRAFÍA */}
 
                 <div className="impresoras-foto-campo">
-
                   <div className="impresoras-foto-preview">
-
                     {formulario.foto ? (
                       <img
                         src={formulario.foto}
@@ -663,21 +607,19 @@ function Impresoras() {
                     ) : (
                       <Printer size={32} />
                     )}
-
                   </div>
 
                   <div className="impresoras-foto-opciones">
-
                     <strong>Fotografía de la impresora</strong>
 
                     <p>
-                      Selecciona una imagen para identificar visualmente este equipo.
+                      Selecciona una imagen para identificar visualmente este
+                      equipo.
                     </p>
 
                     <label className="impresoras-foto-boton">
                       <Plus size={16} />
                       Adjuntar fotografía
-
                       <input
                         type="file"
                         accept="image/*"
@@ -692,34 +634,29 @@ function Impresoras() {
                         onClick={() => {
                           setFormulario((actual) => ({
                             ...actual,
-                            foto: ''
-                          }))
-                          setErrorFoto('')
+                            foto: "",
+                          }));
+                          setErrorFoto("");
                         }}
                       >
                         Quitar fotografía
                       </button>
                     )}
 
-                    {cargandoFoto && (
-                      <small>Procesando fotografía...</small>
-                    )}
+                    {cargandoFoto && <small>Procesando fotografía...</small>}
 
                     {errorFoto && (
                       <small className="impresoras-foto-error">
                         {errorFoto}
                       </small>
                     )}
-
                   </div>
-
                 </div>
 
                 {/* DATOS DEL EQUIPO */}
 
                 <label>
                   Código del equipo
-
                   <input
                     type="text"
                     name="codigo"
@@ -732,7 +669,6 @@ function Impresoras() {
 
                 <label>
                   Nombre de la impresora
-
                   <input
                     type="text"
                     name="nombre"
@@ -745,7 +681,6 @@ function Impresoras() {
 
                 <label>
                   Modelo
-
                   <input
                     type="text"
                     name="modelo"
@@ -758,7 +693,6 @@ function Impresoras() {
 
                 <label>
                   Ubicación
-
                   <input
                     type="text"
                     name="ubicacion"
@@ -767,7 +701,6 @@ function Impresoras() {
                     onChange={manejarCambio}
                   />
                 </label>
-
               </div>
 
               {/* NOTA SOBRE EL ESTADO */}
@@ -777,14 +710,14 @@ function Impresoras() {
 
                 <p>
                   El estado operativo se actualiza desde el módulo de
-                  Mantenimientos. No se modifica manualmente desde el inventario.
+                  Mantenimientos. No se modifica manualmente desde el
+                  inventario.
                 </p>
               </div>
 
               {/* BOTONES */}
 
               <div className="impresoras-modal-acciones">
-
                 {impresoraEditando && (
                   <button
                     type="button"
@@ -797,7 +730,6 @@ function Impresoras() {
                 )}
 
                 <div className="impresoras-modal-acciones-derecha">
-
                   <button
                     type="button"
                     className="impresoras-boton-cancelar"
@@ -812,25 +744,19 @@ function Impresoras() {
                     disabled={cargandoFoto}
                   >
                     {cargandoFoto
-                      ? 'Procesando imagen...'
+                      ? "Procesando imagen..."
                       : impresoraEditando
-                        ? 'Guardar cambios'
-                        : 'Registrar equipo'}
+                        ? "Guardar cambios"
+                        : "Registrar equipo"}
                   </button>
-
                 </div>
-
               </div>
-
             </form>
-
           </div>
-
         </div>
       )}
-
     </div>
-  )
+  );
 }
 
-export default Impresoras
+export default Impresoras;

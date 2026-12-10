@@ -11,7 +11,11 @@ const ROLE_ALIASES = new Map([
 
 export function normalizeRole(role) {
   if (typeof role !== "string") return null;
-  const key = role.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const key = role
+    .trim()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
   return ROLE_ALIASES.get(key) || null;
 }
 
@@ -21,16 +25,18 @@ export function rolePath(role) {
 }
 
 function normalizeSession(session) {
-  if (!session || typeof session !== "object" || Array.isArray(session)) return null;
+  if (!session || typeof session !== "object" || Array.isArray(session))
+    return null;
   const role = normalizeRole(session.rol || session.role);
   const sourceEmail = session.correo || session.email;
   if (!role || typeof sourceEmail !== "string") return null;
   const email = sourceEmail.trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
   const sourceName = session.nombre || session.name;
-  const name = typeof sourceName === "string" && sourceName.trim()
-    ? sourceName.trim()
-    : email.split("@")[0];
+  const name =
+    typeof sourceName === "string" && sourceName.trim()
+      ? sourceName.trim()
+      : email.split("@")[0];
   return { ...session, role, name, email };
 }
 

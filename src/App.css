@@ -1,8 +1,7 @@
-
 /* Contenedor principal de React */
 #root {
-    width: 100%;
-    min-height: 100vh;
+  width: 100%;
+  min-height: 100vh;
 }
 /*
  * Archivo de estilos conservado del esqueleto original de Vite.
