@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { Auth } from "../../js/auth.js";
+import { persistentErrorMessage, readPersistentValue, writePersistentValue } from "../../utils/persistence.js";
 import "../../assets/iconos.css";
 import "./css/Cliente.css";
 import "./css/sidebar_toggle.css";
@@ -123,6 +124,19 @@ const CATALOGO = [
   { nombre: "Robot articulado para armar", precio: 48000, cat: "Juguete", badge: "Juguetes", sub: "Colección · Juguete", icono: "icono-robot" },
 ];
 
+const ETAPAS_PEDIDO = [
+  { clave: "recibido", label: "Recibido", clase: "recibido", icono: "icono-check" },
+  { clave: "imprimiendo", label: "Imprimiendo", clase: "imprimiendo", icono: "icono-printer" },
+  { clave: "listo", label: "Listo", clase: "listo", icono: "icono-box-seam" },
+  { clave: "entregado", label: "Entregado", clase: "entregado", icono: "icono-truck" },
+];
+
+const indiceEtapa = (pedido) => Math.max(0, ETAPAS_PEDIDO.findIndex((etapa) => etapa.clave === pedido.estado));
+const pedidoCerrado = (pedido) => pedido.estado === "cancelado" || pedido.estado === "entregado";
+const estadoPedido = (pedido) => pedido.estado === "cancelado"
+  ? { clase: "cancelado", label: "Cancelado" }
+  : ETAPAS_PEDIDO[indiceEtapa(pedido)];
+
 const HISTORIAL_RECIENTE = [
   { nombre: "Carcasa Sensor IoT x10", fecha: "08 Oct 2024", estado: "entregado", etiqueta: "Entregado", costo: "$42.000" },
   { nombre: "Engranaje Helicoidal 45mm", fecha: "02 Oct 2024", estado: "entregado", etiqueta: "Entregado", costo: "$60.000" },
@@ -182,6 +196,25 @@ const TOGGLES_INICIALES = [
   { titulo: "Alertas de entrega", sub: "Notificación al salir el pedido", on: true },
 ];
 
+function leerDatosCliente(clave, inicial) {
+  const lectura = readPersistentValue(clave, inicial);
+  if (!lectura.canPersist) return lectura;
+  const valido = Array.isArray(inicial)
+    ? lectura.value.every(pedido => pedido && typeof pedido === "object" &&
+      typeof pedido.id === "string" && typeof pedido.nombre === "string" &&
+      Number.isFinite(pedido.total) && pedido.envio && typeof pedido.envio === "object" &&
+      pedido.pago && typeof pedido.pago === "object")
+    : ["nombre", "email", "telefono", "empresa"].every(campo =>
+      lectura.value[campo] === undefined || typeof lectura.value[campo] === "string");
+  return valido ? lectura : { value: inicial, canPersist: false, error: "invalid-shape" };
+}
+
+function guardarJSON(clave, valor) {
+  const inicial = Array.isArray(valor) ? [] : { nombre: "", email: "", telefono: "", empresa: "" };
+  if (!leerDatosCliente(clave, inicial).canPersist) return false;
+  return writePersistentValue(clave, valor, inicial).ok;
+}
+
 const PEDIDO_INICIAL = {
   nombre: "",
   material: "pla",
@@ -214,7 +247,7 @@ function useToasts() {
 }
 
 // Estado completo del flujo "Realizar pedido" (pasos 1-3)
-function usePedidoForm(usuario, toast) {
+function usePedidoForm(usuario, toast, guardarPedido) {
   const [paso, setPaso] = useState(1);
   const [pedido, setPedido] = useState(PEDIDO_INICIAL);
   const [archivo, setArchivo] = useState(null); // { nombre, tipo: "img" | "stl", url, mb }
@@ -222,16 +255,12 @@ function usePedidoForm(usuario, toast) {
     const url = archivo?.url;
     return () => { if (url) URL.revokeObjectURL(url); };
   }, [archivo?.url]);
-  const [envio, setEnvio] = useState({
-    nombre: usuario.nombre,
-    email: usuario.email,
-    direccion: "",
-    ciudad: "",
-    codigo: "",
-  });
-  const [metodo, setMetodo] = useState("tarjeta");
-  const [tarjeta, setTarjeta] = useState({ numero: "", venc: "", cvv: "" });
-  const [idPedido, setIdPedido] = useState("#SP-0045");
+  const [datosEnvio, setDatosEnvio] = useState({ direccion: "", ciudad: "", codigo: "" });
+  const envio = { nombre: usuario.nombre, email: usuario.email, ...datosEnvio };
+  const [metodoPago, setMetodoPago] = useState("transferencia");
+  const [banco, setBanco] = useState("Bancolombia");
+  const [tipoCuenta, setTipoCuenta] = useState("Ahorros");
+  const [idPedido, setIdPedido] = useState("");
 
   const setCampo = (campo, valor) => setPedido((p) => ({ ...p, [campo]: valor }));
 
@@ -301,11 +330,32 @@ function usePedidoForm(usuario, toast) {
     if (!envio.email.trim().includes("@")) return toast("Ingresa un correo válido", "error");
     if (!envio.direccion.trim()) return toast("Ingresa tu dirección de entrega", "error");
 
-    const id = "#SP-" + Math.floor(1000 + Math.random() * 9000);
+    const id = "#SP-" + Date.now().toString(36).toUpperCase();
+    const registro = {
+      id, estado: "recibido", nombre: pedido.nombre.trim(), material: materialTexto,
+      color: pedido.color, cantidad: Number(pedido.cantidad) || 1,
+      densidad: pedido.densidad, notas: pedido.notas.trim(),
+      archivo: archivo?.nombre ?? "", total, fecha: new Date().toISOString(),
+      envio: Object.fromEntries(Object.entries(envio).map(([clave, valor]) => [clave, valor.trim()])),
+      pago: metodoPago === "efectivo"
+        ? { metodo: "Efectivo contra entrega" }
+        : { metodo: "Transferencia", banco, tipoCuenta },
+    };
+    if (!guardarPedido(registro)) return;
     setIdPedido(id);
     setPaso(3);
     toast("¡Pedido confirmado! " + id, "success");
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const prepararPedido = () => {
+    if (paso !== 3) return;
+    if (archivo?.url) URL.revokeObjectURL(archivo.url);
+    setArchivo(null);
+    setDatosEnvio({ direccion: "", ciudad: "", codigo: "" });
+    setMetodoPago("transferencia");
+    setPedido(PEDIDO_INICIAL);
+    setPaso(1);
   };
 
   // Desde el catálogo (pedirProducto)
@@ -317,8 +367,8 @@ function usePedidoForm(usuario, toast) {
   return {
     paso, pedido, setCampo, setCampoPrecio, precio, iva, total, materialTexto,
     archivo, cargarArchivo, eliminarArchivo,
-    envio, setEnvio, metodo, setMetodo, tarjeta, setTarjeta,
-    idPedido, siguiente, anterior, finalizar, precargarProducto,
+    envio, setDatosEnvio, metodoPago, setMetodoPago, banco, setBanco, tipoCuenta, setTipoCuenta,
+    idPedido, siguiente, anterior, finalizar, precargarProducto, prepararPedido,
   };
 }
 
@@ -334,14 +384,51 @@ export default function ClientePortal() {
   const [busqueda, setBusqueda] = useState("");
   const [notifAbiertas, setNotifAbiertas] = useState(false);
   const [avatarUrl, setAvatarUrl] = useState(null);
-  const [perfil, setPerfil] = useState({
-    nombre: sesion?.nombre || "",
-    email: sesion?.email || "",
-  });
-  const [evalModal, setEvalModal] = useState(null); // { producto, id } | null
-
+  const clave = "ps3d_cliente_v1:" + (sesion?.email || "");
+  const [lecturaPerfil] = useState(() => leerDatosCliente(clave + ":perfil", {
+    nombre: sesion?.nombre || "", email: sesion?.email || "",
+    telefono: "", empresa: "",
+  }));
+  const [perfil, setPerfil] = useState(lecturaPerfil.value);
+  const [lecturaPedidos] = useState(() => leerDatosCliente(clave + ":pedidos", []));
+  const [pedidos, setPedidos] = useState(lecturaPedidos.value);
+  const [pedidoActivo, setPedidoActivo] = useState(null);
+  const [evalModal, setEvalModal] = useState(null);
   const { toasts, toast } = useToasts();
-  const form = usePedidoForm(perfil, toast);
+  const form = usePedidoForm(perfil, toast, (nuevo) => {
+    const lista = [nuevo, ...pedidos];
+    if (!guardarJSON(clave + ":pedidos", lista)) {
+      toast("No se pudo guardar el pedido en este navegador", "error");
+      return false;
+    }
+    setPedidos(lista);
+    setPedidoActivo(nuevo);
+    return true;
+  });
+
+  const pedidoEnDetalle = pedidos.find((pedido) => pedido.id === pedidoActivo?.id) || pedidos[0];
+
+  const avanzarEstado = (id) => {
+    const pedido = pedidos.find((item) => item.id === id);
+    if (!pedido || pedidoCerrado(pedido)) return;
+    const siguiente = ETAPAS_PEDIDO[indiceEtapa(pedido) + 1];
+    if (!siguiente) return;
+    const lista = pedidos.map((item) =>
+      item.id === id ? { ...item, estado: siguiente.clave } : item,
+    );
+    if (!guardarJSON(clave + ":pedidos", lista)) return toast("No se pudo actualizar el pedido", "error");
+    setPedidos(lista);
+    toast("Estado de prueba actualizado: " + siguiente.label, "success");
+  };
+
+  const cancelarPedido = (id) => {
+    const pedido = pedidos.find((item) => item.id === id);
+    if (!pedido || pedidoCerrado(pedido)) return;
+    const lista = pedidos.map((item) => item.id === id ? { ...item, estado: "cancelado" } : item);
+    if (!guardarJSON(clave + ":pedidos", lista)) return toast("No se pudo cancelar el pedido", "error");
+    setPedidos(lista);
+    toast("Pedido cancelado. Sigue en tu historial.", "info");
+  };
 
   // Sidebar oculto/visible (persistido en localStorage)
   const [sidebarOculto, setSidebarOculto] = useState(
@@ -398,14 +485,20 @@ export default function ClientePortal() {
   if (!sesion || sesion.rol !== "Cliente") return <Navigate to="/login" replace />;
 
   const irA = (destino) => {
+    if (destino === "realizar") form.prepararPedido();
     setSeccion(destino);
     setBusqueda("");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const verPedido = (pedido) => {
+    setPedidoActivo(pedido);
+    irA("estado");
+  };
+
   const pedirProducto = (p) => {
-    form.precargarProducto(p.nombre, p.precio);
     irA("realizar");
+    form.precargarProducto(p.nombre, p.precio);
     toast("Producto añadido al formulario de pedido", "success");
   };
 
@@ -414,23 +507,23 @@ export default function ClientePortal() {
     navigate('/login', { replace: true });
   };
 
-  const guardarPerfil = ({ nombre, email }) => {
+  const guardarPerfil = ({ nombre, email, telefono, empresa }) => {
     if (!nombre.trim()) return toast("El nombre es obligatorio", "error");
     if (!email.trim().includes("@")) return toast("Ingresa un correo válido", "error");
+    const nuevo = { nombre: nombre.trim(), email: email.trim(), telefono: telefono.trim(), empresa: empresa.trim() };
+    if (!guardarJSON(clave + ":perfil", nuevo)) return toast("No se pudo guardar el perfil", "error");
     try {
       sessionStorage.setItem("clienteNombre", nombre.trim());
-      sessionStorage.setItem("clienteEmail", email.trim());
       const actual = localStorage.getItem("usuarioPrintSmart");
       if (actual !== null) {
         localStorage.setItem("usuarioPrintSmart", JSON.stringify({
           ...JSON.parse(actual), nombre: nombre.trim(), name: nombre.trim(),
-          correo: email.trim(), email: email.trim(),
         }));
       }
     } catch {
       return toast("No se pudo guardar el perfil en este navegador", "error");
     }
-    setPerfil({ nombre: nombre.trim(), email: email.trim() });
+    setPerfil(nuevo);
     toast("Perfil actualizado correctamente", "success");
   };
 
@@ -446,9 +539,12 @@ export default function ClientePortal() {
       key={id}
       className={`cl-nav-item ${seccion === id ? "activo" : ""}`}
       id={`nav-${id}`}
-      onClick={() => irA(id)}
+      onClick={() => {
+        if (id === "estado") setPedidoActivo(null);
+        irA(id);
+      }}
     >
-      <i className={`icono-ui ${icono}`}></i> {children}
+      <i aria-hidden="true" className={`icono-ui ${icono}`}></i> {children}
     </button>
   );
 
@@ -472,12 +568,12 @@ export default function ClientePortal() {
         </nav>
 
         <button className="btn-nuevo-pedido" onClick={() => irA("realizar")}>
-          <i className="icono-ui icono-plus-lg"></i> Nuevo Pedido
+          <i aria-hidden="true" className="icono-ui icono-plus-lg"></i> Nuevo Pedido
         </button>
 
         <div className="cl-sidebar-footer">
           <button className="cl-nav-item peligro" onClick={cerrarSesion}>
-            <i className="icono-ui icono-box-arrow-left"></i> Cerrar Sesión
+            <i aria-hidden="true" className="icono-ui icono-box-arrow-left"></i> Cerrar Sesión
           </button>
         </div>
       </aside>
@@ -492,13 +588,13 @@ export default function ClientePortal() {
         title={sidebarOculto ? "Mostrar menú" : "Ocultar menú"}
         style={{ left: sidebarOculto ? 20 : "var(--sidebar-w, 260px)" }}
       >
-        <i className={`icono-ui ${sidebarOculto ? "icono-chevron-right" : "icono-chevron-left"}`}></i>
+        <i aria-hidden="true" className={`icono-ui ${sidebarOculto ? "icono-chevron-right" : "icono-chevron-left"}`}></i>
       </button>
 
       {/* TOPBAR */}
       <header className="cl-topbar">
         <div className="cl-buscador">
-          <i className="icono-ui icono-search cl-buscador-ico"></i>
+          <i aria-hidden="true" className="icono-ui icono-search cl-buscador-ico"></i>
           <input
             type="text"
             className="cl-buscador-input"
@@ -515,7 +611,7 @@ export default function ClientePortal() {
             title="Notificaciones"
             onClick={() => setNotifAbiertas((v) => !v)}
           >
-            <i className="icono-ui icono-bell"></i>
+            <i aria-hidden="true" className="icono-ui icono-bell"></i>
             <div className="cl-notif-dot"></div>
           </button>
 
@@ -537,8 +633,13 @@ export default function ClientePortal() {
 
       {/* CONTENIDO */}
       <main className="cl-main">
+        {(!lecturaPerfil.canPersist || !lecturaPedidos.canPersist) && (
+          <p className="alert alert-warning" role="alert">
+            {persistentErrorMessage(lecturaPerfil.error || lecturaPedidos.error)}
+          </p>
+        )}
         {seccion === "dashboard" && (
-          <Dashboard primerNombre={primerNombre} irA={irA} toast={toast} />
+          <Dashboard primerNombre={primerNombre} irA={irA} toast={toast} pedidos={pedidos} onVer={verPedido} />
         )}
         {seccion === "catalogo" && (
           <Catalogo busqueda={busqueda} irA={irA} pedirProducto={pedirProducto} toast={toast} />
@@ -546,13 +647,15 @@ export default function ClientePortal() {
         {seccion === "realizar" && <RealizarPedido form={form} toast={toast} irA={irA} />}
         {seccion === "pedidos" && (
           <MisPedidos
+            pedidos={pedidos}
+            onVer={verPedido}
             busqueda={busqueda}
             irA={irA}
             toast={toast}
             onEvaluar={(producto, id) => setEvalModal({ producto, id })}
           />
         )}
-        {seccion === "estado" && <EstadoPedido perfil={perfil} irA={irA} toast={toast} />}
+        {seccion === "estado" && (pedidoEnDetalle ? <DetalleGuardado key={pedidoEnDetalle.id} pedido={pedidoEnDetalle} irA={irA} onAvanzar={avanzarEstado} onCancelar={cancelarPedido} /> : <EstadoPedido perfil={perfil} irA={irA} toast={toast} />)}
         {seccion === "config" && (
           <Configuracion
             perfil={perfil}
@@ -637,7 +740,7 @@ function NotifPanel({ onCerrar, toast }) {
               fontSize: 16, color: n.color, flexShrink: 0,
             }}
           >
-            <i className={`icono-ui ${n.ico}`}></i>
+            <i aria-hidden="true" className={`icono-ui ${n.ico}`}></i>
           </div>
           <div>
             <div style={{ fontSize: 12.5, fontWeight: 600, color: "#1F2937", lineHeight: 1.4, marginBottom: 3 }}>
@@ -664,7 +767,14 @@ function NotifPanel({ onCerrar, toast }) {
    SECCIÓN: DASHBOARD
 ═══════════════════════════════════════════════ */
 
-function Dashboard({ primerNombre, irA, toast }) {
+function Dashboard({ primerNombre, irA, toast, pedidos, onVer }) {
+  const ultimoPedido = pedidos[0];
+  const recientes = pedidos.length ? pedidos.slice(0, 3).map((pedido) => ({
+    pedido, nombre: pedido.nombre,
+    fecha: new Date(pedido.fecha).toLocaleDateString("es-CO"),
+    estado: estadoPedido(pedido).clase, etiqueta: estadoPedido(pedido).label,
+    costo: fmtCOP(pedido.total),
+  })) : HISTORIAL_RECIENTE;
   return (
     <section id="sec-dashboard">
       <div className="cl-sec-header">
@@ -673,12 +783,18 @@ function Dashboard({ primerNombre, irA, toast }) {
           <p className="cl-sec-sub">Bienvenido a tu panel de control de impresión 3D.</p>
         </div>
         <button className="cl-btn-p" onClick={() => irA("realizar")}>
-          <i className="icono-ui icono-rocket-takeoff"></i> Realizar Nuevo Pedido
+          <i aria-hidden="true" className="icono-ui icono-rocket-takeoff"></i> Realizar Nuevo Pedido
         </button>
       </div>
 
       {/* Pedido en curso */}
-      <div className="cl-pedido-curso">
+      {ultimoPedido ? (
+        <div className="cl-card">
+          <div className="cl-card-titulo">Último pedido: {ultimoPedido.nombre}</div>
+          <p>{ultimoPedido.id} | {estadoPedido(ultimoPedido).label} | {fmtCOP(ultimoPedido.total)}</p>
+          <button className="cl-btn-o" onClick={() => irA("pedidos")}>Ver mis pedidos</button>
+        </div>
+      ) : <div className="cl-pedido-curso">
         <div className="cl-pedido-curso-tag">
           <div className="cl-pedido-curso-tag-dot"></div>
           Pedido en Curso
@@ -688,7 +804,7 @@ function Dashboard({ primerNombre, irA, toast }) {
           <div>
             <div className="cl-pedido-nombre">Prototipo Brazo Robótico V2</div>
             <div className="cl-pedido-fecha">
-              <i className="icono-ui icono-calendar3"></i> Estimado: 14 de Octubre, 17:30
+              <i aria-hidden="true" className="icono-ui icono-calendar3"></i> Estimado: 14 de Octubre, 17:30
             </div>
 
             <div className="cl-progreso-label">
@@ -713,13 +829,13 @@ function Dashboard({ primerNombre, irA, toast }) {
 
           <div className="cl-pedido-preview">
             <div className="cl-pedido-preview-ph">
-              <i className="icono-ui icono-robot"></i>
+              <i aria-hidden="true" className="icono-ui icono-robot"></i>
             </div>
             <button
               className="cl-live-btn"
               onClick={() => toast("Conectando con cámara en vivo...", "info")}
             >
-              <i className="icono-ui icono-camera-video"></i> Vista en vivo de cámara
+              <i aria-hidden="true" className="icono-ui icono-camera-video"></i> Vista en vivo de cámara
             </button>
           </div>
         </div>
@@ -730,7 +846,7 @@ function Dashboard({ primerNombre, irA, toast }) {
             Ver detalles completos →
           </span>
         </div>
-      </div>
+      </div>}
 
       {/* Historial + cards laterales */}
       <div className="cl-grid-3-1" style={{ gap: 16 }}>
@@ -749,9 +865,9 @@ function Dashboard({ primerNombre, irA, toast }) {
               </tr>
             </thead>
             <tbody>
-              {HISTORIAL_RECIENTE.map((h) => (
-                <tr key={h.nombre} onClick={() => irA("estado")} style={{ cursor: "pointer" }}>
-                  <td className="fw-700">{h.nombre}</td>
+              {recientes.map((h) => (
+                <tr key={h.pedido?.id || h.nombre} onClick={() => h.pedido ? onVer(h.pedido) : irA("estado")} style={{ cursor: "pointer" }}>
+                  <td className="fw-700">{h.pedido ? <button type="button" className="cl-tabla-accion" onClick={(e) => { e.stopPropagation(); onVer(h.pedido); }}>{h.nombre}</button> : h.nombre}</td>
                   <td>{h.fecha}</td>
                   <td><span className={`cl-badge ${h.estado}`}>{h.etiqueta}</span></td>
                   <td className={`fw-700 ${h.estado === "entregado" ? "text-morado" : ""}`}>{h.costo}</td>
@@ -766,13 +882,13 @@ function Dashboard({ primerNombre, irA, toast }) {
             <div className="cl-tip-tag">Guía de Preparación</div>
             <div className="cl-tip-titulo">Optimiza tus archivos STL</div>
             <div className="cl-tip-item">
-              <i className="icono-ui icono-check-circle"></i> Verifica que el modelo sea &quot;manifold&quot; (estanco).
+              <i aria-hidden="true" className="icono-ui icono-check-circle"></i> Verifica que el modelo sea &quot;manifold&quot; (estanco).
             </div>
             <div className="cl-tip-item">
-              <i className="icono-ui icono-check-circle"></i> Espesor mínimo de pared: 0.8mm.
+              <i aria-hidden="true" className="icono-ui icono-check-circle"></i> Espesor mínimo de pared: 0.8mm.
             </div>
             <div className="cl-tip-item">
-              <i className="icono-ui icono-check-circle"></i> Usa formatos .STEP para mayor precisión.
+              <i aria-hidden="true" className="icono-ui icono-check-circle"></i> Usa formatos .STEP para mayor precisión.
             </div>
             <button className="cl-tip-btn" onClick={() => toast("Abriendo centro de ayuda...", "info")}>
               Ver Centro de Ayuda
@@ -786,7 +902,7 @@ function Dashboard({ primerNombre, irA, toast }) {
               Resistencia mecánica extrema con nuestra nueva serie de materiales compuestos.
             </div>
             <button className="cl-btn-o cl-btn-sm" style={{ marginTop: 12 }} onClick={() => irA("catalogo")}>
-              <i className="icono-ui icono-arrow-right-circle"></i> Ver en catálogo
+              <i aria-hidden="true" className="icono-ui icono-arrow-right-circle"></i> Ver en catálogo
             </button>
           </div>
         </div>
@@ -826,7 +942,7 @@ function Catalogo({ busqueda, irA, pedirProducto, toast }) {
           <p className="cl-sec-sub">Escoge el modelo que necesitas o sube uno personalizado.</p>
         </div>
         <button className="cl-btn-p" onClick={() => irA("realizar")}>
-          <i className="icono-ui icono-upload"></i> Subir mi diseño
+          <i aria-hidden="true" className="icono-ui icono-upload"></i> Subir mi diseño
         </button>
       </div>
 
@@ -849,7 +965,7 @@ function Catalogo({ busqueda, irA, pedirProducto, toast }) {
               {p.img ? (
                 <img src={imagenCatalogo(p.img)} alt={p.nombre} style={{ width: "100%", height: "100%" }} />
               ) : (
-                <i className={`icono-ui ${p.icono}`}></i>
+                <i aria-hidden="true" className={`icono-ui ${p.icono}`}></i>
               )}
               <span className="cl-cat-badge">{p.badge}</span>
             </div>
@@ -933,7 +1049,7 @@ function Paso1({ form }) {
         <div>
           <div className="cl-card">
             <div className="cl-card-titulo">
-              <i className="icono-ui icono-pencil-square text-morado" style={{ marginRight: 8 }}></i>
+              <i aria-hidden="true" className="icono-ui icono-pencil-square text-morado" style={{ marginRight: 8 }}></i>
               Detalles del Proyecto
             </div>
             <div className="cl-card-sub">Cuéntanos qué necesitas imprimir.</div>
@@ -1018,7 +1134,7 @@ function Paso1({ form }) {
           {/* Zona de carga */}
           <div className="cl-card" style={{ marginTop: 16 }}>
             <div className="cl-card-titulo">
-              <i className="icono-ui icono-cloud-upload text-morado" style={{ marginRight: 8 }}></i>
+              <i aria-hidden="true" className="icono-ui icono-cloud-upload text-morado" style={{ marginRight: 8 }}></i>
               Carga tu referencia
             </div>
             <div className="cl-card-sub">Sube una imagen PNG/JPG o archivo STL de referencia.</div>
@@ -1033,7 +1149,7 @@ function Paso1({ form }) {
                 onDrop={onDrop}
               >
                 <div className="cl-upload-ico">
-                  <i className="icono-ui icono-image"></i>
+                  <i aria-hidden="true" className="icono-ui icono-image"></i>
                 </div>
                 <div className="cl-upload-titulo">Carga tu referencia (PNG / JPG / STL)</div>
                 <div className="cl-upload-desc">
@@ -1049,7 +1165,7 @@ function Paso1({ form }) {
                     fileInput.current?.click();
                   }}
                 >
-                  <i className="icono-ui icono-folder2-open"></i> Seleccionar Archivo
+                  <i aria-hidden="true" className="icono-ui icono-folder2-open"></i> Seleccionar Archivo
                 </button>
               </div>
             )}
@@ -1072,7 +1188,7 @@ function Paso1({ form }) {
                 <div className="cl-upload-preview-bar">
                   <span className="cl-preview-nombre">{archivo.nombre}</span>
                   <button className="cl-btn-o cl-btn-sm" onClick={form.eliminarArchivo}>
-                    <i className="icono-ui icono-trash"></i> Eliminar
+                    <i aria-hidden="true" className="icono-ui icono-trash"></i> Eliminar
                   </button>
                 </div>
               </div>
@@ -1095,12 +1211,12 @@ function Paso1({ form }) {
 
           <div className="cl-preview-ref-card">
             <div className="cl-preview-ref-header">
-              <i className="icono-ui icono-eye" style={{ fontSize: 14 }}></i> Vista Previa de Referencia
+              <i aria-hidden="true" className="icono-ui icono-eye" style={{ fontSize: 14 }}></i> Vista Previa de Referencia
             </div>
             <div className="cl-preview-ref-body" id="previewRefBody">
               {!archivo && (
                 <>
-                  <i className="icono-ui icono-image-fill"></i>
+                  <i aria-hidden="true" className="icono-ui icono-image-fill"></i>
                   <span>Sin imagen cargada</span>
                 </>
               )}
@@ -1113,7 +1229,7 @@ function Paso1({ form }) {
               )}
               {archivo?.tipo === "stl" && (
                 <>
-                  <i className="icono-ui icono-file-earmark-code" style={{ fontSize: 40, color: "#8B5CF6", opacity: 0.7 }}></i>
+                  <i aria-hidden="true" className="icono-ui icono-file-earmark-code" style={{ fontSize: 40, color: "#8B5CF6", opacity: 0.7 }}></i>
                   <span style={{ fontSize: 13, color: "#374151", fontWeight: 600 }}>{archivo.nombre}</span>
                   <span style={{ fontSize: 11, color: "#9CA3AF" }}>{archivo.mb} MB · Archivo STL</span>
                 </>
@@ -1122,11 +1238,8 @@ function Paso1({ form }) {
           </div>
 
           <button className="btn-confirmar" onClick={form.siguiente}>
-            Confirmar Pedido &nbsp;<i className="icono-ui icono-arrow-right"></i>
+            Confirmar Pedido &nbsp;<i aria-hidden="true" className="icono-ui icono-arrow-right"></i>
           </button>
-          <div className="cl-seguro-txt">
-            <i className="icono-ui icono-shield-lock-fill text-morado"></i> Pago seguro y entrega garantizada
-          </div>
         </div>
       </div>
     </div>
@@ -1134,172 +1247,81 @@ function Paso1({ form }) {
 }
 
 function Paso2({ form }) {
-  const { envio, setEnvio, metodo, setMetodo, tarjeta, setTarjeta, pedido, precio, iva, total, materialTexto } = form;
-
-  const setEnv = (campo) => (e) => setEnvio((v) => ({ ...v, [campo]: e.target.value }));
-
-  const formatearTarjeta = (valor) =>
-    valor.replace(/\D/g, "").slice(0, 16).replace(/(.{4})/g, "$1 ").trim();
-
-  const formatearVenc = (valor) => {
-    let v = valor.replace(/\D/g, "").slice(0, 4);
-    if (v.length >= 2) v = v.slice(0, 2) + "/" + v.slice(2);
-    return v;
+  const { envio, setDatosEnvio, metodoPago, setMetodoPago, banco, setBanco, tipoCuenta, setTipoCuenta, pedido, precio, iva, total, materialTexto } = form;
+  const cambiarEnvio = (campo) => (e) => {
+    const valor = e.target.value;
+    setDatosEnvio((actual) => ({ ...actual, [campo]: valor }));
   };
+  const campos = [
+    ["nombre", "Nombre completo", "text", "Tu nombre"],
+    ["email", "Correo electrónico", "email", "correo@ejemplo.com"],
+    ["direccion", "Dirección de entrega", "text", "Calle y número"],
+    ["ciudad", "Ciudad", "text", "Ciudad"],
+    ["codigo", "Código postal (opcional)", "text", "Código postal"],
+  ];
 
   return (
     <div id="paso2">
-      <div className="cl-grid-2" style={{ alignItems: "start", gap: 16 }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          {/* Envío */}
+      <div className="cl-grid-2" style={{ alignItems: "start" }}>
+        <div>
           <div className="cl-card">
-            <div className="cl-card-titulo">
-              <i className="icono-ui icono-truck text-morado" style={{ marginRight: 8 }}></i>
-              Información de Envío
-            </div>
-            <div className="cl-grid-2" style={{ gap: 12 }}>
-              <div className="cl-form-group">
-                <label className="cl-form-label">Nombre Completo</label>
-                <input type="text" className="cl-form-input" placeholder="Juan Pérez"
-                  value={envio.nombre} onChange={setEnv("nombre")} />
+            <div className="cl-card-titulo">Datos de envío</div>
+            {campos.map(([campo, etiqueta, tipo, ejemplo]) => (
+              <div key={campo} className="cl-form-group">
+                <label className="cl-form-label" htmlFor={"envio-" + campo}>{etiqueta}</label>
+                <input id={"envio-" + campo} className="cl-form-input" type={tipo} placeholder={ejemplo}
+                  value={envio[campo]} onChange={cambiarEnvio(campo)} />
               </div>
-              <div className="cl-form-group">
-                <label className="cl-form-label">Correo Electrónico</label>
-                <input type="email" className="cl-form-input" placeholder="juan@ejemplo.com"
-                  value={envio.email} onChange={setEnv("email")} />
-              </div>
-            </div>
-            <div className="cl-form-group">
-              <label className="cl-form-label">Dirección de Entrega</label>
-              <input type="text" className="cl-form-input" placeholder="Calle Principal #123, Bogotá"
-                value={envio.direccion} onChange={setEnv("direccion")} />
-            </div>
-            <div className="cl-grid-2" style={{ gap: 12 }}>
-              <div className="cl-form-group">
-                <label className="cl-form-label">Ciudad</label>
-                <input type="text" className="cl-form-input" placeholder="Bogotá"
-                  value={envio.ciudad} onChange={setEnv("ciudad")} />
-              </div>
-              <div className="cl-form-group">
-                <label className="cl-form-label">Código Postal</label>
-                <input type="text" className="cl-form-input" placeholder="110111"
-                  value={envio.codigo} onChange={setEnv("codigo")} />
-              </div>
-            </div>
+            ))}
           </div>
-
-          {/* Pago */}
-          <div className="cl-card">
-            <div className="cl-card-titulo">
-              <i className="icono-ui icono-credit-card text-morado" style={{ marginRight: 8 }}></i>
-              Método de Pago
+          <div className="cl-card" style={{ marginTop: 16 }}>
+            <div className="cl-card-titulo"><i aria-hidden="true" className="icono-ui icono-bank text-morado"></i> Método de pago</div>
+            <div className="cl-metodo-pago" role="group" aria-label="Método de pago" style={{ flexWrap: "wrap" }}>
+              <button type="button" className={`cl-metodo-btn ${metodoPago === "transferencia" ? "activo" : ""}`}
+                aria-pressed={metodoPago === "transferencia"} onClick={() => setMetodoPago("transferencia")} style={{ textAlign: "left" }}>
+                <i className="icono-ui icono-bank text-morado" aria-hidden="true"></i>
+                <span><span className="cl-metodo-nombre d-block">Transferencia</span><span className="cl-metodo-sub d-block">PSE / Banco</span></span>
+                <span className="cl-radio" aria-hidden="true"></span>
+              </button>
+              <button type="button" className={`cl-metodo-btn ${metodoPago === "efectivo" ? "activo" : ""}`}
+                aria-pressed={metodoPago === "efectivo"} onClick={() => setMetodoPago("efectivo")} style={{ textAlign: "left" }}>
+                <i className="icono-ui icono-cash-stack text-morado" aria-hidden="true"></i>
+                <span><span className="cl-metodo-nombre d-block">Efectivo</span><span className="cl-metodo-sub d-block">Pago contra entrega</span></span>
+                <span className="cl-radio" aria-hidden="true"></span>
+              </button>
             </div>
-
-            <div className="cl-metodo-pago">
-              <div
-                className={`cl-metodo-btn ${metodo === "tarjeta" ? "activo" : ""}`}
-                onClick={() => setMetodo("tarjeta")}
-              >
-                <i className="icono-ui icono-credit-card" style={{ fontSize: 22, color: "#5b21b6" }}></i>
-                <div>
-                  <div className="cl-metodo-nombre">Tarjeta Débito/Crédito</div>
-                  <div className="cl-metodo-sub">Visa, Mastercard, AMEX</div>
-                </div>
-                <div className="cl-radio"></div>
+            {metodoPago === "transferencia" ? (
+              <>
+              <div className="cl-form-group">
+                <label className="cl-form-label" htmlFor="banco">Banco</label>
+                <select id="banco" className="cl-form-select" value={banco} onChange={(e) => setBanco(e.target.value)}>
+                  <option>Bancolombia</option>
+                  <option>Davivienda</option>
+                  <option>BBVA Colombia</option>
+                  <option>Banco de Bogotá</option>
+                  <option>Nequi / PSE</option>
+                </select>
               </div>
-              <div
-                className={`cl-metodo-btn ${metodo === "transferencia" ? "activo" : ""}`}
-                onClick={() => setMetodo("transferencia")}
-              >
-                <i className="icono-ui icono-bank" style={{ fontSize: 22, color: "#6b7280" }}></i>
-                <div>
-                  <div className="cl-metodo-nombre">Transferencia</div>
-                  <div className="cl-metodo-sub">PSE / Banco</div>
-                </div>
-                <div className="cl-radio"></div>
+              <div className="cl-form-group">
+                <label className="cl-form-label" htmlFor="tipoCuenta">Tipo de cuenta</label>
+                <select id="tipoCuenta" className="cl-form-select" value={tipoCuenta} onChange={(e) => setTipoCuenta(e.target.value)}>
+                  <option>Ahorros</option>
+                  <option>Corriente</option>
+                </select>
               </div>
-            </div>
-
-            {metodo === "tarjeta" ? (
-              <div>
-                <div className="cl-form-group">
-                  <label className="cl-form-label">Número de Tarjeta</label>
-                  <div style={{ position: "relative" }}>
-                    <i
-                      className="icono-ui icono-credit-card"
-                      style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: "#9ca3af" }}
-                    ></i>
-                    <input
-                      type="text"
-                      className="cl-form-input"
-                      placeholder="0000 0000 0000 0000"
-                      maxLength={19}
-                      style={{ paddingLeft: 38 }}
-                      value={tarjeta.numero}
-                      onChange={(e) => setTarjeta((t) => ({ ...t, numero: formatearTarjeta(e.target.value) }))}
-                    />
-                  </div>
-                </div>
-                <div className="cl-grid-2" style={{ gap: 12 }}>
-                  <div className="cl-form-group">
-                    <label className="cl-form-label">Vencimiento</label>
-                    <input
-                      type="text"
-                      className="cl-form-input"
-                      placeholder="MM/YY"
-                      maxLength={5}
-                      value={tarjeta.venc}
-                      onChange={(e) => setTarjeta((t) => ({ ...t, venc: formatearVenc(e.target.value) }))}
-                    />
-                  </div>
-                  <div className="cl-form-group">
-                    <label className="cl-form-label">CVV</label>
-                    <input
-                      type="text"
-                      className="cl-form-input"
-                      placeholder="123"
-                      maxLength={4}
-                      value={tarjeta.cvv}
-                      onChange={(e) => setTarjeta((t) => ({ ...t, cvv: e.target.value.replace(/\D/g, "") }))}
-                    />
-                  </div>
-                </div>
-              </div>
+              </>
             ) : (
-              <div>
-                <div className="cl-form-group">
-                  <label className="cl-form-label">Banco</label>
-                  <select className="cl-form-select">
-                    <option>Bancolombia</option>
-                    <option>Davivienda</option>
-                    <option>BBVA Colombia</option>
-                    <option>Banco de Bogotá</option>
-                    <option>Nequi / PSE</option>
-                  </select>
-                </div>
-                <div className="cl-form-group">
-                  <label className="cl-form-label">Tipo de Cuenta</label>
-                  <select className="cl-form-select">
-                    <option>Ahorros</option>
-                    <option>Corriente</option>
-                  </select>
-                </div>
-              </div>
+              <p>Pagas en efectivo cuando recibas tu pedido.</p>
             )}
+            <p className="alert alert-warning mb-0">
+              <strong>Pedidos personalizados:</strong> se solicitará un abono antes de iniciar la producción.
+            </p>
           </div>
-
-          <div style={{ display: "flex", gap: 10 }}>
-            <button className="cl-btn-o" onClick={form.anterior}>
-              <i className="icono-ui icono-arrow-left"></i> Anterior
-            </button>
-            <button className="btn-confirmar" style={{ flex: 1 }} onClick={form.finalizar}>
-              <i className="icono-ui icono-check-circle"></i> Finalizar Pedido →
-            </button>
+          <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
+            <button className="cl-btn-o" onClick={form.anterior}>Anterior</button>
+            <button className="btn-confirmar" style={{ flex: 1 }} onClick={form.finalizar}>Finalizar pedido</button>
           </div>
-          <div className="cl-seguro-txt">
-            <i className="icono-ui icono-shield-lock-fill text-morado"></i> Secure SSL &nbsp;·&nbsp;
-            <i className="icono-ui icono-credit-card-2-back text-morado"></i> PCI Compliant
-          </div>
+          <div className="cl-seguro-txt">Este prototipo no cobra ni realiza transferencias.</div>
         </div>
 
         {/* Resumen */}
@@ -1308,11 +1330,12 @@ function Paso2({ form }) {
 
           <div className="cl-resumen-item">
             <div className="cl-resumen-img">
-              <i className="icono-ui icono-box"></i>
+              <i aria-hidden="true" className="icono-ui icono-box"></i>
             </div>
             <div>
               <div className="cl-resumen-nombre">{pedido.nombre || "Mi Pedido 3D"}</div>
-              <div className="cl-resumen-mat">{materialTexto}</div>
+              <div className="cl-resumen-mat">{materialTexto} | {pedido.color} | {pedido.cantidad} unidad(es)</div>
+              {pedido.notas && <div className="cl-resumen-mat">{pedido.notas}</div>}
             </div>
             <div className="cl-resumen-precio">{fmtCOP(precio)}</div>
           </div>
@@ -1367,14 +1390,14 @@ function Paso3({ idPedido, irA }) {
           Tu pedido <strong className="text-morado">{idPedido}</strong> ha sido recibido exitosamente.
         </p>
         <p style={{ fontSize: 14, color: "#9ca3af", marginBottom: 30 }}>
-          Recibirás actualizaciones por correo en cada etapa del proceso.
+          Puedes consultar el pedido en este navegador.
         </p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
           <button className="cl-btn-p" onClick={() => irA("estado")}>
-            <i className="icono-ui icono-broadcast"></i> Ver Estado del Pedido
+            <i aria-hidden="true" className="icono-ui icono-broadcast"></i> Ver Estado del Pedido
           </button>
           <button className="cl-btn-o" onClick={() => irA("pedidos")}>
-            <i className="icono-ui icono-clock-history"></i> Mis Pedidos
+            <i aria-hidden="true" className="icono-ui icono-clock-history"></i> Mis Pedidos
           </button>
         </div>
       </div>
@@ -1392,8 +1415,8 @@ function Tracker({ pasos, activo }) {
       {pasos.map((p, i) => {
         const clase = i < activo ? "completado" : i === activo ? "activo" : "";
         const contenido =
-          i < activo ? <i className="icono-ui icono-check"></i>
-          : i === activo && p.icono ? <i className={`icono-ui ${p.icono}`}></i>
+          i < activo ? <i aria-hidden="true" className="icono-ui icono-check"></i>
+          : i === activo && p.icono ? <i aria-hidden="true" className={`icono-ui ${p.icono}`}></i>
           : i + 1;
         return (
           <div key={p.label} className={`cl-tracker-step ${clase}`}>
@@ -1406,15 +1429,26 @@ function Tracker({ pasos, activo }) {
   );
 }
 
-function MisPedidos({ busqueda, irA, toast, onEvaluar }) {
+function MisPedidos({ busqueda, irA, toast, onEvaluar, pedidos, onVer }) {
   const [pagina, setPagina] = useState(1);
+  const termino = busqueda.toLowerCase().trim();
+  const registrados = pedidos.filter((p) =>
+    [p.id, p.nombre, p.material].some((v) => v.toLowerCase().includes(termino)),
+  );
 
-  const filas = useMemo(() => {
-    const term = busqueda.toLowerCase().trim();
-    return HISTORIAL_PEDIDOS.filter(
-      (p) => !term || Object.values(p).join(" ").toLowerCase().includes(term),
-    );
-  }, [busqueda]);
+  const soloEjemplos = pedidos.length === 0;
+  const filas = soloEjemplos
+    ? HISTORIAL_PEDIDOS.filter((p) => !termino || Object.values(p).join(" ").toLowerCase().includes(termino))
+    : registrados.map((p) => ({
+        ...p, guardado: p, producto: p.nombre,
+        fecha: new Date(p.fecha).toLocaleDateString("es-CO"),
+        precio: fmtCOP(p.total), estado: estadoPedido(p).clase, etiqueta: estadoPedido(p).label,
+      }));
+  const porPagina = 8;
+  const totalPaginas = Math.max(1, Math.ceil(filas.length / porPagina));
+  const paginaActual = Math.min(pagina, totalPaginas);
+  const desde = (paginaActual - 1) * porPagina;
+  const visibles = filas.slice(desde, desde + porPagina);
 
   return (
     <section id="sec-pedidos">
@@ -1423,19 +1457,27 @@ function MisPedidos({ busqueda, irA, toast, onEvaluar }) {
           <h1 className="cl-sec-titulo">Mis Pedidos</h1>
         </div>
         <button className="cl-btn-p" onClick={() => irA("realizar")}>
-          <i className="icono-ui icono-plus-lg"></i> Nuevo Pedido
+          <i aria-hidden="true" className="icono-ui icono-plus-lg"></i> Nuevo Pedido
         </button>
       </div>
 
       <h2 style={{ fontSize: 14, fontWeight: 700, color: "#374151", marginBottom: 12 }}>Pedidos Activos</h2>
 
       <div className="cl-grid-2" style={{ marginBottom: 24 }}>
-        {PEDIDOS_ACTIVOS.map((p) => (
+        {registrados.filter((p) => p.id === pedidos.find((pedido) => !pedidoCerrado(pedido))?.id).map((p) => (
+          <div key={p.id} className="cl-pedido-activo-card">
+            <div className="cl-pedido-activo-nombre">{p.nombre}</div>
+            <p>{p.id} | {p.material} | {fmtCOP(p.total)}</p>
+            <span className={"cl-badge " + estadoPedido(p).clase}>{estadoPedido(p).label}</span>{" "}
+            <button className="cl-btn-o" onClick={() => onVer(p)}>Ver detalles</button>
+          </div>
+        ))}
+        {pedidos.length === 0 && PEDIDOS_ACTIVOS.map((p) => (
           <div key={p.id} className="cl-pedido-activo-card">
             <div className="cl-pedido-activo-header">
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <div className="cl-pedido-activo-ico">
-                  <i className={`icono-ui ${p.icono}`}></i>
+                  <i aria-hidden="true" className={`icono-ui ${p.icono}`}></i>
                 </div>
                 <div>
                   <div className="cl-pedido-activo-nombre">{p.nombre}</div>
@@ -1461,10 +1503,11 @@ function MisPedidos({ busqueda, irA, toast, onEvaluar }) {
 
       <div className="cl-card">
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-          <div className="cl-card-titulo">Historial de Pedidos</div>
+          <h2 className="cl-card-titulo" id="titulo-historial">Historial de pedidos</h2>
         </div>
 
-        <table className="cl-tabla">
+        {soloEjemplos && <p className="cl-card-sub">Aún no tienes pedidos guardados. Estas filas son ejemplos.</p>}
+        <table className="cl-tabla" aria-labelledby="titulo-historial">
           <thead>
             <tr>
               <th>Pedido ID</th>
@@ -1477,7 +1520,8 @@ function MisPedidos({ busqueda, irA, toast, onEvaluar }) {
             </tr>
           </thead>
           <tbody>
-            {filas.map((p) => (
+            {visibles.length === 0 && <tr><td colSpan={7}>No se encontraron pedidos.</td></tr>}
+            {visibles.map((p) => (
               <tr key={p.id}>
                 <td className="fw-700">{p.id}</td>
                 <td>{p.fecha}</td>
@@ -1486,13 +1530,17 @@ function MisPedidos({ busqueda, irA, toast, onEvaluar }) {
                 <td className="fw-700">{p.precio}</td>
                 <td><span className={`cl-badge ${p.estado}`}>{p.etiqueta}</span></td>
                 <td>
-                  {p.estado === "entregado" ? (
+                  {p.guardado ? (
+                    <button type="button" className="cl-tabla-accion" onClick={() => onVer(p.guardado)}>
+                      Ver detalles
+                    </button>
+                  ) : p.estado === "entregado" ? (
                     <button className="cl-tabla-accion" onClick={() => onEvaluar(p.producto, p.id)}>
-                      <i className="icono-ui icono-star"></i> Evaluar
+                      <i aria-hidden="true" className="icono-ui icono-star"></i> Evaluar
                     </button>
                   ) : (
                     <button className="cl-tabla-accion" onClick={() => toast("Reintentando pedido...", "info")}>
-                      <i className="icono-ui icono-arrow-clockwise"></i> Reintentar
+                      <i aria-hidden="true" className="icono-ui icono-arrow-clockwise"></i> Reintentar
                     </button>
                   )}
                 </td>
@@ -1502,20 +1550,16 @@ function MisPedidos({ busqueda, irA, toast, onEvaluar }) {
         </table>
 
         <div className="cl-tabla-footer">
-          <span>Mostrando 1–{filas.length} de 24 pedidos</span>
-          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <button className="cl-btn-pag">‹</button>
-            {[1, 2].map((n) => (
-              <button
-                key={n}
-                className={`cl-btn-pag ${pagina === n ? "activo" : ""}`}
-                onClick={() => setPagina(n)}
-              >
-                {n}
-              </button>
-            ))}
-            <button className="cl-btn-pag">›</button>
-          </div>
+          <span>{filas.length ? `Mostrando ${desde + 1} a ${desde + visibles.length} de ${filas.length}` : "0 pedidos"}</span>
+          {totalPaginas > 1 && (
+            <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <button type="button" className="cl-btn-pag" disabled={paginaActual <= 1}
+                aria-label="Página anterior" onClick={() => setPagina(paginaActual - 1)}>&lt;</button>
+              <span>Página {paginaActual} de {totalPaginas}</span>
+              <button type="button" className="cl-btn-pag" disabled={paginaActual >= totalPaginas}
+                aria-label="Página siguiente" onClick={() => setPagina(paginaActual + 1)}>&gt;</button>
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -1543,6 +1587,69 @@ const etiquetaMini = {
   fontSize: 10, fontWeight: 700, textTransform: "uppercase",
   letterSpacing: 1, color: "#9ca3af", marginBottom: 4,
 };
+
+function DetalleGuardado({ pedido, irA, onAvanzar, onCancelar }) {
+  const { envio, pago } = pedido;
+  const [confirmarCancelacion, setConfirmarCancelacion] = useState(false);
+  const actual = indiceEtapa(pedido);
+  const etapa = estadoPedido(pedido);
+  const cancelado = pedido.estado === "cancelado";
+  const siguiente = pedidoCerrado(pedido) ? null : ETAPAS_PEDIDO[actual + 1];
+  return (
+    <section id="sec-estado">
+      <div className="cl-sec-header">
+        <div>
+          <h1 className="cl-sec-titulo">{pedido.nombre}</h1>
+          <p className="cl-sec-sub">{pedido.id} | {new Date(pedido.fecha).toLocaleDateString("es-CO")}</p>
+        </div>
+        <span className={"cl-badge " + etapa.clase}>{etapa.label}</span>
+      </div>
+      <div className="cl-card" style={{ marginBottom: 16 }}>
+        <div className="cl-card-titulo">Seguimiento del pedido</div>
+        {cancelado ? (
+          <p className="alert alert-danger mb-0">El cliente canceló este pedido. Ya no continuará a otra etapa.</p>
+        ) : <Tracker pasos={ETAPAS_PEDIDO} activo={actual} />}
+        {siguiente && (
+          <>
+            <p className="cl-card-sub">Simulación local. El pedido solo avanza si pruebas la siguiente etapa.</p>
+            <button type="button" className="cl-btn-o" onClick={() => onAvanzar(pedido.id)}>
+              Simular avance: {siguiente.label}
+            </button>
+            {!confirmarCancelacion ? (
+              <button type="button" className="btn btn-outline-danger ms-2" onClick={() => setConfirmarCancelacion(true)}>
+                Cancelar pedido
+              </button>
+            ) : (
+              <div className="alert alert-danger mt-3 mb-0" role="group" aria-label="Confirmar cancelación">
+                <p>¿Quieres cancelar este pedido? Seguirá en el historial, pero no podrá avanzar.</p>
+                <button type="button" className="btn btn-danger" onClick={() => onCancelar(pedido.id)}>Confirmar cancelación</button>
+                <button type="button" className="btn btn-outline-secondary ms-2" onClick={() => setConfirmarCancelacion(false)}>Conservar pedido</button>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+      <div className="cl-grid-2">
+        <div className="cl-card">
+          <div className="cl-card-titulo">Datos del proyecto</div>
+          <p>{pedido.material} | {pedido.color} | {pedido.cantidad} unidad(es)</p>
+          <p>Densidad: {pedido.densidad}%</p>
+          {pedido.notas && <p>Notas: {pedido.notas}</p>}
+          {pedido.archivo && <p>Archivo de referencia: {pedido.archivo}</p>}
+          <strong>Total: {fmtCOP(pedido.total)}</strong>
+        </div>
+        <div className="cl-card">
+          <div className="cl-card-titulo">Envío y método de pago</div>
+          <p>{envio.nombre} | {envio.email}</p>
+          <p>{[envio.direccion, envio.ciudad, envio.codigo].filter(Boolean).join(", ")}</p>
+          <p>{[pago.metodo, pago.banco, pago.tipoCuenta].filter(Boolean).join(" | ")}</p>
+          <p>Pedido local de prueba. No se ha realizado ningún cobro.</p>
+        </div>
+      </div>
+      <button className="cl-btn-o" style={{ marginTop: 16 }} onClick={() => irA("pedidos")}>Volver a Mis Pedidos</button>
+    </section>
+  );
+}
 
 function EstadoPedido({ perfil, irA, toast }) {
   return (
@@ -1574,7 +1681,7 @@ function EstadoPedido({ perfil, irA, toast }) {
               {FLUJO.map((f) => (
                 <div key={f.nombre} className={`cl-flujo-step ${f.estado}`}>
                   <div className="cl-flujo-circulo">
-                    <i className={`icono-ui ${f.icono}`}></i>
+                    <i aria-hidden="true" className={`icono-ui ${f.icono}`}></i>
                   </div>
                   <div className="cl-flujo-nombre">{f.nombre}</div>
                   <div className="cl-flujo-hora">{f.hora}</div>
@@ -1597,7 +1704,7 @@ function EstadoPedido({ perfil, irA, toast }) {
           <div className="cl-grid-2" style={{ gap: 12 }}>
             <div className="cl-detalle-card">
               <div className="cl-detalle-titulo">
-                <i className="icono-ui icono-geo-alt text-morado"></i> Destino de Envío
+                <i aria-hidden="true" className="icono-ui icono-geo-alt text-morado"></i> Destino de Envío
               </div>
               <div className="cl-detalle-fila">
                 <strong>{perfil.nombre}</strong>
@@ -1609,26 +1716,15 @@ function EstadoPedido({ perfil, irA, toast }) {
             </div>
             <div className="cl-detalle-card">
               <div className="cl-detalle-titulo">
-                <i className="icono-ui icono-credit-card text-morado"></i> Método de Pago
+                <i aria-hidden="true" className="icono-ui icono-bank text-morado"></i> Método de Pago
               </div>
               <div className="cl-detalle-fila">
-                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                  <div
-                    style={{
-                      background: "#1a1f71", color: "white", borderRadius: 4,
-                      padding: "2px 7px", fontSize: 11, fontWeight: 800,
-                    }}
-                  >
-                    VISA
-                  </div>
-                  Tarjeta Crédito **** 4242
-                </div>
-                Pagado el 12/10/2024
+                Método no registrado (pedido de ejemplo)
               </div>
             </div>
             <div className="cl-detalle-card">
               <div className="cl-detalle-titulo">
-                <i className="icono-ui icono-headset text-morado"></i> ¿Necesitas ayuda?
+                <i aria-hidden="true" className="icono-ui icono-headset text-morado"></i> ¿Necesitas ayuda?
               </div>
               <div className="cl-detalle-fila">
                 Contacta con soporte técnico
@@ -1639,11 +1735,11 @@ function EstadoPedido({ perfil, irA, toast }) {
             <div className="cl-entrega-card">
               <div>
                 <div className="cl-entrega-label">
-                  <i className="icono-ui icono-calendar3"></i> Entrega Estimada
+                  <i aria-hidden="true" className="icono-ui icono-calendar3"></i> Entrega Estimada
                 </div>
                 <div className="cl-entrega-fecha">18 Oct, 2024</div>
               </div>
-              <i className="icono-ui icono-clock" style={{ fontSize: 28, opacity: 0.6 }}></i>
+              <i aria-hidden="true" className="icono-ui icono-clock" style={{ fontSize: 28, opacity: 0.6 }}></i>
             </div>
           </div>
         </div>
@@ -1659,7 +1755,7 @@ function EstadoPedido({ perfil, irA, toast }) {
                 position: "relative", overflow: "hidden",
               }}
             >
-              <i className="icono-ui icono-robot"></i>
+              <i aria-hidden="true" className="icono-ui icono-robot"></i>
               <button
                 onClick={() => toast("Abriendo vista ampliada...", "info")}
                 style={{
@@ -1668,7 +1764,7 @@ function EstadoPedido({ perfil, irA, toast }) {
                   cursor: "pointer", fontSize: 14,
                 }}
               >
-                <i className="icono-ui icono-zoom-in"></i>
+                <i aria-hidden="true" className="icono-ui icono-zoom-in"></i>
               </button>
             </div>
 
@@ -1678,7 +1774,7 @@ function EstadoPedido({ perfil, irA, toast }) {
                 <div style={{ fontSize: 12, color: "#9ca3af", marginTop: 3 }}>Referencia: ENG-2024-X1</div>
               </div>
               <div style={{ textAlign: "right" }}>
-                <div style={{ fontSize: 20, fontWeight: 900, color: "#5b21b6" }}>$50.000</div>
+                <div style={{ fontSize: 20, fontWeight: 900, color: "#5b21b6" }}>$45.000</div>
                 <div style={{ fontSize: 10.5, color: "#9ca3af" }}>IVA Incluido</div>
               </div>
             </div>
@@ -1707,7 +1803,7 @@ function EstadoPedido({ perfil, irA, toast }) {
 ═══════════════════════════════════════════════ */
 
 function Configuracion({ perfil, avatarUrl, onGuardar, onAvatar, onCerrarSesion, toast }) {
-  const [draft, setDraft] = useState({ nombre: perfil.nombre, email: perfil.email, telefono: "", empresa: "" });
+  const [draft, setDraft] = useState({ ...perfil });
   const [toggles, setToggles] = useState(TOGGLES_INICIALES);
   const avatarInput = useRef(null);
 
@@ -1731,7 +1827,7 @@ function Configuracion({ perfil, avatarUrl, onGuardar, onAvatar, onCerrarSesion,
             <div className="cl-avatar-big" id="avatarBig">
               {avatarUrl ? <img src={avatarUrl} alt="" /> : iniciales(perfil.nombre)}
               <div className="cl-avatar-overlay" onClick={() => avatarInput.current?.click()}>
-                <i className="icono-ui icono-camera"></i>
+                <i aria-hidden="true" className="icono-ui icono-camera"></i>
               </div>
             </div>
             <input
@@ -1745,7 +1841,7 @@ function Configuracion({ perfil, avatarUrl, onGuardar, onAvatar, onCerrarSesion,
               <div className="cl-perfil-big-nombre">{perfil.nombre}</div>
               <div className="cl-perfil-big-email">{perfil.email}</div>
               <div className="cl-perfil-big-badge">
-                <i className="icono-ui icono-star-fill"></i> Cliente Premium
+                <i aria-hidden="true" className="icono-ui icono-star-fill"></i> Cliente Premium
               </div>
             </div>
           </div>
@@ -1771,7 +1867,7 @@ function Configuracion({ perfil, avatarUrl, onGuardar, onAvatar, onCerrarSesion,
               value={draft.empresa} onChange={setD("empresa")} />
           </div>
           <button className="cl-btn-p" onClick={() => onGuardar(draft)}>
-            <i className="icono-ui icono-floppy"></i> Guardar Cambios
+            <i aria-hidden="true" className="icono-ui icono-floppy"></i> Guardar Cambios
           </button>
         </div>
 
@@ -1793,9 +1889,9 @@ function Configuracion({ perfil, avatarUrl, onGuardar, onAvatar, onCerrarSesion,
             </div>
             <button
               className="cl-btn-o"
-              onClick={() => toast("Contraseña actualizada correctamente", "success")}
+              onClick={() => toast("El cambio de contraseña está pendiente de conectar al servicio de autenticación", "info")}
             >
-              <i className="icono-ui icono-shield-lock"></i> Cambiar Contraseña
+              <i aria-hidden="true" className="icono-ui icono-shield-lock"></i> Cambiar Contraseña
             </button>
           </div>
 
@@ -1823,7 +1919,7 @@ function Configuracion({ perfil, avatarUrl, onGuardar, onAvatar, onCerrarSesion,
             style={{ color: "#ef4444", borderColor: "#ef4444", justifyContent: "center" }}
             onClick={onCerrarSesion}
           >
-            <i className="icono-ui icono-box-arrow-left"></i> Cerrar Sesión
+            <i aria-hidden="true" className="icono-ui icono-box-arrow-left"></i> Cerrar Sesión
           </button>
         </div>
       </div>
@@ -1877,7 +1973,7 @@ function ModalEvaluacion({ producto, id, onCerrar, toast }) {
     >
       <div className="cl-modal-box">
         <button className="cl-modal-close" onClick={onCerrar}>
-          <i className="icono-ui icono-x"></i>
+          <i aria-hidden="true" className="icono-ui icono-x"></i>
         </button>
 
         <div className="cl-breadcrumb" style={{ marginBottom: 14 }}>
@@ -1906,7 +2002,7 @@ function ModalEvaluacion({ producto, id, onCerrar, toast }) {
               fontSize: 22, color: "#7c3aed", flexShrink: 0,
             }}
           >
-            <i className="icono-ui icono-box"></i>
+            <i aria-hidden="true" className="icono-ui icono-box"></i>
           </div>
           <div>
             <div style={{ fontSize: 14, fontWeight: 700 }}>{producto}</div>
@@ -1947,7 +2043,7 @@ function ModalEvaluacion({ producto, id, onCerrar, toast }) {
           style={{ width: "100%", justifyContent: "center", padding: 13 }}
           onClick={enviar}
         >
-          <i className="icono-ui icono-send"></i> Enviar Evaluación
+          <i aria-hidden="true" className="icono-ui icono-send"></i> Enviar Evaluación
         </button>
         <p style={{ fontSize: 11, color: "#9ca3af", textAlign: "center", marginTop: 10 }}>
           Al enviar, confirmas que esta es una opinión genuina basada en tu pedido.
@@ -1956,15 +2052,15 @@ function ModalEvaluacion({ producto, id, onCerrar, toast }) {
         <div className="cl-por-que-card" style={{ marginTop: 16 }}>
           <div className="cl-card-titulo" style={{ marginBottom: 12 }}>¿Por qué evaluarnos?</div>
           <div className="cl-por-que-item">
-            <i className="icono-ui icono-check-circle-fill"></i>
+            <i aria-hidden="true" className="icono-ui icono-check-circle-fill"></i>
             Optimizamos la calibración de nuestras impresoras según tu feedback.
           </div>
           <div className="cl-por-que-item">
-            <i className="icono-ui icono-check-circle-fill"></i>
+            <i aria-hidden="true" className="icono-ui icono-check-circle-fill"></i>
             Ajustamos las rutas de logística para reducir los tiempos de entrega.
           </div>
           <div className="cl-por-que-item">
-            <i className="icono-ui icono-check-circle-fill"></i>
+            <i aria-hidden="true" className="icono-ui icono-check-circle-fill"></i>
             Recibe un cupón del 5% de descuento en tu próximo pedido al completar esta encuesta.
           </div>
         </div>

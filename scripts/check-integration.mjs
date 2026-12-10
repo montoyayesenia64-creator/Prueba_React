@@ -19,18 +19,39 @@ function exactCase(file) {
 }
 let imports = 0;
 const files = walk(resolve('src'));
+const graph = new Map();
+const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
+const dependencies = new Set(Object.keys({ ...manifest.dependencies, ...manifest.devDependencies }));
 for (const file of files.filter(file => /\.(jsx?|css)$/.test(file))) {
   const source = readFileSync(file, 'utf8');
+  const edges = [];
   assert.doesNotMatch(source, /^(?:<{7}|>{7}|={7}$|\|{7})/m, `Conflicto en ${file}`);
   for (const match of source.matchAll(/(?:\bfrom\s*|\bimport\s*|\bimport\s*\()['"](\.[^'"]+)['"]/g)) {
     const target = resolve(dirname(file), match[1].split('?')[0]);
     const resolved = [target, target + '.js', target + '.jsx', resolve(target, 'index.js'), resolve(target, 'index.jsx')].find(existsSync);
     assert.ok(resolved, `Importación inexistente: ${file} -> ${match[1]}`);
     exactCase(resolved);
+    edges.push(resolved);
     imports++;
   }
+  for (const match of source.matchAll(/(?:\bfrom\s*|\bimport\s*|\bimport\s*\()['"]([^.'"/][^'"]*)['"]/g)) {
+    const dependency = match[1].startsWith('@') ? match[1].split('/').slice(0, 2).join('/') : match[1].split('/')[0];
+    assert.ok(dependencies.has(dependency), `Dependencia no declarada: ${file} -> ${dependency}`);
+  }
+  graph.set(file, edges);
 }
-const tracked = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+const complete = new Set();
+function visit(file, chain = []) {
+  assert.ok(!chain.includes(file), `Dependencia circular: ${[...chain, file].map(item => relative(project, item)).join(' -> ')}`);
+  if (complete.has(file)) return;
+  for (const target of graph.get(file) || []) visit(target, [...chain, file]);
+  complete.add(file);
+}
+for (const file of graph.keys()) visit(file);
+// Las copias de prueba en Linux pueden contener solo los archivos de aplicación.
+const tracked = process.argv.includes('--source-only')
+  ? files.map(file => relative(project, file).split(sep).join('/'))
+  : execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
 const byCase = new Map();
 for (const file of new Set(tracked)) {
   const previous = byCase.get(file.toLowerCase());
@@ -42,4 +63,4 @@ const source = files.filter(file => /\.jsx?$/.test(file)).map(file => readFileSy
 assert.equal((source.match(/<BrowserRouter(?:\s|>)/g) || []).length, 1, 'Debe existir un solo BrowserRouter');
 assert.equal((source.match(/createRoot\(/g) || []).length, 1, 'Debe existir un solo punto de montaje');
 assert.doesNotMatch(source, /<HashRouter(?:\s|>)/, 'No deben existir routers de módulo');
-console.log(`PASS: ${imports} importaciones relativas con nombres exactos, sin colisiones ni conflictos; un router y una entrada`);
+console.log(`PASS: ${imports} importaciones con nombres exactos; dependencias declaradas, sin ciclos, colisiones ni conflictos; un router y una entrada`);

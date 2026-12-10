@@ -281,6 +281,11 @@ try {
       }
       await mobile(); for (const id of ['dashboard','catalogo','pedidos','config']) { await click(`#nav-${id}`); await pageHealth(`client-${id}-mobile`); } await screenshot('client-mobile'); await desktop();
       await navigate('/admin','.cl-sidebar'); assert.ok((await evaluate('location.pathname')).startsWith('/cliente'));
+      if (stage !== 'master') {
+        await navigate('/#/cliente','.cl-sidebar'); assert.equal(await evaluate('location.pathname'),'/cliente');
+        await navigate('/cliente/inexistente','.not-found'); assert.ok(await evaluate(`document.querySelector('h1').textContent.includes('no encontrada')`));
+        await navigate('/cliente','.cl-sidebar');
+      }
       await logout('cliente'); assert.equal((await stored('carritoPrintSmart')).length,1);
       if (stage !== 'master') assert.equal((await stored('ps3d_cliente_v1:cliente@printsmart3d.com:pedidos'))[0].estado,'cancelado');
     });
@@ -323,6 +328,8 @@ try {
       for (const path of ['','impresiones','pedidos','materiales','configuracion','calculos']) { await navigate('/operario/'+path,'.operario-layout'); await pageHealth(`operator-${path || 'inicio'}-mobile`); }
       await screenshot('operator-mobile'); await desktop();
       await navigate('/admin','.operario-layout'); assert.ok((await evaluate('location.pathname')).startsWith('/operario'));
+      await navigate('/#/operario','.operario-layout'); assert.equal(await evaluate('location.pathname'),'/operario');
+      await navigate('/operario/inexistente','.not-found'); await navigate('/operario','.operario-layout');
       await logout('operario'); assert.equal((await stored('carritoPrintSmart')).length,1);
       assert.equal(await evaluate(`localStorage.getItem('printsmart_nombre_operario')`),`Operario QA ${stage}`);
       result.limitations.push('Las impresiones, pedidos de ejemplo y solicitudes de reposición del operario conservan el estado local en memoria de su implementación original; no se comprueba envío al backend.');
@@ -330,6 +337,7 @@ try {
   }
   await check('Página pública móvil, 404 y ausencia de errores', async () => {
     await mobile(); await navigate('/','.public-scope'); await pageHealth('public-mobile'); await screenshot('public-mobile');
+    await navigate('/#%','.public-scope'); await pageHealth('public-malformed-hash');
     await navigate('/ruta-qa-inexistente','.not-found'); assert.ok((await evaluate('document.querySelector("h1").textContent')).includes('no encontrada'));
     await pageHealth('404-mobile'); await screenshot('404'); await desktop();
     await pause(400);

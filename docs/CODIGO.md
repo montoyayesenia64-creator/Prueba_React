@@ -5,10 +5,10 @@ Esta guía complementa los comentarios escritos dentro de los archivos. Los bloq
 ## Por dónde empezar
 
 1. [index.html](../index.html) declara el contenedor `root` y carga el módulo de entrada.
-2. [main.jsx](../src/main.jsx) importa los estilos locales y monta React. [native.css](../src/styles/native.css) define la base de controles y utilidades; [Icon.jsx](../src/components/Icon.jsx) contiene los iconos SVG sin fuentes externas.
-3. [App.jsx](../src/App.jsx) configura las rutas con `HashRouter` y el estado con `AppProvider`.
-4. [Administrador.jsx](../src/Pages/Administrador/Administrador.jsx) organiza menú, barra superior, páginas y diálogos.
-5. Cada archivo de `Pages` recibe la búsqueda de su sección y utiliza `useAppData()` para consultar o modificar los registros compartidos.
+2. [main.jsx](../src/main.jsx) realiza el único montaje de React con `StrictMode`. [native.css](../src/styles/native.css) define controles administrativos locales; [Icon.jsx](../src/components/Icon.jsx) contiene sus iconos SVG.
+3. [App.jsx](../src/App.jsx) configura un único `BrowserRouter`, los layouts por rol, las rutas anidadas y los alias. `AppProvider` se monta dentro del área administrativa.
+4. [Administrador.jsx](../src/pages/administrador/Administrador.jsx) organiza menú, barra superior, páginas y diálogos.
+5. Las páginas administrativas reciben la búsqueda de su sección por `Outlet` y usan `useAppData()`. Los directorios `src/pages`, `src/components` y `src/hooks` están en minúsculas; los demás roles conservan sus contratos propios.
 
 El recorrido de una modificación es: **formulario → validación → setter del contexto → nuevo estado → actualización de la pantalla y escritura en localStorage**.
 
@@ -18,13 +18,18 @@ El recorrido de una modificación es: **formulario → validación → setter de
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [index.html](../index.html)                                 | Documento inicial, metadatos, favicon y contenedor de React. Los comentarios explican la relación de `root` con `main.jsx`.                                              |
 | [src/main.jsx](../src/main.jsx)                             | Entrada de React, orden de estilos y uso de `StrictMode` en desarrollo.                                                                                                  |
-| [src/App.jsx](../src/App.jsx)                               | Envuelve el panel con rutas y proveedor. No implementa reglas de negocio.                                                                                                |
+| [src/App.jsx](../src/App.jsx)                               | Centraliza BrowserRouter, rutas, layouts, guard de rol, compatibilidad de enlaces y carrito público. Entrega contexto de navegación mediante Outlet. |
 | [AppContext.js](../src/context/AppContext.js)               | Declara el contexto y `useAppData()`. Los consumidores deben estar dentro de `AppProvider`.                                                                              |
 | [AppProvider.jsx](../src/context/AppProvider.jsx)           | Inicializa materiales, pedidos, usuarios, ajustes e historial. `notify` controla avisos; `logActivity` conserva 40 eventos y `money` formatea importes.                  |
-| [usePersistentState.js](../src/hooks/usePersistentState.js) | Lee JSON una vez al inicializar el estado y guarda cambios mediante un efecto. Los comentarios detallan la recuperación de datos y el evento de error de almacenamiento. |
+| [usePersistentState.js](../src/hooks/usePersistentState.js) | Inicializa desde almacenamiento y guarda por efecto. Si el JSON o su estructura son incompatibles, conserva el original, usa un valor en memoria y comunica el error. |
 | [initialData.js](../src/data/initialData.js)                | Documenta los campos, unidades y alcance de las semillas. También contiene la serie fija de informes.                                                                    |
+| [session.js](../src/utils/session.js) | Normaliza roles y sesiones existentes; resuelve el panel de cada rol y elimina solo las claves de acceso al cerrar sesión. |
+| [persistence.js](../src/utils/persistence.js) | Decodifica, verifica el tipo principal, comprueba el valor guardado antes de escribir y conserva contenidos incompatibles. |
+| [auth.js](../src/js/auth.js) | Adapta los nombres y funciones originales del portal cliente a la sesión común; no proporciona un cliente fijo ni crea una autenticación remota. |
 
-`localStorage` conserva registros al cerrar y abrir el navegador. El panel no usa `sessionStorage` para simular el acceso ni consulta el indicador antiguo `printsmart.signedout`. Los diálogos, filtros y borradores usan `useState` y no se guardan por sí mismos. La futura capa de login aportará `user` y `onLogout` a `Administrador`.
+`localStorage` conserva registros administrativos `printsmart.*.v1`, carrito `carritoPrintSmart` y sesión provisional `usuarioPrintSmart`. El adaptador admite `rolActual`, `clienteNombre`, `clienteEmail` de `sessionStorage`. También se conservan `ps3d_sidebar_oculto`, `printsmart_nombre_operario` y `solicitudes_reposicion`. El cierre de sesión no borra las claves de datos. Un guard frontend consulta estos datos, pero no implementa autorización de servidor.
+
+El login mantiene las cuatro cuentas provisionales originales de [Login.jsx](../src/pages/login/Login.jsx). El registro mantiene el comportamiento existente y no crea usuarios en un backend. `Administrador` recibe `user` y `onLogout` desde `App`; el indicador antiguo `printsmart.signedout` no controla el acceso. Los diálogos, filtros y borradores usan estado React y no persisten salvo que su módulo lo implemente expresamente.
 
 ## Componentes compartidos
 
@@ -43,14 +48,28 @@ Una **prop** es un dato o función que recibe un componente. Un **callback** per
 
 | Archivo                                                           | Funciones y reglas documentadas                                                                                                                                                                                                        |
 | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Administrador.jsx](../src/Pages/Administrador/Administrador.jsx) | `openSection`, `handleLogout`, búsquedas por sección, menú móvil y diálogos. Recibe `user` y `onLogout` para conectar el login; no simula una sesión ni renderiza una entrada de demostración. |
-| [Dashboard.jsx](../src/Pages/Dashboard.jsx)                       | Bases históricas de ejemplo, incorporación de pedidos completados, variación de stock en kg, escalado de periodos, búsqueda entre módulos y exportación PDF.                                                                           |
-| [Materials.jsx](../src/Pages/Materials.jsx)                       | `materialStatus` clasifica stock; `change` actualiza el borrador; `submit` valida y guarda; `edit` carga el formulario; `exportData` descarga las filas filtradas. Renombrar también actualiza pedidos asociados.                      |
-| [Orders.jsx](../src/Pages/Orders.jsx)                             | `nextStatus` describe el siguiente paso de la UI. `advance` valida material/stock y descuenta consumo al iniciar impresión. `csv` exporta el subconjunto visible. Se explica la conversión g→kg/L y el alcance local de la transición. |
-| [Calculator.jsx](../src/Pages/Calculator.jsx)                     | Densidades, cálculo de peso con relleno y referencia sin STL. `valid` controla las acciones; `readFile` analiza el archivo y descarta resultados de lecturas antiguas; `pdf` genera la cotización.                                     |
-| [Reports.jsx](../src/Pages/Reports.jsx)                           | Intersección de cliente, periodo y búsqueda. Los totales, barras, PDF y Excel comparten las filas filtradas; los demás indicadores conservan valores de ejemplo.                                                                       |
-| [Users.jsx](../src/Pages/Users.jsx)                               | Borrador inicial, búsqueda/pestañas, creación o edición, validación del nombre, normalización del correo, duplicados e interruptores de seguridad de demostración.                                                                     |
-| [Settings.jsx](../src/Pages/Settings.jsx)                         | `matches` filtra tarjetas; `saveCurrency` y `saveRegion` aplican borradores; `optimize` elimina cachés temporales propias y actualiza el medidor ilustrativo.                                                                          |
+| [Administrador.jsx](../src/pages/administrador/Administrador.jsx) | Layout con Outlet, `openSection`, `handleLogout`, búsquedas por sección, menú móvil y diálogos. Recibe usuario y callback de cierre ya conectados; conserva confirmación, espera y reintento. |
+| [Dashboard.jsx](../src/pages/Dashboard.jsx)                       | Bases históricas de ejemplo, incorporación de pedidos completados, variación de stock en kg, escalado de periodos, búsqueda entre módulos y exportación PDF.                                                                           |
+| [Materials.jsx](../src/pages/Materials.jsx)                       | `materialStatus` clasifica stock; `change` actualiza el borrador; `submit` valida y guarda; `edit` carga el formulario; `exportData` descarga las filas filtradas. Renombrar también actualiza pedidos asociados.                      |
+| [Orders.jsx](../src/pages/Orders.jsx)                             | `nextStatus` describe el siguiente paso de la UI. `advance` valida material/stock y descuenta consumo al iniciar impresión. `csv` exporta el subconjunto visible. Se explica la conversión g→kg/L y el alcance local de la transición. |
+| [Calculator.jsx](../src/pages/Calculator.jsx)                     | Densidades, cálculo de peso con relleno y referencia sin STL. `valid` controla las acciones; `readFile` analiza el archivo y descarta resultados de lecturas antiguas; `pdf` genera la cotización.                                     |
+| [Reports.jsx](../src/pages/Reports.jsx)                           | Intersección de cliente, periodo y búsqueda. Los totales, barras, PDF y Excel comparten las filas filtradas; los demás indicadores conservan valores de ejemplo.                                                                       |
+| [Users.jsx](../src/pages/Users.jsx)                               | Borrador inicial, búsqueda/pestañas, creación o edición, validación del nombre, normalización del correo, duplicados e interruptores de seguridad de demostración.                                                                     |
+| [Settings.jsx](../src/pages/Settings.jsx)                         | `matches` filtra tarjetas; `saveCurrency` y `saveRegion` aplican borradores; `optimize` elimina cachés temporales propias y actualiza el medidor ilustrativo.                                                                          |
+
+### Módulos público y de roles
+
+| Archivos | Responsabilidad |
+| --- | --- |
+| [Navbar.jsx](../src/components/navbar/Navbar.jsx), [Carrito.jsx](../src/components/carrito/Carrito.jsx), [Inicio.jsx](../src/pages/inicio/Inicio.jsx) | Navegación comercial por hash, catálogo, imágenes y carrito público. El layout público en App conserva cantidades, altas y bajas con `carritoPrintSmart`. |
+| [Login.jsx](../src/pages/login/Login.jsx), [Registro.jsx](../src/pages/registro/Registro.jsx) | Formularios y validaciones existentes. El login crea la sesión provisional sin guardar contraseña y navega según el rol normalizado. |
+| [Cliente.jsx](../src/pages/cliente/Cliente.jsx) y `src/pages/cliente/css/` | Seis secciones internas: dashboard, catálogo, realizar pedido, pedidos, estado y configuración; conserva formularios, carrito, archivos y recursos del portal. La navegación es estado React, sin otro router. |
+| [Layout.jsx](../src/components/tecnico/Layout.jsx), [Navbar.jsx](../src/components/tecnico/Navbar.jsx), [Sidebar.jsx](../src/components/tecnico/Sidebar.jsx) | Estructura técnica con Outlet y navegación propia, sin Navbar comercial. |
+| `src/pages/tecnico/` | Dashboard, gestión de impresoras, diagnósticos y mantenimientos en `/tecnico` y sus rutas anidadas. |
+| `src/pages/operario/` y `src/pages/iniciooperario/` | Layout con Outlet, sidebar plegable, notificaciones, perfil, indicadores y alertas de reposición. |
+| `src/pages/pedidos/`, `impresiones/`, `materiales/`, `configuracion/`, `calculos/` | Módulos del operario: filtros y detalles, flujo de impresiones, solicitudes de reposición, perfil y calculadoras de consumo/costos. Sus entidades se mantienen separadas de las del administrador. |
+
+El mapa central incluye `/`, `/login`, `/registro`, `/admin/*`, `/tecnico/*`, `/cliente` y `/operario/*`. Los alias administrativos y hashes antiguos se resuelven en App; una dirección inexistente muestra la vista común. El mapa completo está en [ARQUITECTURA.md](ARQUITECTURA.md).
 
 ### Cómo leer la validación en Users.jsx
 
@@ -84,10 +103,10 @@ Las utilidades de cálculo no acceden a React ni al almacenamiento. Las de expor
 | Archivo                                                           | Qué documenta                                                                                                                                                                                                                                                 |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [index.css](../src/index.css)                                     | Base global, tipografía, modelo de tamaño, contenedor React, herencia de fuente y foco visible.                                                                                                                                                               |
-| [App.css](../src/App.css)                                         | Archivo reservado del esqueleto original; no está importado actualmente por `App.jsx`.                                                                                                                                                                        |
-| [Administrador.css](../src/Pages/Administrador/Administrador.css) | Incluye comentarios por bloques: variables, layout, menú/logo, barra superior, botones, tarjetas, tablas, formularios, cada módulo, diálogos, avisos y accesibilidad. También explica las adaptaciones para escritorio, tableta, móvil y movimiento reducido. |
+| [App.css](../src/App.css)                                         | Hoja común de la aplicación, incluida desde App; conservarla sin imponer el diseño de un rol a los demás. |
+| [Administrador.css](../src/pages/administrador/Administrador.css) | Incluye comentarios por bloques: variables, layout, menú/logo, barra superior, botones, tarjetas, tablas, formularios, cada módulo, diálogos, avisos y accesibilidad. También explica las adaptaciones para escritorio, tableta, móvil y movimiento reducido. |
 
-Para cambiar un estilo, busca primero el nombre de su clase en JSX y luego su selector CSS. `src/styles/native.css` aporta la base local de controles y utilidades; esta hoja define los estilos de PrintSmart sin modificar `node_modules`.
+Para cambiar un estilo, busca primero su clase en JSX y después el selector CSS. `src/styles/native.css` y `src/styles/admin-base.css` aportan la base administrativa; `public-base.css` y `src/styles/tecnico/` contienen las bases correspondientes. Cliente y operario mantienen sus hojas de página. Los selectores quedan limitados por `.public-scope`, `.admin-scope`, `.tecnico-scope`, `.cliente-scope` y `.operario-scope`. Los recursos e iconos locales permanecen en `public/` y `src/assets/`; no se modifica `node_modules` para personalizar la interfaz.
 
 ## Configuración y archivos auxiliares
 
@@ -99,13 +118,21 @@ Para cambiar un estilo, busca primero el nombre de su clase en JSX y luego su se
 | [package-lock.json](../package-lock.json)                 | Resolución de versiones para instalaciones reproducibles con `npm ci`. Lo administra npm; no se añaden comentarios porque debe conservar su formato JSON.                              |
 | [.gitignore](../.gitignore)                               | Excluye dependencias, compilación, archivos de editor y artefactos de QA del control de versiones.                                                                                     |
 | [tests/business.test.js](../tests/business.test.js)       | Explica la cotización esperada, proporcionalidad de peso/capa, tetraedro de volumen conocido, codificación STL y protección CSV. Se ejecuta con `npm test`.                            |
-| [scripts/browser-smoke.mjs](../scripts/browser-smoke.mjs) | Documenta conexión CDP, correlación de mensajes, espera de UI, eventos de inputs controlados, capturas, almacenamiento y comprobación de descargas. Requiere perfil de prueba aislado. |
+| [tests/session.test.js](../tests/session.test.js) | Comprueba normalización de roles y contratos de sesión, datos inválidos y cierre que conserva registros de negocio. |
+| [tests/persistence.test.js](../tests/persistence.test.js) | Comprueba datos incompatibles y fallos de almacenamiento sin reemplazar el contenido recuperable. |
+| [tests/dependencies.test.js](../tests/dependencies.test.js) | Comprueba las dependencias, importaciones e iconos según los contratos del proyecto. |
+| [scripts/check-integration.mjs](../scripts/check-integration.mjs) | Comprueba imports relativos, casing exacto, colisiones, marcadores de conflicto, un BrowserRouter y un montaje. |
+| [scripts/integration-smoke.mjs](../scripts/integration-smoke.mjs) | Recorrido real CDP: etapas `technical`, `master`, `client`, `operator`, `final`; login existente, navegación, persistencia, recursos y responsive. Requiere servidor local y perfil exclusivo de QA. |
+| [scripts/browser-smoke.mjs](../scripts/browser-smoke.mjs) | Recorrido administrativo histórico con CDP, formularios, descargas y capturas; no sustituye la comprobación de todos los roles. |
 
-`public/` contiene recursos que Vite sirve por ruta: logo y favicon, entre otros. `src/assets/` conserva recursos del proyecto inicial. Las imágenes, fuentes y archivos generados de `dist/` no reciben comentarios dentro de sus datos; su uso se documenta en los componentes o en esta guía.
+`public/` contiene recursos servidos por ruta: logos, catálogo y favicon, entre otros. `src/assets/` conserva imágenes e iconos importados. Los artefactos de `dist/` y `.qa/` son resultados locales; no deben añadirse a commits.
+
+La secuencia de comprobación es `npm ci`, `npm run build`, `npm run lint`, `npm test` y `node scripts/check-integration.mjs`, seguida del recorrido de navegador correspondiente a la etapa. Ejemplo: `node scripts/integration-smoke.mjs --stage=final --base=http://127.0.0.1:5173 --debug=http://127.0.0.1:9222`. El script exige perfil de prueba separado y escribe evidencias en `.qa/integration-<etapa>/`; no debe ejecutarse contra el perfil personal. Esta guía describe cómo verificar; los resultados realmente ejecutados figuran en el informe de integración.
 
 ## Documentos de apoyo
 
 - [README.md](../README.md): instalación, ejecución, funciones, limitaciones y comandos.
 - [ARQUITECTURA.md](ARQUITECTURA.md): relaciones entre módulos, fórmulas y reglas de negocio.
 - [VERIFICACION.md](VERIFICACION.md): recorrido verificado y cómo repetir las pruebas.
+- [INTEGRATION_REPORT.md](../INTEGRATION_REPORT.md): auditoría de ramas, cambios, commits y resultados reales de la integración, con sus pendientes.
 - Este archivo: índice para localizar las explicaciones dentro del código.

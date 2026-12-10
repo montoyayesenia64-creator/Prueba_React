@@ -29,10 +29,14 @@ function NavegacionSecciones() {
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
   useEffect(() => {
-    if (pathname === '/' && /^#\/(dashboard|materiales|pedidos|calculos|reportes|usuarios|configuracion)(?:$|\?)/.test(hash)) {
+    if (pathname === '/' && /^#\/(admin|administrador|cliente|operario|tecnico)(?:\/|$|\?)/.test(hash)) {
+      navigate(hash.slice(1), { replace: true });
+    } else if (pathname === '/' && /^#\/(dashboard|materiales|pedidos|calculos|reportes|usuarios|configuracion)(?:$|\?)/.test(hash)) {
       navigate('/admin' + hash.slice(1), { replace: true });
     } else if (hash && !hash.startsWith('#/')) {
-      document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: 'smooth' });
+      let section = hash.slice(1);
+      try { section = decodeURIComponent(section); } catch { /* Un hash incompleto conserva su texto. */ }
+      document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
     } else { window.scrollTo(0, 0); }
   }, [pathname, hash, navigate]);
   return null;
@@ -277,7 +281,7 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Route>
     </Route>
-    <Route path="cliente/*" element={<RequireRole role="cliente"><div className="cliente-scope cliente-body"><Cliente /></div></RequireRole>} />
+    <Route path="cliente" element={<RequireRole role="cliente"><div className="cliente-scope cliente-body"><Cliente /></div></RequireRole>} />
     <Route path="operario/*" element={<RequireRole role="operario"><div className="operario-scope"><Operario /></div></RequireRole>} />
     <Route path="administrador/*" element={<LegacyAdmin />} />
     {['dashboard','materiales','pedidos','calculos','reportes','usuarios','configuracion'].map(path =>
