@@ -1337,6 +1337,7 @@
 :where(.admin-scope) .app-dialog {
   width: min(490px, calc(100vw - 30px));
   max-height: calc(100dvh - 50px);
+  margin: auto;
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 14px;

@@ -7,6 +7,10 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 
 import "./index.css";
+import "./styles/native.css";
+import "./styles/admin-base.css";
+import "./styles/public-base.css";
+import "./styles/tecnico/base.css";
 import App from "./App.jsx";
 
 // React administra el contenido del contenedor #root declarado en index.html.

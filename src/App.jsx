@@ -20,11 +20,9 @@ import Impresoras from './pages/tecnico/Impresoras';
 import Diagnosticos from './pages/tecnico/Diagnosticos';
 import Mantenimientos from './pages/tecnico/Mantenimientos';
 import { getSession, clearSession, rolePath } from './utils/session';
-import './styles/native.css';
-import './styles/admin-base.css';
-import './styles/public-base.css';
-import './styles/tecnico/base.css';
 import { usePersistentState } from './hooks/usePersistentState';
+import Cliente from './pages/cliente/Cliente';
+import Operario from './pages/operario/Operario';
 import './App.css';
 
 function NavegacionSecciones() {
@@ -248,7 +246,7 @@ function LegacyAdmin() {
   const location = useLocation();
   return <Navigate to={location.pathname.replace(/^\/administrador/, '/admin') + location.search + location.hash} replace />;
 }
-function NotFound() { return <main className="not-found"><h1>P?gina no encontrada</h1><p>La direcci?n solicitada no existe.</p><Link to="/">Volver al inicio</Link></main>; }
+function NotFound() { return <main className="not-found"><h1>Página no encontrada</h1><p>La dirección solicitada no existe.</p><Link to="/">Volver al inicio</Link></main>; }
 
 export default function App() {
   return <BrowserRouter><NavegacionSecciones /><Routes>
@@ -279,6 +277,8 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Route>
     </Route>
+    <Route path="cliente/*" element={<RequireRole role="cliente"><div className="cliente-scope cliente-body"><Cliente /></div></RequireRole>} />
+    <Route path="operario/*" element={<RequireRole role="operario"><div className="operario-scope"><Operario /></div></RequireRole>} />
     <Route path="administrador/*" element={<LegacyAdmin />} />
     {['dashboard','materiales','pedidos','calculos','reportes','usuarios','configuracion'].map(path =>
       <Route key={path} path={path} element={<Navigate to={'/admin/' + path} replace />} />)}

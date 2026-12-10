@@ -277,3 +277,11 @@ Merge técnico resuelto y validado antes de continuar. `npm ci`, `npm run build`
 Recorrido real `node scripts/integration-smoke.mjs --stage=technical`: PASS. Evidencia local excluida de Git: `.qa/integration-technical/result.json` y capturas. Se comprobaron catálogo/hash/carrusel y carrito (alta, cantidades, mínimo, persistencia, baja), login incorrecto, registro provisional, siete rutas admin en escritorio y móvil, material/pedido/modal/calculadora, aliases y logout; cuatro rutas técnicas en escritorio y móvil, alta de impresora, finalización de diagnóstico y mantenimiento programar/iniciar/cerrar. También guardas de navegación, 404 y conservación de datos al salir. Cero errores JavaScript/consola, solicitudes fallidas, imágenes rotas o desbordamientos en las rutas comprobadas.
 
 Los archivos de perfil `.qa` están excluidos tanto de Git como de ESLint; no son código del proyecto. El respaldo pasó `git fsck --full` sin objetos faltantes ni corruptos (solo árboles colgantes preexistentes).
+
+### Evidencia de etapa master
+
+`origin/master` se incorporó después de comparar sus dos bases comunes y sus versiones anteriores. Se conservaron el login/registro/carrito de Eilin, la arquitectura y contratos de Camilo y el técnico de Moises. Se conservaron los recursos iniciales que master eliminaba. Los módulos Cliente y Operario antiguos quedaron accesibles con la sesión común para validar esta etapa antes de actualizarlos desde sus ramas.
+
+No se instaló Bootstrap: los controles del portal ya tenían estilos propios; se sustituyeron exclusivamente sus iconos por SVG locales con licencia MIT de Jade. Sus imágenes se resolvieron con `import.meta.glob` para que también funcionen al compilar. Se retiró el acceso forzado de demostración y el cierre global de sessionStorage.
+
+Validaciones: npm ci, build, lint, 20 pruebas unitarias, nombres exactos de importaciones, git diff --check y recorrido --stage=master aprobados. La revisión visual descubrió un menú técnico móvil que tapaba el contenido y una precedencia incorrecta del CSS base administrativo: se corrigieron y se repitió el recorrido master con resultado PASS y capturas renovadas. El Operario antiguo mantiene limitaciones visuales que se revisarán con Yesenia actual. Evidencias: `.qa/integration-master/`.

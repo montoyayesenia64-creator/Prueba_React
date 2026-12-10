@@ -12,6 +12,7 @@ import { resolve } from 'node:path';
 // Argumentos opcionales: servidor de la aplicación y servidor CDP del navegador.
 const base = process.argv[2] || 'http://127.0.0.1:5173';
 const debug = process.argv[3] || 'http://127.0.0.1:9222';
+assert.ok(['localhost', '127.0.0.1'].includes(new URL(base).hostname), 'Usar únicamente el servidor local de QA');
 const output = resolve('.qa');
 await mkdir(resolve(output, 'downloads'), { recursive: true });
 // Elimina solo descargas conocidas de QA para no confundir archivos antiguos con nuevos.
@@ -54,19 +55,42 @@ const selectorClick = async selector => { await evaluate(`document.querySelector
 /** Usa el setter nativo y emite input/change para actualizar los campos controlados de React. */
 const input = async (selector, value) => { await evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) throw new Error('Campo no encontrado'); const proto = el.tagName === 'SELECT' ? HTMLSelectElement.prototype : HTMLInputElement.prototype; Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, ${JSON.stringify(String(value))}); el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); })()`); await pause(80); };
 /** Cambia de ruta y espera su título; screenshot y stored recogen evidencias de la pantalla. */
-const route = async (path, title) => { await evaluate(`location.hash = '#/${path}'`); await until(`document.querySelector('h1')?.textContent === ${JSON.stringify(title)}`, title); await pause(150); };
+const route = async (path, title) => { await cdp('Page.navigate', { url: `${base}/admin/${path}` }); await until(`document.querySelector('h1')?.textContent === ${JSON.stringify(title)}`, title); await pause(150); };
 const screenshot = async name => { const result = await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false }); await writeFile(resolve(output, `${name}.png`), Buffer.from(result.data, 'base64')); };
 const stored = key => evaluate(`JSON.parse(localStorage.getItem(${JSON.stringify(`printsmart.${key}.v1`)}))`);
+/** Comprueba el --user-data-dir exacto antes de modificar datos del navegador. */
+async function verifyIsolatedProfile() {
+  const expected = resolve('.qa', 'browser-profile').replaceAll('/', '\\').toLowerCase();
+  let commandLine;
+  try { commandLine = (await cdp('Browser.getBrowserCommandLine')).arguments.join(' '); }
+  catch {
+    await cdp('Page.navigate', { url: 'edge://version/' });
+    await until(`document.getElementById('command_line') || document.body.innerText.includes('--user-data-dir')`, 'Evidencia del perfil QA');
+    commandLine = await evaluate(`document.getElementById('command_line')?.textContent || document.body.innerText`);
+  }
+  const normalized = commandLine.replaceAll('/', '\\').toLowerCase();
+  assert.ok(normalized.includes(`--user-data-dir="${expected}"`) || normalized.includes(`--user-data-dir=${expected} `) || normalized.endsWith(`--user-data-dir=${expected}`), 'Perfil personal o desconocido: no se permite restablecer datos');
+}
+/** Accede por el formulario existente; no crea sesiones mediante inyección. */
+async function loginAdmin() {
+  await cdp('Page.navigate', { url: `${base}/login` });
+  await until(`document.querySelector('#correo')`, 'Login');
+  await input('#correo', 'administrador@printsmart3d.com');
+  await input('#contrasena', '12345'); // Usuario provisional ORIGINAL de Eilin.
+  await click('Iniciar sesión');
+  await until(`location.pathname === '/admin/dashboard' && document.querySelector('h1')?.textContent === 'Dashboard Ejecutivo'`, 'Dashboard autenticado');
+}
 // Recorrido: rutas → inventario → pedidos/stock → usuarios → cotización → ajustes → móvil.
 try {
   await cdp('Runtime.enable'); await cdp('Page.enable');
+  await verifyIsolatedProfile();
   await cdp('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: resolve(output, 'downloads') });
   await cdp('Emulation.setDeviceMetricsOverride', { width: 1348, height: 700, deviceScaleFactor: 1, mobile: false });
-  await cdp('Page.navigate', { url: base });
-  await until(`document.querySelector('h1')`, 'Carga inicial');
+  await cdp('Page.navigate', { url: `${base}/login` });
+  await until(`document.querySelector('#correo')`, 'Carga inicial');
   // Nunca borrar datos de un navegador personal: se exige un perfil de QA.
-  await evaluate(`Object.keys(localStorage).filter(key => key.startsWith('printsmart.')).forEach(key => localStorage.removeItem(key)); sessionStorage.removeItem('printsmart.signedout'); location.reload()`);
-  await until(`document.querySelector('h1')?.textContent === 'Dashboard Ejecutivo'`, 'Dashboard');
+  await evaluate(`Object.keys(localStorage).filter(key => key.startsWith('printsmart.')).forEach(key => localStorage.removeItem(key)); sessionStorage.removeItem('printsmart.signedout');`);
+  await loginAdmin();
   await pause(600);
   const pages = [['dashboard', 'Dashboard Ejecutivo'], ['materiales', 'Gestión Maestra de Materiales'], ['pedidos', 'Gestión de Pedidos'], ['calculos', 'Calculadora de Costos de Impresión'], ['reportes', 'Análisis de Desempeño'], ['usuarios', 'Gestión de Usuarios'], ['configuracion', 'Configuración General']];
   for (const [path, title] of pages) { await route(path, title); await screenshot(path); assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Overflow en ${path}`); }
@@ -154,15 +178,20 @@ try {
   assert.equal((await stored('settings')).optimized, true);
   await cdp('Page.reload'); await until(`document.querySelector('h1')`, 'Recarga');
   assert.ok((await stored('materials')).some(item => item.name === 'QA PLA Test'));
-  assert.equal(await evaluate('document.querySelector(".sidebar-link.logout").disabled'), true);
+  assert.equal(await evaluate('document.querySelector(".sidebar-link.logout").disabled'), false);
   // Regresión: un navegador con el indicador antiguo nunca debe quedar en la entrada demo.
-  await evaluate(`sessionStorage.setItem('printsmart.signedout', 'true'); location.hash = '#/dashboard'`);
-  await cdp('Page.reload');
+  await evaluate(`sessionStorage.setItem('printsmart.signedout', 'true')`);
+  await cdp('Page.navigate', { url: `${base}/#/dashboard` });
   await until(`document.querySelector('h1')?.textContent === 'Dashboard Ejecutivo'`, 'Acceso con indicador de sesión antiguo');
   assert.equal(await evaluate(`document.body.textContent.includes('Entrar a la demostración')`), false);
   await evaluate(`sessionStorage.removeItem('printsmart.signedout')`);
+  await click('Cerrar Sesión'); await click('Cerrar sesión');
+  await until(`location.pathname === '/login' && document.querySelector('#correo')`, 'Logout real hacia login');
+  assert.equal(await evaluate(`localStorage.getItem('usuarioPrintSmart')`), null);
+  assert.ok((await stored('materials')).some(item => item.name === 'QA PLA Test'));
+  await loginAdmin();
   await evaluate(`document.querySelector('[aria-label="Cerrar aviso"]')?.click()`);
-  console.log('PASS: filtros de reportes, Excel, mantenimiento, persistencia y entrada directa sin sesión simulada');
+  console.log('PASS: filtros de reportes, Excel, mantenimiento, persistencia, alias antiguo y logout/login por formulario');
 
   await cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   for (const [path, title] of pages) { await route(path, title); assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Overflow móvil: ${path}`); }

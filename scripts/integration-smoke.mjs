@@ -1,7 +1,7 @@
 /**
  * Recorrido real mediante CDP. Requiere Edge/Chrome con perfil EXCLUSIVO de QA:
  * --remote-debugging-port=9222 --user-data-dir=<repo>/.qa/browser-profile
- * node scripts/integration-smoke.mjs --stage=technical|client|operator|final
+ * node scripts/integration-smoke.mjs --stage=technical|master|client|operator|final
  * Opcionales: --base=http://127.0.0.1:5173 --debug=http://127.0.0.1:9222
  * Verifica el perfil antes de restablecer las claves de la aplicación de prueba.
  * Las sesiones se crean exclusivamente mediante el formulario de login existente.
@@ -12,7 +12,7 @@ import { resolve } from 'node:path';
 
 const option = (name, fallback) => process.argv.find(arg => arg.startsWith(`--${name}=`))?.slice(name.length + 3) || fallback;
 const stage = option('stage', 'technical');
-assert.ok(['technical', 'client', 'operator', 'final'].includes(stage), 'Etapa desconocida');
+assert.ok(['technical', 'master', 'client', 'operator', 'final'].includes(stage), 'Etapa desconocida');
 const base = option('base', 'http://127.0.0.1:5173').replace(/\/$/, '');
 const debug = option('debug', 'http://127.0.0.1:9222').replace(/\/$/, '');
 assert.ok(['127.0.0.1', 'localhost'].includes(new URL(base).hostname), 'Solo servidor local de QA');
@@ -105,6 +105,13 @@ async function pageHealth(label) {
   assert.ok(dimensions.document <= dimensions.viewport + 1, `${label}: desbordamiento horizontal ${JSON.stringify(dimensions)}`);
   assert.equal(await evaluate(`Boolean(document.querySelector('vite-error-overlay'))`), false, `${label}: error Vite`);
   assert.ok(await evaluate(`document.body.innerText.trim().length > 20`), `${label}: pantalla vacía`);
+  if (!label.startsWith('404')) assert.equal(await evaluate(`Boolean(document.querySelector('.not-found'))`), false, `${label}: se montó 404`);
+  if (await evaluate(`innerWidth < 600 && Boolean(document.querySelector('.layout-tecnico__main'))`)) {
+    await evaluate(`document.querySelector('.layout-tecnico__content').scrollIntoView({block:'start'})`);
+    await pause(120);
+    const titleOccluded = await evaluate(`(() => { const heading=document.querySelector('.layout-tecnico__content h1, .layout-tecnico__content h2'); if(!heading) return false; const rect=heading.getBoundingClientRect(); const x=Math.max(1,Math.min(innerWidth-1,rect.left+Math.min(rect.width/2,100))); const y=Math.max(1,Math.min(innerHeight-1,rect.top+rect.height/2)); return Boolean(document.elementFromPoint(x,y)?.closest('.sidebar-tecnico')); })()`);
+    assert.equal(titleOccluded,false,`${label}: sidebar tapa el título del contenido móvil`);
+  }
 }
 const desktop = () => cdp('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
 const mobile = () => cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
@@ -139,7 +146,7 @@ async function verifyIsolatedProfile() {
   result.profile = { verified: true, expected, verification: 'Browser.getBrowserCommandLine o edge://version, --user-data-dir exacto' };
 }
 const adminPages = [['dashboard', 'Dashboard Ejecutivo'], ['materiales', 'Gestión Maestra de Materiales'], ['pedidos', 'Gestión de Pedidos'], ['calculos', 'Calculadora de Costos de Impresión'], ['reportes', 'Análisis de Desempeño'], ['usuarios', 'Gestión de Usuarios'], ['configuracion', 'Configuración General']];
-const technicalPages = [['', '.dashboard-tecnico'], ['/impresoras', '.impresoras-contenedor'], ['/diagnosticos', '.diagnosticos-contenedor'], ['/mantenimientos', '.mantenimientos-contenedor']];
+const technicalPages = [['', '.dashboard-tecnico'], ['/impresoras', '.impresoras'], ['/diagnosticos', '.diagnosticos'], ['/mantenimientos', '.mantenimientos']];
 
 try {
   await cdp('Page.enable'); await cdp('Runtime.enable');
@@ -147,7 +154,7 @@ try {
   await desktop();
   await navigate('/', '.public-scope');
   // Solo después de verificar el perfil EXCLUSIVO y únicamente claves conocidas.
-  await evaluate(`Object.keys(localStorage).filter(key => key.startsWith('printsmart.') || key.startsWith('ps3d_') || ['carritoPrintSmart','usuarioPrintSmart','impresoras','diagnosticos','mantenimientos','pedidos','materiales','impresiones','nombreUsuario','nombreOperario','configuracionOperario'].includes(key)).forEach(key => localStorage.removeItem(key)); ['rolActual','clienteNombre','clienteEmail','printsmart.signedout'].forEach(key => sessionStorage.removeItem(key));`);
+  await evaluate(`Object.keys(localStorage).filter(key => key.startsWith('printsmart.') || key.startsWith('printsmart_') || key.startsWith('ps3d_') || ['carritoPrintSmart','usuarioPrintSmart','impresoras','diagnosticos','mantenimientos','pedidos','materiales','impresiones','nombreUsuario','nombreOperario','configuracionOperario'].includes(key)).forEach(key => localStorage.removeItem(key)); ['rolActual','clienteNombre','clienteEmail','printsmart.signedout'].forEach(key => sessionStorage.removeItem(key));`);
   await cdp('Network.enable'); collecting = true;
 
   await check('Página pública, catálogo y navegación hash', async () => {
@@ -214,7 +221,7 @@ try {
   await check('Técnico: cuatro rutas, impresora, diagnóstico y mantenimiento', async () => {
     await login('tecnico');
     // Selector real de cada contenedor evita depender del título del Navbar.
-    for (const [path] of technicalPages) { await navigate('/tecnico'+path,'.tecnico-scope'); await pageHealth(`technical${path || '/dashboard'}-desktop`); await screenshot(`technical${path || '/dashboard'}`); }
+    for (const [path,selector] of technicalPages) { await navigate('/tecnico'+path,selector); await pageHealth(`technical${path || '/dashboard'}-desktop`); await screenshot(`technical${path || '/dashboard'}`); }
     await navigate('/admin','.tecnico-scope'); assert.equal(await evaluate('location.pathname'),'/tecnico');
     await navigate('/tecnico/impresoras','.tecnico-scope'); await button('Registrar equipo');
     for (const [field,value] of [['codigo',`QA-${stage}`],['nombre',`Impresora QA ${stage}`],['modelo','Modelo QA'],['ubicacion','Laboratorio QA']]) await input(`.impresoras-modal [name="${field}"]`,value);
@@ -232,25 +239,93 @@ try {
     await button('Registrar cierre'); await input('[name="actividadesRealizadas"]','Limpieza y prueba de funcionamiento QA'); await input('[name="resultadoPrueba"]','Aprobada'); await click('.mantenimientos-modal button[type="submit"]');
     await until(`!document.querySelector('.mantenimientos-modal')`,'cierre guardado'); assert.equal((await stored('mantenimientos'))[0].estado,'Finalizado'); assert.equal((await stored('impresoras'))[0].estado,'Disponible');
     await navigate('/tecnico/impresoras','.tecnico-scope'); assert.ok(await evaluate(`document.body.innerText.includes(${JSON.stringify(`Impresora QA ${stage}`)})`));
-    await mobile(); for (const [path] of technicalPages) { await navigate('/tecnico'+path,'.tecnico-scope'); await pageHealth(`technical${path || '/dashboard'}-mobile`); } await screenshot('technical-mobile');
+    await mobile(); for (const [path,selector] of technicalPages) { await navigate('/tecnico'+path,selector); await pageHealth(`technical${path || '/dashboard'}-mobile`); } await screenshot('technical-mobile');
     await desktop(); await logout('tecnico'); assert.ok((await stored('impresoras')).some(item => item.id === printer.id));
   });
   if (stage !== 'technical') {
-    await check('Cliente: acceso, seis secciones y persistencia de perfil', async () => {
+    await check(stage === 'master' ? 'Cliente anterior: acceso y seis secciones' : 'Cliente: seis secciones, perfil, archivo, pedido, pago y cancelación persistentes', async () => {
       await login('cliente'); await until(`document.querySelector('.cl-sidebar')`,'portal cliente');
       for (const id of ['dashboard','catalogo','realizar','pedidos','estado','config']) { await click(`#nav-${id}`); await pageHealth(`client-${id}-desktop`); await screenshot(`client-${id}`); }
+      if (stage !== 'master') {
+      const clientKey = 'ps3d_cliente_v1:cliente@printsmart3d.com';
+      await input('#sec-config input[placeholder="Tu nombre completo"]',`Cliente QA ${stage}`);
+      await input('#sec-config input[type="tel"]','3001234567'); await button('Guardar Cambios');
+      assert.equal((await stored(clientKey+':perfil')).nombre,`Cliente QA ${stage}`);
+      await navigate('/cliente','.cl-sidebar'); await click('#nav-config');
+      assert.equal(await evaluate(`document.querySelector('#sec-config input[placeholder="Tu nombre completo"]').value`),`Cliente QA ${stage}`);
+      await click('#nav-catalogo'); await click('.cl-cat-btn');
+      await until(`document.querySelector('#paso1')`,'producto precargado');
+      assert.ok(await evaluate(`document.querySelector('#paso1 input[type="text"]').value.length > 0`));
+      await input('#paso1 input[type="text"]',`Pedido cliente QA ${stage}`);
+      const firstPrice = await evaluate(`document.querySelector('.cl-inversion-valor').textContent`);
+      await input('#paso1 input[type="number"]','2');
+      assert.notEqual(await evaluate(`document.querySelector('.cl-inversion-valor').textContent`),firstPrice);
+      const reference = resolve(output,'reference.stl');
+      await writeFile(reference,'solid qa\nfacet normal 0 0 0\nouter loop\nvertex 0 0 0\nvertex 1 0 0\nvertex 0 1 0\nendloop\nendfacet\nendsolid qa');
+      const documentNode = await cdp('DOM.getDocument');
+      const fileNode = await cdp('DOM.querySelector',{nodeId:documentNode.root.nodeId,selector:'#paso1 input[type=file]'});
+      await cdp('DOM.setFileInputFiles',{nodeId:fileNode.nodeId,files:[reference]});
+      await until(`document.querySelector('#uploadPreview')?.textContent.includes('reference.stl')`,'archivo de referencia real');
+      await click('#paso1 .btn-confirmar'); await until(`document.querySelector('#paso2')`,'paso envío');
+      await input('#envio-direccion','Calle QA 123'); await input('#envio-ciudad','Medellín');
+      await click('.cl-metodo-btn:nth-of-type(2)'); await button('Finalizar pedido');
+      await until(`document.querySelector('#paso3')`,'pedido confirmado');
+      const clientOrder = (await stored(clientKey+':pedidos'))[0];
+      assert.equal(clientOrder.nombre,`Pedido cliente QA ${stage}`); assert.equal(clientOrder.cantidad,2); assert.equal(clientOrder.archivo,'reference.stl'); assert.equal(clientOrder.pago.metodo,'Efectivo contra entrega'); assert.equal(clientOrder.envio.direccion,'Calle QA 123');
+      await click('#nav-pedidos'); await button('Ver detalles');
+      await until(`document.querySelector('#sec-estado')?.textContent.includes(${JSON.stringify(clientOrder.id)})`,'detalle pedido guardado');
+      await evaluate(`(() => { const b=[...document.querySelectorAll('#sec-estado button')].find(b=>b.textContent.includes('Simular avance:')); if(!b) throw new Error('Avance local ausente'); b.click(); })()`); await pause(130);
+      assert.notEqual((await stored(clientKey+':pedidos'))[0].estado,'recibido');
+      await button('Cancelar pedido'); await button('Confirmar cancelación'); assert.equal((await stored(clientKey+':pedidos'))[0].estado,'cancelado');
+      await navigate('/cliente','.cl-sidebar'); await click('#nav-pedidos'); assert.ok(await evaluate(`document.querySelector('#sec-pedidos')?.textContent.includes(${JSON.stringify(clientOrder.nombre)}) || document.querySelector('.cl-main')?.textContent.includes(${JSON.stringify(clientOrder.nombre)})`));
+      }
       await mobile(); for (const id of ['dashboard','catalogo','pedidos','config']) { await click(`#nav-${id}`); await pageHealth(`client-${id}-mobile`); } await screenshot('client-mobile'); await desktop();
       await navigate('/admin','.cl-sidebar'); assert.ok((await evaluate('location.pathname')).startsWith('/cliente'));
       await logout('cliente'); assert.equal((await stored('carritoPrintSmart')).length,1);
+      if (stage !== 'master') assert.equal((await stored('ps3d_cliente_v1:cliente@printsmart3d.com:pedidos'))[0].estado,'cancelado');
     });
   }
+  if (stage === 'master') {
+    await check('Operario anterior: dashboard, acceso por rol y logout', async () => {
+      await login('operario'); await until(`document.querySelector('.operario-layout')`,'dashboard operario anterior');
+      await pageHealth('operator-legacy-desktop'); await screenshot('operator-legacy-desktop');
+      await mobile(); await pageHealth('operator-legacy-mobile'); await screenshot('operator-legacy-mobile'); await desktop();
+      await logout('operario'); assert.equal((await stored('carritoPrintSmart')).length,1);
+    });
+    result.limitations.push('Etapa master: Cliente y Operario corresponden a versiones anteriores; los flujos nuevos se validan después de integrar Jade y Yesenia.');
+  }
   if (['operator','final'].includes(stage)) {
-    await check('Operario: acceso y navegación de módulos', async () => {
+    await check('Operario: seis módulos, reposición, impresión completa, cálculos y perfil', async () => {
       await login('operario'); await until(`document.querySelector('.operario-layout')`,'portal operario');
       await pageHealth('operator-desktop'); await screenshot('operator-desktop');
-      for (const path of ['inicio','impresiones','pedidos','materiales','configuracion','calculos']) { await navigate('/operario/'+path,'.operario-layout'); await pageHealth(`operator-${path}-desktop`); }
-      await mobile(); await navigate('/operario','.operario-layout'); await pageHealth('operator-mobile'); await screenshot('operator-mobile'); await desktop();
+      for (const path of ['','impresiones','pedidos','materiales','configuracion','calculos']) { await navigate('/operario/'+path,'.operario-layout'); await pageHealth(`operator-${path || 'inicio'}-desktop`); }
+      await navigate('/operario/configuracion','#nombre-operario'); await input('#nombre-operario',`Operario QA ${stage}`); await input('#telefono-operario','3001234567'); await click('.configuracion-contenedor button[type="submit"]');
+      assert.equal(await evaluate(`localStorage.getItem('printsmart_nombre_operario')`),`Operario QA ${stage}`);
+      await navigate('/operario','.operario-layout'); assert.ok(await evaluate(`document.querySelector('.operario-profile').textContent.includes(${JSON.stringify(`Operario QA ${stage}`)})`));
+      await navigate('/operario/materiales','.materiales-contenedor'); await input('[placeholder="Buscar material..."]','PETG'); assert.equal(await evaluate(`document.querySelector('.materiales-card .tabla-trabajos').tBodies[0].rows.length`),1);
+      await input('[placeholder="Buscar material..."]',''); await button('Solicitar reposición'); await input('#cantidad-reposicion','1000'); await button('Enviar solicitud');
+      await until(`!document.querySelector('.materiales-modal')`,'solicitud de reposición'); assert.ok(await evaluate(`document.querySelector('.materiales-contenedor').textContent.includes('Pendiente')`));
+      await navigate('/operario/pedidos','.pedidos-contenedor'); await click('.pedidos-btn-detalle'); await until(`document.querySelector('.pedidos-modal')`,'detalle pedido operario'); await click('.pedidos-btn-impresion'); await until(`document.querySelector('.impresiones-contenedor')`,'navegación pedido a impresión');
+      const openPrintJob = async () => {
+        await evaluate(`(() => { const row=[...document.querySelectorAll('.impresiones-contenedor tbody tr')].find(row=>row.textContent.includes('P002')); if(!row) throw new Error('Trabajo original P002 ausente'); row.querySelector('button').click(); })()`); await pause(130);
+      };
+      await openPrintJob(); await button('Confirmar preparación'); await openPrintJob(); await input('.impresiones-modal select','IMP003'); await button('Asignar impresora'); await openPrintJob(); await button('Iniciar impresión');
+      await openPrintJob(); await input('.impresiones-modal input[type="range"]','100'); await button('Actualizar progreso'); await openPrintJob(); await input('.impresiones-modal textarea','Resultado QA aprobado'); await button('Registrar resultado');
+      assert.ok(await evaluate(`[...document.querySelectorAll('.impresiones-contenedor tbody tr')].find(row=>row.textContent.includes('P002')).textContent.includes('Finalizado')`));
+      await openPrintJob(); assert.ok(await evaluate(`document.querySelector('.impresiones-modal').textContent.includes('Resultado QA aprobado')`)); await button('Cerrar');
+      await navigate('/operario/calculos','.calculo-material');
+      for (const [placeholder,value] of [['Ej. 50','50'],['Ej. 5','2'],['Ej. 80000','80000'],['Ej. 1000','1000']]) await input(`.calculo-material [placeholder="${placeholder}"]`,value);
+      await button('Calcular material'); assert.ok(await evaluate(`document.querySelector('.material-results').textContent.includes('100.00 g')`)); assert.ok(await evaluate(`document.querySelector('.material-results').textContent.includes('900.00 g')`));
+      await click('.calculos-tab:nth-of-type(2)');
+      for (const [field,value] of [['nombre','Trabajo QA'],['peso','100'],['precioKg','80000'],['tiempo','2'],['precioKwh','1000'],['manoObra','5000'],['otrosGastos','2000']]) await input(`.calculos-content [name="${field}"]`,value);
+      await button('Calcular precio'); assert.equal(await evaluate(`Number(document.querySelector('.precio-venta-final strong').textContent.replace(/\\D/g,''))`),19890);
+      await mobile();
+      for (const path of ['','impresiones','pedidos','materiales','configuracion','calculos']) { await navigate('/operario/'+path,'.operario-layout'); await pageHealth(`operator-${path || 'inicio'}-mobile`); }
+      await screenshot('operator-mobile'); await desktop();
+      await navigate('/admin','.operario-layout'); assert.ok((await evaluate('location.pathname')).startsWith('/operario'));
       await logout('operario'); assert.equal((await stored('carritoPrintSmart')).length,1);
+      assert.equal(await evaluate(`localStorage.getItem('printsmart_nombre_operario')`),`Operario QA ${stage}`);
+      result.limitations.push('Las impresiones, pedidos de ejemplo y solicitudes de reposición del operario conservan el estado local en memoria de su implementación original; no se comprueba envío al backend.');
     });
   }
   await check('Página pública móvil, 404 y ausencia de errores', async () => {
