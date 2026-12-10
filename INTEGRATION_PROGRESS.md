@@ -47,11 +47,26 @@ El sandbox de la herramienta no puede escribir en `.git`; los comandos `git add/
 - `npm run build`: OK (vite, ~2.7 s; aviso de chunk >500 kB, no es error).
 - lint/test: ver siguiente actualización.
 
+## Etapa 2 — Merge de Yesenia finalizado
+
+- Commit local `39700a1` en `integrado`: "merge(integration): integrar modulo operario de Yesenia ...". MERGE_HEAD ya no existe. Sin entradas `git ls-files -u`.
+- `git merge-base --is-ancestor origin/<rama> HEAD` = OK para las 6 ramas (Camilo, Eilin, Jade, Moises, Yesenia, master).
+- Presencia de módulos de Yesenia verificada archivo por archivo contra `origin/Yesenia` (rutas normalizadas a minúsculas `src/pages/...`, `src/hooks/...`): todos presentes, incl. `public/Imagenes/logo.jpeg`, `src/assets/hero.png`.
+- `npm run build` OK; `npm run lint` OK (sin salida); `npm test` 20/20 OK; `node scripts/check-integration.mjs` PASS (125 importaciones, 64 recursos, sin ciclos, un router, una entrada).
+- `scripts/integration-smoke.mjs` requiere Chrome con depuración remota (puerto 9222); no ejecutado aún (ETIMEDOUT por no haber Chrome CDP).
+- `git diff --check`: solo un espacio final en `Operario.css:970` (proviene de la rama de Yesenia; cosmético).
+- Credenciales: el Login usa usuarios provisionales (datos de prueba simulados definidos en `Login.jsx`; el registro NO crea cuentas). No hay backend: limitación documentada.
+
+## Etapa 3 — Pruebas en navegador (en curso)
+
+- Vite dev iniciado en http://localhost:5173 (fuera del sandbox). Subagente de navegador recorre los 4 roles + comercial.
+- Resultados: se registrarán aquí y en INTEGRATION_REPORT.md.
+
 ## Siguiente acción exacta
 
-1. Terminar lint/test; `git add` de los 6 archivos resueltos y demás cambios; `git commit` del merge de Yesenia.
-2. Pruebas en navegador de todos los roles.
-3. Completar `INTEGRATION_REPORT.md`.
+1. Recoger informe del navegador; corregir fallos reales (causa raíz, sin desactivar lint ni quitar componentes).
+2. `npm ci` en copia limpia / `npm ls --depth=0`.
+3. Completar `INTEGRATION_REPORT.md` (secciones 1–15 del encargo) y commit local final.
 
 ## Comandos para continuar
 

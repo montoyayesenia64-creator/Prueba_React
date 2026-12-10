@@ -70,6 +70,18 @@ async function screenshot(name) {
   await writeFile(resolve(output, `${name.replace(/[^a-z0-9-]/gi, '-')}.png`), Buffer.from(shot.data, 'base64'));
 }
 async function physicalClick(elementExpression, description) {
+  // Espera a que el control termine de moverse (p. ej. el carrito se desliza 0,3 s) antes de calcular el punto.
+  await evaluate(`new Promise(resolve => {
+    const el = ${elementExpression};
+    if (!el) return resolve();
+    let last = '', stable = 0;
+    const tick = () => {
+      const r = el.getBoundingClientRect(), key = [r.x, r.y, r.width, r.height].join();
+      if (key === last) { if (++stable >= 3) return resolve(); } else { stable = 0; last = key; }
+      setTimeout(tick, 60);
+    };
+    tick();
+  })`);
   const point = await evaluate(`(() => {
     const el = ${elementExpression};
     if (!el) throw new Error('Control ausente: ' + ${JSON.stringify(description)});
@@ -148,7 +160,7 @@ async function logout(role) {
   if (role === 'admin') { await button('Cerrar Sesión'); await button('Cerrar sesión', "document.querySelector('dialog')"); }
   else if (role === 'tecnico') await click('.sidebar-tecnico__logout');
   else if (role === 'cliente') {
-    if (await evaluate(`document.body.classList.contains('sidebar-oculto')`)) await click('.btn-toggle-sidebar');
+    if (await evaluate(`document.querySelector('.cliente-portal')?.classList.contains('sidebar-oculto')`)) await click('.btn-toggle-sidebar');
     await click('.cl-sidebar-footer button');
   }
   else await button('Cerrar sesión');
@@ -156,10 +168,10 @@ async function logout(role) {
   assert.equal(await stored('usuarioPrintSmart'), null, 'sesión conservada después del logout');
 }
 async function clientMobileSection(id) {
-  if (await evaluate(`document.body.classList.contains('sidebar-oculto')`)) await click('.btn-toggle-sidebar');
+  if (await evaluate(`document.querySelector('.cliente-portal')?.classList.contains('sidebar-oculto')`)) await click('.btn-toggle-sidebar');
   await until(`(() => { const menu=document.querySelector('.cl-sidebar'); const rect=menu.getBoundingClientRect(); return getComputedStyle(menu).display !== 'none' && rect.right > 0 && rect.left < innerWidth; })()`, 'menú cliente visible en móvil');
   await click(`#nav-${id}`);
-  await until(`document.querySelector('#sec-${id}') && document.body.classList.contains('sidebar-oculto')`, `sección ${id} y cierre del menú móvil`);
+  await until(`document.querySelector('#sec-${id}') && document.querySelector('.cliente-portal')?.classList.contains('sidebar-oculto')`, `sección ${id} y cierre del menú móvil`);
   const menuClosed = await evaluate(`document.querySelector('.cl-sidebar').getBoundingClientRect().right <= 1`);
   assert.equal(menuClosed,true,'El menú sigue encima del contenido después de navegar');
 }
