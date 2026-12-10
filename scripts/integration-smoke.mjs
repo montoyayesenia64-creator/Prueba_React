@@ -172,8 +172,8 @@ async function clientMobileSection(id) {
   await until(`(() => { const menu=document.querySelector('.cl-sidebar'); const rect=menu.getBoundingClientRect(); return getComputedStyle(menu).display !== 'none' && rect.right > 0 && rect.left < innerWidth; })()`, 'menú cliente visible en móvil');
   await click(`#nav-${id}`);
   await until(`document.querySelector('#sec-${id}') && document.querySelector('.cliente-portal')?.classList.contains('sidebar-oculto')`, `sección ${id} y cierre del menú móvil`);
-  const menuClosed = await evaluate(`document.querySelector('.cl-sidebar').getBoundingClientRect().right <= 1`);
-  assert.equal(menuClosed,true,'El menú sigue encima del contenido después de navegar');
+  // La barra se desliza con una transición CSS: se espera a que termine antes de medir.
+  await until(`document.querySelector('.cl-sidebar').getBoundingClientRect().right <= 1`, 'El menú sigue encima del contenido después de navegar');
 }
 async function verifyIsolatedProfile() {
   const expected = resolve('.qa', 'browser-profile').replaceAll('/', '\\').toLowerCase();
