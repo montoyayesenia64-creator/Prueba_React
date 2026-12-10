@@ -268,11 +268,3 @@ sensible ni gestionar operaciones reales de producción.
 |  **Jade Valentina Cupitra Largo** | Desarrolladora |
 |  **Moises Agustin Stredel Berrocal** | Desarrollador |
 |  **Camilo Andres Zambrano Vasquez** | Desarrollador |
-
-## Repositorio oficial
-
-[PrintSmart 3D - GitHub](https://github.com/montoyayesenia64-creator/Prueba_React)
-
----
-
-**PrintSmart 3D | Desarrollo de software aplicado a la impresión 3D.**
