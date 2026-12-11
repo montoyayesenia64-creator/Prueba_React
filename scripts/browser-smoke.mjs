@@ -204,7 +204,7 @@ try {
     ["dashboard", "Dashboard Ejecutivo"],
     ["materiales", "Gestión Maestra de Materiales"],
     ["pedidos", "Gestión de Pedidos"],
-    ["calculos", "Calculadora de Costos de Impresión"],
+    ["calculos", "Calculadora de Costos de Impresión (COP)"],
     ["reportes", "Análisis de Desempeño"],
     ["usuarios", "Gestión de Usuarios"],
     ["configuracion", "Configuración General"],
@@ -350,7 +350,7 @@ try {
   const firstQuote = await evaluate(
     'document.querySelector(".quote-total strong").textContent',
   );
-  assert.ok(firstQuote.includes("201,76"));
+  assert.ok(firstQuote.includes("336.315,21"));
   await click("0.20");
   assert.notEqual(
     await evaluate('document.querySelector(".quote-total strong").textContent'),
@@ -398,11 +398,14 @@ try {
   await click("Reporte PDF");
 
   await route("configuracion", "Configuración General");
-  await input(".currency-card input", "US$");
-  await click("Guardar Cambios");
-  assert.equal((await stored("settings")).symbol, "US$");
-  await input(".currency-card input", "$");
-  await click("Guardar Cambios");
+  assert.equal((await stored("settings")).currency, "COP");
+  assert.equal((await stored("settings")).symbol, "$");
+  assert.equal(
+    await evaluate(
+      '[...document.querySelectorAll(".currency-card input")].every(input => input.readOnly)',
+    ),
+    true,
+  );
   await selectorClick(".maintenance-card input[type=checkbox]");
   await click("Ver como visitante");
   assert.equal(

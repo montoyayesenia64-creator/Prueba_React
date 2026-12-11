@@ -2,7 +2,7 @@
  * Módulo: administrador; proveedor de materiales, pedidos, usuarios, ajustes e historial.
  * Este archivo: estado compartido local, formato monetario y avisos de la interfaz administrativa.
  * Cambiar aquí: llamadas usePersistentState y value del Provider para nuevas colecciones o acciones.
- * También aquí: logActivity limita historial a 40; notify muestra avisos; money formatea sin convertir divisas.
+ * También aquí: logActivity limita historial a 40; money formatea siempre en COP con separadores colombianos.
  * Revisar también: src/data/initialData.js; src/hooks/usePersistentState.js; src/utils/persistence.js.
  * Datos/impacto: claves printsmart.*.v1 del navegador; no autentica ni comparte datos con los otros roles.
  * Alcance: src/App.jsx monta este proveedor en AdminLayout; cambiar semillas no migra colecciones ya guardadas.
@@ -13,10 +13,16 @@
  * Las colecciones persisten con usePersistentState; el aviso temporal solo vive
  * en memoria. No realiza peticiones a un backend ni autentica usuarios.
  */
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AppContext } from "./AppContext";
 import Icon from "../components/Icon";
 import { usePersistentState } from "../hooks/usePersistentState";
+import {
+  formatAdminActivityDescription,
+  formatCOP,
+  normalizeAdminSettings,
+} from "../utils/adminCurrency";
+import { normalizeAdminMaterials } from "../utils/adminPricing";
 import {
   initialActivity,
   initialMaterials,
@@ -33,6 +39,7 @@ export default function AppProvider({ children }) {
   const [materials, setMaterials] = usePersistentState(
     "printsmart.materials.v1",
     initialMaterials,
+    normalizeAdminMaterials,
   );
   const [orders, setOrders] = usePersistentState(
     "printsmart.orders.v1",
@@ -42,14 +49,30 @@ export default function AppProvider({ children }) {
     "printsmart.users.v1",
     initialUsers,
   );
-  const [settings, setSettings] = usePersistentState(
+  const [settings, saveSettings] = usePersistentState(
     "printsmart.settings.v1",
     initialSettings,
+    normalizeAdminSettings,
   );
-  const [activity, setActivity] = usePersistentState(
+  // Normaliza también cualquier cambio posterior sin perder los demás ajustes.
+  const setSettings = useCallback(
+    (update) =>
+      saveSettings((previous) =>
+        normalizeAdminSettings(
+          typeof update === "function" ? update(previous) : update,
+        ),
+      ),
+    [saveSettings],
+  );
+  const [storedActivity, setActivity] = usePersistentState(
     "printsmart.activity.v1",
     initialActivity,
   );
+  // La presentación también normaliza importes antiguos del historial; conserva el original.
+  const activity = storedActivity.map((item) => {
+    const description = formatAdminActivityDescription(item.description);
+    return description === item.description ? item : { ...item, description };
+  });
   const [toast, setToast] = useState(null);
   const timer = useRef(null);
   /** Muestra un aviso durante 4.5 segundos y cancela el temporizador del anterior. */
@@ -94,9 +117,6 @@ export default function AppProvider({ children }) {
       ].slice(0, 40),
     );
   };
-  /** Formatea símbolo y decimales según las preferencias, sin convertir divisas. */
-  const money = (value, digits = 2) =>
-    `${settings.symbol} ${new Intl.NumberFormat(settings.language, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value)}`;
   return (
     <AppContext.Provider
       value={{
@@ -110,7 +130,7 @@ export default function AppProvider({ children }) {
         setSettings,
         activity,
         logActivity,
-        money,
+        money: formatCOP,
         notify,
       }}
     >

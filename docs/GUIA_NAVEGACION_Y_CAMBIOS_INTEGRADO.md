@@ -27,9 +27,12 @@ Antes de buscar “pedidos” o “materiales”, confirma si habla del **admini
 | “Agrega un campo a un material del administrador” | [Materials.jsx](../src/pages/Materials.jsx) | `blank`, `submit`, `edit`, `exportData`; ejemplos en `initialMaterials`. |
 | “Agrega un campo al alta de trabajo del administrador” | [NewJobForm.jsx](../src/components/NewJobForm.jsx) | `form`, `submit`; visualización y CSV en `Orders.jsx`. |
 | “Cambia estados o descuento de inventario administrativo” | [Orders.jsx](../src/pages/Orders.jsx) | `tones`, `nextStatus`, `advance`; indicadores en `Dashboard.jsx`. |
-| “Cambia la cotización técnica o la lectura STL” | [Calculator.jsx](../src/pages/Calculator.jsx), [calculator.js](../src/utils/calculator.js) | `density`, `grams`, `readFile`, `valid`, `parseSTL`, `calculateQuote`. |
+| “Cambia la cotización técnica o la lectura STL” | [Calculator.jsx](../src/pages/Calculator.jsx), [calculator.js](../src/utils/calculator.js) | `density`, `grams` por pieza, `quantity`, `laborRate`, `readFile`, `valid`, `parseSTL`, `calculateQuote`. |
+| “Cambia el costo o el tiempo de mano de obra de un lote” | [adminLabor.js](../src/utils/adminLabor.js) | `DEFAULT_LABOR_RATE_COP`, `materialFactors`, `estimateLabor`; preparación, acabado, supervisión y factor de capa. Son supuestos configurables. |
 | “Cambia informes, indicadores o descargas” | [Reports.jsx](../src/pages/Reports.jsx), [Dashboard.jsx](../src/pages/Dashboard.jsx) | `reportData`, `filtered`, `pdf`; formato de archivo en `utils/export.js`. |
-| “Cambia usuarios o configuración del administrador” | [Users.jsx](../src/pages/Users.jsx), [Settings.jsx](../src/pages/Settings.jsx) | `submit`, `security`, `saveCurrency`, `saveRegion`; estado en `AppProvider`. |
+| “Cambia usuarios o configuración del administrador” | [Users.jsx](../src/pages/Users.jsx), [Settings.jsx](../src/pages/Settings.jsx) | `submit`, `security`, `saveRegion`; estado en `AppProvider`. La moneda es COP de solo lectura. |
+| “Cambia cómo se muestran los importes administrativos” | [adminCurrency.js](../src/utils/adminCurrency.js) | `formatCOP`, `ADMIN_CURRENCY_LOCALE`; moneda COP y formato `es-CO` fijos, independientes de la región elegida. |
+| “Cambia el precio COP de un material, la tasa USD/COP o revisa una migración de materiales” | [adminPricing.js](../src/utils/adminPricing.js) | `MATERIAL_PRICE_LIST` (COP/kg por material), `USD_TO_COP_RATE`, fecha, fuente, `convertUSDToCOP`, `roundCOP`, `normalizeAdminMaterials`; no confundir conversión con formato. |
 | “Agrega un dato a una impresora” | [tecnico/Impresoras.jsx](../src/pages/tecnico/Impresoras.jsx) | `formularioInicial`, `abrirFormulario`, `guardarImpresora`. |
 | “Cambia las reglas de falla o mantenimiento” | [tecnico/Diagnosticos.jsx](../src/pages/tecnico/Diagnosticos.jsx), [tecnico/Mantenimientos.jsx](../src/pages/tecnico/Mantenimientos.jsx) | `finalizarDiagnostico`, `guardarMantenimiento`, `iniciarIntervencion`, `finalizarIntervencion`. |
 | “Cambia preparación, asignación o avance del operario” | [impresiones/Impresiones.jsx](../src/pages/impresiones/Impresiones.jsx) | `prepararImpresion`, `asignarImpresion`, `monitorearImpresion`, `registrarResultados`. |
@@ -86,7 +89,7 @@ Prueba_React/
 │   ├── context/                Contexto y proveedor de datos administrativos
 │   ├── data/initialData.js     Semillas administrativas e informes de ejemplo
 │   ├── hooks/                  Utilidades de estado persistido
-│   ├── utils/                  Sesión, persistencia, cálculo STL y exportaciones
+│   ├── utils/                  Sesión, persistencia, moneda COP, cálculo STL y exportaciones
 │   ├── js/auth.js              Adaptador de sesión para el portal cliente
 │   ├── assets/                Imágenes importadas e iconos del cliente
 │   ├── styles/                Bases CSS por rol y estilos técnicos
@@ -171,12 +174,16 @@ El layout está en [administrador/Administrador.jsx](../src/pages/administrador/
 | `/admin/dashboard` | [Dashboard.jsx](../src/pages/Dashboard.jsx) | `addedRevenue`, `active`, `stock`, `income`, `matches`, `pdf`. |
 | `/admin/materiales` | [Materials.jsx](../src/pages/Materials.jsx) | `blank`, `materialStatus`, `submit`, `edit`, `filtered`, `exportData`. |
 | `/admin/pedidos` | [Orders.jsx](../src/pages/Orders.jsx) | `tones`, `nextStatus`, `advance`, `filtered`, `csv`. El alta está en `NewJobForm.jsx`. |
-| `/admin/calculos` | [Calculator.jsx](../src/pages/Calculator.jsx) | `density`, `grams`, `quote`, `valid`, `readFile`, `pdf`, `NewJobForm`. |
+| `/admin/calculos` | [Calculator.jsx](../src/pages/Calculator.jsx) | `density`, `grams` por pieza, `quantity`, `laborRate`, `quote`, `valid`, `readFile`, `pdf`, `NewJobForm`. |
 | `/admin/reportes` | [Reports.jsx](../src/pages/Reports.jsx) | `reportData`, `filtered`, `total`, `expenses`, `pdf`, `exportExcel`. |
 | `/admin/usuarios` | [Users.jsx](../src/pages/Users.jsx) | `blank`, `submit`, `filtered`, `security`. |
-| `/admin/configuracion` | [Settings.jsx](../src/pages/Settings.jsx) | `saveCurrency`, `saveRegion`, `optimize`, `sections`. |
+| `/admin/configuracion` | [Settings.jsx](../src/pages/Settings.jsx) | `ADMIN_CURRENCY`, `saveRegion`, `optimize`, `sections`; moneda de solo lectura. |
 
 `/admin` redirige a su dashboard. `/administrador/*` y rutas antiguas como `/pedidos` son alias administrativos; **`/pedidos` no es la pantalla del operario**. Una ruta inexistente utiliza `NotFound` en `App.jsx`.
+
+La presentación monetaria se centraliza en [adminCurrency.js](../src/utils/adminCurrency.js). `formatCOP` usa COP y separadores colombianos (`es-CO`) incluso si cambia la preferencia regional; formatear no convierte cifras. `normalizeAdminSettings` fija moneda y símbolo de los ajustes, mientras que [adminPricing.js](../src/utils/adminPricing.js) sí convierte los costos USD de referencia de la calculadora y los precios de materiales USD reconocidos.
+
+La tasa fija es **1 USD = 3.530,93 COP**, fechada el **11 de diciembre de 2026** y verificada en la [Superintendencia Financiera](https://www.superfinanciera.gov.co/CargaDriver/). No se actualiza automáticamente. Los materiales ya marcados COP y los pedidos anteriores no se reconvierten; los otros perfiles conservan sus propios datos y fórmulas.
 
 ### Técnico
 
@@ -276,12 +283,16 @@ No busques una carpeta de controladores o endpoints para guardar un pedido: la v
 
 ### Cuatro detalles que explican muchos problemas al modificar datos
 
-1. **Cambiar una semilla no actualiza registros existentes.** [initialData.js](../src/data/initialData.js) proporciona los valores administrativos iniciales. Si ya existe una colección guardada, se sigue leyendo esa colección. Para un campo nuevo hay que admitir su ausencia o migrar los registros; borrar el almacenamiento no es una migración.
+1. **Cambiar una semilla no actualiza por sí solo registros existentes.** [initialData.js](../src/data/initialData.js) proporciona los valores administrativos iniciales. Si ya existe una colección guardada, se lee esa colección. La migración acotada `normalizeAdminMaterials` convierte sus precios USD identificados; para otros campos nuevos hay que admitir su ausencia o definir su migración. Borrar el almacenamiento no es una migración.
 2. **Los arrays no reciben campos nuevos automáticamente.** [persistence.js](../src/utils/persistence.js) valida el tipo principal y conserva arrays guardados. No completa cada registro desde las semillas. Un nombre de clave nuevo también deja los datos anteriores bajo la clave antigua si no se migran.
 3. **No todos los datos con el mismo nombre se comparten.** El inventario administrativo, los materiales del operario y las opciones del cliente son fuentes separadas. Las solicitudes de reposición de Inicio y Materiales del operario también tienen estructuras distintas.
 4. **Algunos valores se copian al confirmar.** El carrito guarda nombre y precio del producto; los pedidos guardan su importe. Cambiar una tarifa o un catálogo no recalcula automáticamente registros ya confirmados. El correo de contacto del perfil cliente tampoco cambia la identidad usada en su clave de pedidos.
 
 El historial administrativo se añade mediante `logActivity` y conserva hasta 40 eventos. Los avisos temporales se muestran mediante `notify`; ambos están en `AppProvider.jsx`. Un aviso de éxito por sí solo no demuestra que exista un servicio remoto.
+
+Para los ajustes administrativos, `usePersistentState` recibe `normalizeAdminSettings` como tercer argumento opcional al leer; para materiales recibe `normalizeAdminMaterials`. `AppProvider.setSettings` normaliza además cambios posteriores de ajustes. El carrito y las otras colecciones conservan su uso sin esos normalizadores; se mantiene la protección de datos incompatibles.
+
+La migración monetaria solo reconoce un material con `currency: "USD"` o una semilla sin moneda cuyo ID, nombre, unidad y precio coincidan exactamente con los originales. Guarda `currency: "COP"` y la procedencia `priceConversion`; una segunda lectura no vuelve a multiplicar el precio. Un precio personalizado sin ese origen USD se conserva. Al confirmar una edición en Materiales, el precio escrito se interpreta como COP y se elimina la procedencia anterior; los pedidos ya guardados no se recalculan.
 
 <a id="diseno"></a>
 
@@ -343,7 +354,13 @@ Los recursos de `public/` se referencian desde la raíz de la URL, por ejemplo `
 4. Comprueba la interacción con cantidad, material y relleno: `setCampoPrecio` anula `precioFijo` y utiliza la fórmula de referencia. Actualmente no conserva necesariamente el precio unitario de catálogo al cambiar cantidad.
 5. Revisa un carrito nuevo y uno existente: el precio copiado en el carrito y el total de pedidos confirmados no se actualizan automáticamente.
 
-Para una tarifa administrativa, la cadena es distinta: `Materials.jsx` guarda `material.price`; `Calculator.jsx` lo usa y [calculateQuote](../src/utils/calculator.js) añade máquina, energía, mano de obra y recargo. Las fórmulas del operario permanecen en sus dos calculadoras.
+Para una tarifa administrativa, la cadena es distinta: `Materials.jsx` guarda `material.price` en COP; `Calculator.jsx` recibe cantidad y tarifa manual COP/h; [calculateQuote](../src/utils/calculator.js) calcula el lote, convierte las referencias USD de máquina y energía y añade el recargo. [estimateLabor](../src/utils/adminLabor.js) estima por separado el trabajo activo en COP. El precio del material ya en COP no se convierte otra vez. Las fórmulas del operario permanecen en sus dos calculadoras.
+
+Si solo cambia la presentación de importes administrativos, abre `adminCurrency.js` → `formatCOP`. La moneda permanece en COP y el formato en `es-CO`; no hay un selector para convertirla. Los encabezados CSV y XML indican COP y conservan sus valores numéricos, sin reemplazarlos por textos monetarios formateados.
+
+Para cambiar la conversión efectiva, abre `adminPricing.js`: actualiza tasa, fecha y fuente juntas. Revisa también `normalizeAdminMaterials`, las tarifas USD de máquina/energía en `calculateQuote` y los redondeos de cada rubro. Cambiar la tasa no reconvierte materiales que ya están marcados COP ni modifica pedidos anteriores.
+
+Para cambiar mano de obra, abre `adminLabor.js`: la preparación es de 8 minutos por lote; el acabado depende de cantidad, peso por pieza, material y capa; la supervisión representa el 2 % del tiempo total de máquina. La tarifa inicial de 12.000 COP/h se edita en Cálculos. Son parámetros ilustrativos y configurables, no una tarifa de mercado ni una medición automática. La referencia de una pieza Onyx de 124,5 g, capa 0,1 mm y recargo 25 % estima unos 40,41 minutos activos, cobra **COP 8.081,13** de mano de obra y totaliza **COP 336.315,21**.
 
 ### B. “Agrega una fecha de entrega al pedido del administrador”
 
@@ -355,6 +372,8 @@ Para una tarifa administrativa, la cadena es distinta: `Materials.jsx` guarda `m
 
 Este formulario es administrativo. Para añadir la misma información al cliente tendrás que recorrer aparte `PEDIDO_INICIAL` o `datosEnvio`, `Paso1`/`Paso2`, `finalizar` y `DetalleGuardado` de `Cliente.jsx`.
 
+`NewJobForm` guarda `quantity` y los totales `quote.grams → weight` y `quote.printHours → hours`; conserva además `gramsPerUnit`, `printHoursPerUnit`, `laborHours`, `laborRate` y `labor` cuando existen. Al provenir de cotización, cantidad, material, peso, horas, importe y recargo quedan bloqueados: se modifican en Cálculos para mantener coherencia. En alta manual son editables y el usuario introduce los totales del lote.
+
 ### C. “Cambia cuándo se descuenta el material o agrega un estado”
 
 1. Revisa [Orders.jsx](../src/pages/Orders.jsx): `tones` define etiquetas/colores; `nextStatus` define la siguiente acción; `advance` comprueba y descuenta stock al entrar en `En producción`.
@@ -363,6 +382,8 @@ Este formulario es administrativo. Para añadir la misma información al cliente
 4. Verifica stock suficiente e insuficiente, avance repetido y recarga. Las listas del operario no pasan por `advance`.
 
 **Detalle de materiales:** administración relaciona el material de un pedido por su **nombre**, no por ID. `Materials.submit` actualiza pedidos cuando se renombra. Pasar a IDs exige ajustar y migrar los consumidores. Para cambiar densidad de resina, revisa tanto `Calculator.density` como la conversión `1100` de `Orders.advance`.
+
+**Cantidad y consumo:** `weight` ya incluye todas las piezas. `Orders.advance` debe descontarlo directamente, sin multiplicar otra vez por `quantity`. `hours` también es total; `gramsPerUnit` y `printHoursPerUnit` son solo las bases por pieza. Los pedidos anteriores sin cantidad conservan sus importes y se presentan como una pieza.
 
 ### D. “Agrega un campo a la ficha de impresora”
 
@@ -381,6 +402,8 @@ Verifica al menos una prueba aprobada, una fallida y otra falla correctiva todav
 ### F. “Quiero otra columna en el informe o un PDF distinto”
 
 Primero cambia los datos y filas preparados por la página: `Reports.jsx` para informes, `Materials.jsx` → `exportData` para inventario, `Orders.jsx` → `csv` para pedidos o `Calculator.jsx` → `pdf` para cotizaciones. Después revisa [export.js](../src/utils/export.js) si cambia el formato común de descarga.
+
+Para formato monetario de pantalla, PDF, ejes y tooltips, revisa también `adminCurrency.js` → `formatCOP` y su uso en `BarChart.jsx`. Mantén las columnas monetarias de CSV y XML como números e identifica COP en sus encabezados.
 
 `Reports.jsx` usa `reportData`, una serie de ejemplo de 2023. Para convertirlo en un informe de operaciones reales hay que definir la fuente de ingresos/gastos y fechas, conectarla y usar los mismos filtros para totales, gráfico y exportaciones. Agregar un pedido no modifica automáticamente esa serie.
 

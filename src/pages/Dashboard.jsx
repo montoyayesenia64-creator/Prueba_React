@@ -92,6 +92,7 @@ export default function Dashboard({ search, onHistory }) {
     setExporting(true);
     try {
       await exportPDF("dashboard-printsmart", "Dashboard Ejecutivo", [
+        "Moneda: COP (pesos colombianos)",
         `Periodo de demostración: últimos ${days} días`,
         `Ingresos totales: ${money(income, 0)}`,
         `Pedidos activos: ${active}`,
@@ -125,7 +126,7 @@ export default function Dashboard({ search, onHistory }) {
       </PageHeader>
       <div className="stats-grid">
         <StatCard
-          label="Ingresos totales"
+          label="Ingresos totales (COP)"
           value={money(income, 0)}
           icon="currency-dollar"
           change="+12.5%"
@@ -169,7 +170,7 @@ export default function Dashboard({ search, onHistory }) {
       )}
       <div className="dashboard-grid">
         <BarChart
-          title="Crecimiento de Ingresos"
+          title="Crecimiento de Ingresos (COP)"
           labels={["ENE", "FEB", "MAR", "ABR", "MAY", "JUN"]}
           max={160000}
           series={[

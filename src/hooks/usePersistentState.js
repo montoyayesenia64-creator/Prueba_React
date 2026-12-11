@@ -25,14 +25,19 @@ import {
  * @template T
  * @param {string} key Clave de almacenamiento, por ejemplo printsmart.orders.v1.
  * @param {T} initialValue Objeto o colección que se utiliza al iniciar sin datos.
+ * @param {(value: T) => T} [normalize] Ajuste puro inicial sin alterar la protección del almacenamiento.
  * @returns {[T, import('react').Dispatch<import('react').SetStateAction<T>>]} Estado y setter.
  */
-export function usePersistentState(key, initialValue) {
+export function usePersistentState(key, initialValue, normalize) {
   // La inicialización diferida evita leer localStorage en cada renderizado.
-  const [initialRead] = useState(() => ({
-    ...readPersistentValue(key, initialValue),
-    initialValue,
-  }));
+  const [initialRead] = useState(() => {
+    const read = readPersistentValue(key, initialValue);
+    return {
+      ...read,
+      value: normalize ? normalize(read.value) : read.value,
+      initialValue,
+    };
+  });
   const [value, setValue] = useState(initialRead.value);
   // Persiste después del renderizado cuando cambia el valor o su clave.
   useEffect(() => {

@@ -10,6 +10,7 @@
  * FIN GUIA DE UBICACION */
 /** @file Gráfico de barras agrupadas compartido por el dashboard y los informes. */
 import { Bar } from "react-chartjs-2";
+import { formatCOP } from "../utils/adminCurrency";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -64,7 +65,14 @@ export default function BarChart({ title, labels, series, max }) {
             maintainAspectRatio: false,
             plugins: {
               legend: { display: false },
-              tooltip: { padding: 10, backgroundColor: "#23103d" },
+              tooltip: {
+                padding: 10,
+                backgroundColor: "#23103d",
+                callbacks: {
+                  label: (context) =>
+                    `${context.dataset.label}: ${formatCOP(context.parsed.y)}`,
+                },
+              },
             },
             scales: {
               x: {
@@ -75,12 +83,14 @@ export default function BarChart({ title, labels, series, max }) {
               y: {
                 beginAtZero: true,
                 suggestedMax: max,
+                title: { display: true, text: "Pesos colombianos (COP)" },
                 grid: { color: "#f0f1f5" },
                 border: { color: "#e5e7eb" },
                 ticks: {
                   color: "#8a94a8",
                   font: { size: 10 },
                   maxTicksLimit: 9,
+                  callback: (value) => formatCOP(Number(value), 0),
                 },
               },
             },
@@ -88,7 +98,7 @@ export default function BarChart({ title, labels, series, max }) {
         />
       </div>
       <table className="visually-hidden">
-        <caption>{title}</caption>
+        <caption>{title} (COP)</caption>
         <thead>
           <tr>
             <th>Periodo</th>
@@ -102,7 +112,7 @@ export default function BarChart({ title, labels, series, max }) {
             <tr key={label}>
               <th>{label}</th>
               {series.map((item) => (
-                <td key={item.label}>{item.values[index]}</td>
+                <td key={item.label}>{formatCOP(item.values[index])}</td>
               ))}
             </tr>
           ))}

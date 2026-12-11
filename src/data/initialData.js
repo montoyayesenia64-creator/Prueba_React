@@ -8,6 +8,16 @@
  * Reglas: material de pedido se referencia por nombre; reportData es una serie fija de 2023, no ventas reales.
  * Índice: src/UBICACION_DEL_CODIGO.md
  * FIN GUIA DE UBICACION */
+import {
+  ADMIN_CURRENCY,
+  ADMIN_CURRENCY_SYMBOL,
+  formatCOP,
+} from "../utils/adminCurrency.js";
+import {
+  ABS_PREMIUM_MATERIAL,
+  applyMaterialListPrice,
+} from "../utils/adminPricing.js";
+
 /**
  * @file Semillas utilizadas cuando localStorage no contiene datos recuperables.
  * AppProvider las toma como estado inicial; los formularios crean nuevas colecciones
@@ -21,7 +31,8 @@
  * - Usuario: id, name, email, role, status, activity y color del avatar.
  * - Actividad: id, title, description, time (texto), icon y tone.
  */
-/** Materiales iniciales; stock y re-pedido comparten la unidad de cada registro. */
+/** Materiales iniciales; stock y re-pedido comparten la unidad de cada registro.
+ * El precio COP sale de MATERIAL_PRICE_LIST (src/utils/adminPricing.js). */
 export const initialMaterials = [
   {
     id: "MAT-001",
@@ -32,7 +43,6 @@ export const initialMaterials = [
     color: "#1e293b",
     stock: 12.5,
     reorder: 5,
-    price: 45,
     unit: "kg",
     expiry: "2027-10-01",
   },
@@ -45,7 +55,6 @@ export const initialMaterials = [
     color: "#ff7916",
     stock: 2.1,
     reorder: 3,
-    price: 32.5,
     unit: "kg",
     expiry: "2026-12-01",
   },
@@ -58,7 +67,6 @@ export const initialMaterials = [
     color: "#9255ff",
     stock: 5,
     reorder: 2,
-    price: 175,
     unit: "L",
     expiry: "2026-12-10",
   },
@@ -71,7 +79,6 @@ export const initialMaterials = [
     color: "#500088",
     stock: 8.4,
     reorder: 4,
-    price: 420,
     unit: "kg",
     expiry: "2027-06-30",
   },
@@ -84,7 +91,6 @@ export const initialMaterials = [
     color: "#d5d9e2",
     stock: 1.5,
     reorder: 3,
-    price: 28,
     unit: "kg",
     expiry: "2027-02-10",
   },
@@ -97,11 +103,11 @@ export const initialMaterials = [
     color: "#98a2b3",
     stock: 0.8,
     reorder: 2,
-    price: 38,
     unit: "kg",
     expiry: "2026-12-15",
   },
-];
+  ABS_PREMIUM_MATERIAL,
+].map(applyMaterialListPrice);
 /** Pedidos de ejemplo enlazados con materiales por nombre; comienzan pendientes. */
 export const initialOrders = [
   {
@@ -188,7 +194,7 @@ export const initialActivity = [
   {
     id: "ACT-001",
     title: "Nuevo Pedido #42981",
-    description: "Aero Engineering Ltd • $4,200.00",
+    description: `Aero Engineering Ltd • ${formatCOP(4200)}`,
     time: "Hace 12 minutos",
     icon: "bag-plus",
     tone: "blue",
@@ -219,12 +225,12 @@ export const initialActivity = [
   },
 ];
 /**
- * Preferencias por defecto. language configura Intl; currency/symbol no convierten
- * precios. maintenance permite vista previa; 2FA/IP y capacidad son de demostración.
+ * Preferencias por defecto. La moneda administrativa es COP; la región configura
+ * fechas. maintenance permite vista previa; 2FA/IP y capacidad son de demostración.
  */
 export const initialSettings = {
-  currency: "COP",
-  symbol: "$",
+  currency: ADMIN_CURRENCY,
+  symbol: ADMIN_CURRENCY_SYMBOL,
   language: "es-CO",
   timezone: "America/Bogota",
   maintenance: false,

@@ -30,6 +30,23 @@ servicios de impresión 3D.
 | Técnico | Gestión de procesos técnicos de impresión 3D. |
 | Operario | Gestión y seguimiento de actividades operativas. |
 
+El módulo administrador utiliza exclusivamente pesos colombianos (COP),
+con formato `es-CO` incluso al cambiar la preferencia regional.
+La calculadora convierte sus referencias USD de máquina y electricidad a COP con una tasa fija
+de **1 USD = 3.530,93 COP**, fechada el **11 de diciembre de 2026** y verificada
+en la [Superintendencia Financiera](https://www.superfinanciera.gov.co/CargaDriver/).
+También se convierten una sola vez los precios de materiales marcados USD
+o reconocidos exactamente como semillas antiguas. Los precios ya en COP,
+los pedidos anteriores y los otros perfiles no se reconvierten.
+El formato está en `src/utils/adminCurrency.js`; la conversión y su tasa,
+en `src/utils/adminPricing.js`. La tasa no se actualiza automáticamente.
+
+La mano de obra administrativa se estima por lote según cantidad, peso por pieza,
+material, capa y tiempo de máquina. Usa una tarifa inicial editable de
+12.000 COP/h y separa preparación, acabado y supervisión activa.
+El modelo está en `src/utils/adminLabor.js`: sus coeficientes son ilustrativos
+y configurables; no representan tiempos medidos ni tarifas de mercado.
+
 ## Tecnologías utilizadas
 
 | Tecnología | Versión principal | Propósito |

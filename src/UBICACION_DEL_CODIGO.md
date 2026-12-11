@@ -44,10 +44,10 @@ El recorrido general es `index.html → main.jsx → App.jsx → layout del perf
 | [pages/Dashboard.jsx](pages/Dashboard.jsx) | Indicadores, búsquedas del panel y exportación PDF. | `addedRevenue`, `active`, `stock`, `income`, `matches`, `pdf`. Parte de bases de demostración. |
 | [pages/Materials.jsx](pages/Materials.jsx) | Alta y edición de materiales, stock, filtros, alertas y CSV. | `blank`, `materialStatus`, `submit`, `edit`, `filtered`, `exportData`. |
 | [pages/Orders.jsx](pages/Orders.jsx) | Consulta y detalle de pedidos, aprobación, rechazo y consumo al producir. | `tones`, `nextStatus`, `advance`, `filtered`, `csv`. El formulario de alta está en `NewJobForm`. |
-| [pages/Calculator.jsx](pages/Calculator.jsx) | Interfaz de cotización desde STL o modelo de referencia. | `density`, `grams`, `quote`, `readFile`, `valid`, `pdf`; entrega datos a `NewJobForm`. |
+| [pages/Calculator.jsx](pages/Calculator.jsx) | Cotización de lotes desde STL o referencia y mano de obra activa estimada. | `density`, `grams` por pieza, `quantity`, `laborRate`, `quote`, `valid`, `pdf`; entrega totales a `NewJobForm`. |
 | [pages/Reports.jsx](pages/Reports.jsx) | Informes, filtros, gráfico y exportaciones financieras. | `filtered`, `total`, `expenses`, `pdf`, `exportExcel`. Usa `reportData` de ejemplo. |
 | [pages/Users.jsx](pages/Users.jsx) | Alta y edición de registros locales de usuarios. | `blank`, `submit`, `filtered`, `security`; no crea cuentas remotas. |
-| [pages/Settings.jsx](pages/Settings.jsx) | Moneda, formatos, mantenimiento de demostración y caché temporal. | `saveCurrency`, `saveRegion`, `optimize`, `sections`. |
+| [pages/Settings.jsx](pages/Settings.jsx) | Consulta de moneda fija COP, formatos, mantenimiento de demostración y caché temporal. | `ADMIN_CURRENCY`, `saveRegion`, `optimize`, `sections`; la moneda no es editable. |
 
 ### Componentes que pertenecen al administrador
 
@@ -55,7 +55,7 @@ El recorrido general es `index.html → main.jsx → App.jsx → layout del perf
 | --- | --- | --- |
 | [components/Sidebar.jsx](components/Sidebar.jsx) | Menú lateral y acceso a acciones globales. | `options` para enlaces, texto e iconos; referencia del logo y botones del menú. |
 | [components/Topbar.jsx](components/Topbar.jsx) | Buscador, perfil y botones de la barra superior. | `placeholders`, presentación y callbacks. Los filtros se ejecutan en cada página. |
-| [components/NewJobForm.jsx](components/NewJobForm.jsx) | Crea pedidos desde el menú y desde una cotización. | `form`, controles, `change`, `submit`, precarga mediante `quote`. |
+| [components/NewJobForm.jsx](components/NewJobForm.jsx) | Crea pedidos con cantidad, peso y horas totales del lote. | `form`, `quantity`, `numeric`, `quoteDetails`, `submit`; conserva mano de obra de `quote` y bloquea sus parámetros económicos. |
 | [components/UI.jsx](components/UI.jsx) | Botones, tarjetas, etiquetas, interruptores y diálogos reutilizados. | `Button`, `PageHeader`, `StatCard`, `Badge`, `Switch`, `Modal`. Revisar todas las pantallas consumidoras. |
 | [components/Icon.jsx](components/Icon.jsx) | Dibuja los iconos SVG administrativos. | Mapa `paths` y componente `Icon`. |
 | [components/BarChart.jsx](components/BarChart.jsx) | Presenta gráficos de barras y tabla equivalente. | Configuración visual del gráfico. Las series y cifras llegan desde sus páginas. |
@@ -66,13 +66,24 @@ El recorrido general es `index.html → main.jsx → App.jsx → layout del perf
 | Archivo | Qué hace y cuándo abrirlo |
 | --- | --- |
 | [context/AppContext.js](context/AppContext.js) | Declara el contexto y el acceso `useAppData`. Abrir al cambiar el contrato de acceso a los datos. |
-| [context/AppProvider.jsx](context/AppProvider.jsx) | Mantiene materiales, pedidos, usuarios, ajustes e historial; expone setters, `notify`, `logActivity` y `money`. |
-| [data/initialData.js](data/initialData.js) | Define semillas `initialMaterials`, `initialOrders`, `initialUsers`, `initialSettings`, `initialActivity` y serie `reportData`. |
-| [utils/calculator.js](utils/calculator.js) | `parseSTL` lee geometría; `calculateQuote` estima horas, costos y recargo. No modifica las fórmulas de otros perfiles. |
+| [context/AppProvider.jsx](context/AppProvider.jsx) | Mantiene materiales, pedidos, usuarios, ajustes e historial; normaliza materiales y ajustes al cargar, y ajustes mediante `setSettings`; expone `notify`, `logActivity` y `money` como `formatCOP`. |
+| [data/initialData.js](data/initialData.js) | Define semillas administrativas y `reportData`; `initialMaterials` pasa por `normalizeAdminMaterials` para convertir sus precios originales USD. |
+| [utils/adminCurrency.js](utils/adminCurrency.js) | Define `ADMIN_CURRENCY`, `ADMIN_CURRENCY_SYMBOL` y `ADMIN_CURRENCY_LOCALE`; `formatCOP` presenta importes y `normalizeAdminSettings` fija COP y su símbolo conservando los demás campos del objeto. |
+| [utils/adminPricing.js](utils/adminPricing.js) | `MATERIAL_PRICE_LIST` (precios COP/kg de cada material, punto medio del rango), `applyMaterialListPrice`, `formatPriceReference`; `USD_TO_COP_RATE` y `convertUSDToCOP` solo para máquina/energía y materiales marcados USD; `normalizeAdminMaterials` migra semillas antiguas a la lista COP y añade ABS Premium una vez. |
+| [utils/adminLabor.js](utils/adminLabor.js) | `DEFAULT_LABOR_RATE_COP`, `materialFactors` y `estimateLabor`: estima preparación por lote, acabado por pieza y supervisión activa. Abrir para cambiar supuestos o tarifa inicial. |
+| [utils/calculator.js](utils/calculator.js) | `parseSTL` lee geometría; `calculateQuote` recibe gramos por pieza, cantidad y precio COP/kg; devuelve peso, horas y costos totales. Convierte máquina/energía USD y usa mano de obra local COP. |
 | [utils/export.js](utils/export.js) | Formato de descargas: `csvCell`, `exportCSV`, `exportExcel`, `exportPDF`. Las columnas y filas se preparan en cada página. |
 | [pages/administrador/Administrador.css](pages/administrador/Administrador.css) | Colores, variables, distribución, menú, barra, tablas, formularios, diálogos y responsive administrativos. |
 | [styles/native.css](styles/native.css) | Controles y utilidades visuales compartidas del administrador. |
 | [styles/admin-base.css](styles/admin-base.css) | Fuente base del área y centrado común de diálogos. |
+
+**Formato y conversión son distintos:** `adminCurrency.js` presenta COP con formato `es-CO`, incluso al cambiar de región. `adminPricing.js` convierte realmente los costos USD de la calculadora y los precios de materiales USD identificados: usa **3.530,93 COP/USD**, tasa fija del **11/12/2026**, con fuente en la [Superintendencia Financiera](https://www.superfinanciera.gov.co/CargaDriver/). No consulta una tasa en tiempo real.
+
+Los materiales con `currency: "COP"` no vuelven a convertirse. Sin marca, solo se convierten semillas con ID, nombre, unidad y precio originales exactos; los precios personalizados se conservan. `Materials.submit` recibe nuevos precios en COP y elimina la procedencia `priceConversion` al confirmar una edición. Los pedidos anteriores y los datos de otros perfiles permanecen intactos. CSV y XML conservan valores numéricos con encabezados COP.
+
+**Mano de obra del lote:** `adminLabor.js` estima tiempo activo según cantidad, peso por pieza como aproximación del tamaño, material, precisión de capa y tiempo de máquina. La tarifa inicial es **12.000 COP/h**, editable en Cálculos; es un supuesto configurable, no un precio de mercado. Para una pieza Onyx de 124,5 g, capa 0,1 mm y recargo del 25 %, estima unos **40,41 minutos activos**, cobra **COP 8.081,13** de mano de obra y totaliza **COP 336.315,21**.
+
+`quote.grams` y `quote.printHours` son totales del lote; `gramsPerUnit` y `printHoursPerUnit` conservan la base por pieza. `NewJobForm` guarda esos totales como `weight` y `hours`, además de cantidad y metadatos de mano de obra. Al provenir de cotización, bloquea cantidad, material, peso, horas, importe y recargo; se cambian en Cálculos para recalcular. `Orders.advance` descuenta `weight` directamente: **no debe volver a multiplicarlo por cantidad**. Los pedidos anteriores sin cantidad se muestran como una pieza.
 
 **Para no confundirte:** `pages/Materials.jsx` es administrativo; `pages/materiales/Materiales.jsx` es del operario. Lo mismo ocurre con `Orders.jsx` y `pedidos/Pedidos.jsx`.
 
@@ -186,7 +197,7 @@ Los archivos [pages/tecnico/Tecnico.jsx](pages/tecnico/Tecnico.jsx) y [Tecnico.c
 | [App.css](App.css) | Dimensiones del contenedor `root`. Se importa desde `App.jsx`. | Tamaño común del contenedor; no contiene el diseño particular de cada rol. |
 | [utils/session.js](utils/session.js) | Lectura, normalización y cierre de sesión local. | `ROLE_ALIASES`, `normalizeRole`, `rolePath`, `getSession`, `clearSession`. |
 | [utils/persistence.js](utils/persistence.js) | Lectura/escritura y protección básica de datos incompatibles. | `decodePersistentValue`, `readPersistentValue`, `writePersistentValue`, `persistentErrorMessage`. |
-| [hooks/usePersistentState.js](hooks/usePersistentState.js) | Conecta estado React con almacenamiento local. | Guardado del administrador y carrito público; revisar sus consumidores antes de cambiarlo. |
+| [hooks/usePersistentState.js](hooks/usePersistentState.js) | Conecta estado React con almacenamiento local; admite un tercer argumento opcional `normalize` en la lectura inicial. | Administración lo usa para ajustes y materiales USD reconocidos; `AppProvider.setSettings` normaliza cambios posteriores de ajustes. El carrito conserva su uso sin normalizador. |
 | [hooks/useLocalStorage.js](hooks/useLocalStorage.js) | Hook conservado para valores JSON, sin consumidores actuales en `src`. | Editarlo no cambia las pantallas que usan `usePersistentState`. |
 | [components/Navbar.jsx](components/Navbar.jsx) | Archivo conservado con orientación; no exporta un componente activo. | Para menú público usa `components/navbar/Navbar.jsx`; para administrador, `Topbar.jsx`. |
 | [index.html](../index.html) | Documento de entrada, título de pestaña, metadatos y favicon. | Cambio de título, descripción, icono o color del navegador. |

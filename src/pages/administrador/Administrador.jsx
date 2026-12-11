@@ -203,9 +203,9 @@ export default function Administrador({ user: authenticatedUser, onLogout }) {
             </p>
             <h3>Preferencias regionales</h3>
             <p>
-              El idioma configura el formato de números y fechas; la interfaz
-              está en español. La moneda cambia el símbolo y la denominación,
-              sin convertir precios.
+              El idioma configura los formatos regionales y de fechas; la
+              interfaz está en español. Todos los importes del administrador
+              se muestran en pesos colombianos (COP), con formato de Colombia.
             </p>
             <Button
               variant="outline-primary"

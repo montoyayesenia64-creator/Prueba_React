@@ -2,12 +2,19 @@
  * Módulo: Administrador: geometría STL y cotización.
  * Este archivo: Contiene funciones numéricas independientes de React para volumen y precio estimado.
  * Cambiar aquí: Formato y volumen del modelo: parseSTL. Tarifas, horas, costos y recargo: calculateQuote.
- * También: Densidad, relleno, parámetros visibles y archivo elegido están en Calculator.jsx.
+ * También: adminLabor.js estima minutos activos del lote; Calculator.jsx recoge cantidad y tarifa COP/h.
  * Revisar también: src/pages/Calculator.jsx; src/components/NewJobForm.jsx; tests/business.test.js.
  * Alcance: No cambia las fórmulas independientes del cliente o del operario.
  * Índice del proyecto: src/UBICACION_DEL_CODIGO.md.
  * FIN GUIA DE UBICACION
  */
+import {
+  convertUSDToCOP,
+  materialListPricePerKg,
+  roundCOP,
+} from "./adminPricing.js";
+import { DEFAULT_LABOR_RATE_COP, estimateLabor } from "./adminLabor.js";
+
 /**
  * @file Funciones de geometría y costos sin dependencias de React ni del DOM.
  * Sus resultados alimentan Calculator.jsx y se verifican con business.test.js.
@@ -71,43 +78,68 @@ export function parseSTL(buffer) {
   return { volumeCm3, triangles: count };
 }
 /**
- * Estima costos con las tarifas de la cotización de referencia.
+ * Estima el lote en COP: tarifas de máquina/energía convertidas y trabajo manual local.
  * Una capa mayor reduce las horas estimadas. El porcentaje es recargo sobre
  * costo, no margen sobre ventas; no incluye impuestos, soportes ni transporte.
  * La interfaz debe validar rangos y finitud antes de generar pedidos o PDF.
  * @param {object} options Parámetros técnicos y económicos.
- * @param {number} [options.grams=124.5] Peso estimado en gramos.
- * @param {number} [options.price=420] Precio por kilogramo, en la moneda elegida.
+ * @param {number} [options.grams=124.5] Peso estimado POR PIEZA en gramos.
+ * @param {number} [options.price] Precio por kilogramo en COP; por defecto, referencia COP de Onyx.
  * @param {number} [options.layer=0.1] Altura de capa positiva en milímetros.
- * @param {number} [options.laborHours=2.5] Horas de trabajo posterior a impresión.
+ * @param {number} [options.quantity=1] Cantidad entera de piezas del lote (1 a 1000).
+ * @param {string} [options.materialType="Onyx"] Tipo de material para estimar acabado.
+ * @param {number} [options.laborRate=12000] Tarifa de trabajo manual en COP/h.
  * @param {number} [options.margin=25] Recargo porcentual aplicado al subtotal.
  * @returns {{grams: number, printHours: number, material: number, machine: number,
- * electricity: number, labor: number, subtotal: number, markup: number, total: number}}
+ * electricity: number, labor: number, laborHours: number, laborRate: number,
+ * quantity: number, gramsPerUnit: number, printHoursPerUnit: number,
+ * subtotal: number, markup: number, total: number, unitTotal: number}} Importes en COP;
+ * grams, printHours y total representan el lote completo.
  */
 export function calculateQuote({
   grams = 124.5,
-  price = 420,
+  price = materialListPricePerKg("Onyx Fibra de Carbono"),
   layer = 0.1,
-  laborHours = 2.5,
+  quantity = 1,
+  materialType = "Onyx",
+  laborRate = DEFAULT_LABOR_RATE_COP,
   margin = 25,
 }) {
   // Referencia: 124.5 g, capa 0.1 mm y duración de 14 h 22 min.
-  const printHours = (grams / 124.5) * (14 + 22 / 60) * (0.1 / layer);
-  const material = (grams / 1000) * price;
-  const machine = printHours * (18.5 / (14 + 22 / 60));
-  const electricity = printHours * (3.12 / (14 + 22 / 60));
-  const labor = laborHours * 35;
-  const subtotal = material + machine + electricity + labor;
-  const markup = (subtotal * margin) / 100;
+  const printHoursPerUnit = (grams / 124.5) * (14 + 22 / 60) * (0.1 / layer);
+  const laborDetails = estimateLabor({
+    gramsPerUnit: grams,
+    quantity,
+    layer,
+    materialType,
+    printHoursPerUnit,
+    laborRate,
+  });
+  const totalGrams = grams * quantity;
+  const printHours = printHoursPerUnit * quantity;
+  // Material, máquina y electricidad son totales del lote; la preparación manual se cobra una vez.
+  const material = roundCOP((totalGrams / 1000) * price);
+  const machine = convertUSDToCOP(printHours * (18.5 / (14 + 22 / 60)));
+  const electricity = convertUSDToCOP(printHours * (3.12 / (14 + 22 / 60)));
+  const labor = laborDetails.cost;
+  const subtotal = roundCOP(material + machine + electricity + labor);
+  const markup = roundCOP((subtotal * margin) / 100);
   return {
-    grams,
+    quantity,
+    grams: totalGrams,
+    gramsPerUnit: grams,
     printHours,
+    printHoursPerUnit,
     material,
     machine,
     electricity,
     labor,
+    laborHours: laborDetails.hours,
+    laborRate: laborDetails.rate,
+    laborDetails,
     subtotal,
     markup,
-    total: subtotal + markup,
+    total: roundCOP(subtotal + markup),
+    unitTotal: roundCOP((subtotal + markup) / quantity),
   };
 }

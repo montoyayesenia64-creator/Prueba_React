@@ -423,7 +423,7 @@ const adminPages = [
   ["dashboard", "Dashboard Ejecutivo"],
   ["materiales", "Gestión Maestra de Materiales"],
   ["pedidos", "Gestión de Pedidos"],
-  ["calculos", "Calculadora de Costos de Impresión"],
+  ["calculos", "Calculadora de Costos de Impresión (COP)"],
   ["reportes", "Análisis de Desempeño"],
   ["usuarios", "Gestión de Usuarios"],
   ["configuracion", "Configuración General"],

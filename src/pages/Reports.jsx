@@ -49,6 +49,7 @@ export default function Reports({ search }) {
     setExporting(true);
     try {
       await exportPDF("analisis-printsmart", "Análisis de Desempeño", [
+        "Moneda: COP (pesos colombianos)",
         `Periodo: ${period} 2023 / Cliente: ${client}`,
         `Ingresos: ${money(total)}`,
         `Gastos de material: ${money(expenses)}`,
@@ -104,7 +105,7 @@ export default function Reports({ search }) {
           onClick={() => {
             exportExcel(
               "analisis-printsmart",
-              ["Mes", "Cliente", "Ingresos", "Gastos", "Resultado"],
+              ["Mes", "Cliente", "Ingresos (COP)", "Gastos (COP)", "Resultado (COP)"],
               filtered.map((item) => [
                 item.month,
                 item.client,
@@ -124,7 +125,7 @@ export default function Reports({ search }) {
       </PageHeader>
       <div className="stats-grid">
         <StatCard
-          label="Ingresos totales"
+          label="Ingresos totales (COP)"
           value={money(total, 0)}
           icon="currency-dollar"
           change="+12.5%"
@@ -155,7 +156,7 @@ export default function Reports({ search }) {
       </div>
       <div className="dashboard-grid">
         <BarChart
-          title="Ingresos vs Gastos de Material"
+          title="Ingresos vs Gastos de Material (COP)"
           labels={filtered.map((item) => item.month)}
           max={200000}
           series={[

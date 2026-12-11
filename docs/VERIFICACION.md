@@ -1,5 +1,49 @@
 # Verificación de PrintSmart 3D
 
+## Mano de obra variable por lote — 11 de diciembre de 2026
+
+El cotizador administrativo estima trabajo manual mediante `src/utils/adminLabor.js`: preparación compartida de 8 minutos, acabado por pieza ajustado según peso/tamaño aproximado, material y capa, y supervisión equivalente al 2 % del tiempo total de impresión. La tarifa inicial editable es **COP 12.000/h**. Los coeficientes son supuestos ilustrativos para cotizar; no representan mediciones automáticas ni precios de mercado.
+
+La referencia de una pieza Onyx de 124,5 g y capa de 0,1 mm ahora estima **40,41 minutos de trabajo activo**, **COP 8.081,13 de mano de obra** y **COP 336.315,21 de total** con recargo del 25 %. Se sustituyeron las antiguas 2,5 horas manuales a 35 USD/h.
+
+- `npm.cmd test`: **44/44 aprobadas**. Incluye mano de obra variable, preparación compartida, factores, tarifas cero, validaciones, cotización por lote, suma de rubros y geometría STL.
+- `npm.cmd run lint` y `npm.cmd run build`: correctos. Permanece el aviso de tamaño de algunos archivos JavaScript generados.
+- `node scripts/check-integration.mjs`: **137 importaciones y 64 recursos**, un router y una entrada.
+- Edge, perfil exclusivo `.qa/admin-labor-profile`: siete comprobaciones aprobadas, sin errores de consola. Se verificaron cambios de cantidad, material, capa y tarifa, entrada inválida sin caída de pantalla, PDF, creación de pedido, CSV, compatibilidad con pedidos históricos y móvil sin desbordamiento horizontal.
+- Un lote de 10 piezas de 124,5 g guarda cantidad **10**, peso total **1245 g**, horas totales, importe total y los metadatos de mano de obra. Al iniciar producción, el inventario pasó de **20 kg a 18,755 kg**; completar el trabajo no volvió a descontarlo.
+- Los valores derivados de una cotización quedan de solo lectura en el formulario de pedido; se modifican en Cálculos para evitar precios desactualizados. El alta manual permite introducir cantidad, peso, tiempo y precio totales.
+- Los pedidos antiguos sin cantidad muestran **1 pieza**. Los otros perfiles no tienen cambios en el diff.
+
+Evidencias locales excluidas de Git: `.qa/admin-labor-verification/result.json`, `calculos-lote10.png`, `calculos-movil.png`, PDF y CSV descargados. Recorrido ejecutado: `.qa/verify-admin-labor.mjs`. Las referencias de precio de las secciones siguientes son verificaciones históricas anteriores a este modelo de mano de obra.
+
+## Conversión efectiva de Cálculos del administrador — 11 de diciembre de 2026
+
+Se convirtió el valor numérico de las tarifas USD del cotizador administrativo mediante la tasa fija **1 USD = 3.530,93 COP**, con vigencia del **11/12/2026**, verificada en la [Superintendencia Financiera](https://www.superfinanciera.gov.co/CargaDriver/). La tasa, fecha y fuente se conservan en `src/utils/adminPricing.js` y se identifican en pantalla y PDF; no existe actualización automática diaria.
+
+La cotización de referencia ahora suma **COP 712.409,28**. Cada rubro y el recargo se redondean a centavos para que su suma coincida con el total. Los precios USD declarados y las semillas antiguas reconocidas de materiales se convierten una sola vez y se marcan COP, conservando existencias y datos adicionales. Los precios ya marcados COP y los pedidos anteriores permanecen intactos.
+
+- `npm.cmd test`: **33/33 aprobadas**, con conversión, redondeo, migración de los seis materiales, ausencia de doble conversión y conservación de registros propios.
+- `npm.cmd run lint` y `npm.cmd run build`: correctos. La compilación conserva su aviso por tamaño de algunos archivos JavaScript generados.
+- `node scripts/check-integration.mjs`: **134 importaciones y 64 recursos** comprobados; un router y una entrada.
+- Navegador Edge con perfil exclusivo `.qa/cop-calculos-profile`: cotización completa, tasa visible, persistencia tras recarga sin segunda conversión, PDF con total/tasa y creación real de un pedido local por **712409.28 COP**. El pedido histórico de prueba conservó su importe anterior.
+- La edición del material Onyx convertido por **COP 1.482.990,60/kg** sigue siendo válida tras ampliar el máximo admitido del campo. Se comprobaron precios propios en COP, stock y proveedor conservados, además de una clave de datos del cliente intacta.
+- Cero errores de consola durante el recorrido. `git diff` confirma que las calculadoras del operario no tienen cambios.
+
+Evidencias locales excluidas de Git: `.qa/cop-calculos-admin-fx/result.json`, `calculos-cop.png` y `cotizacion-printsmart.pdf`. Recorrido ejecutado: `.qa/verify-calculators-cop.mjs`. Las comprobaciones siguientes describen etapas anteriores; la sección de formato por sí sola no implicaba esta conversión numérica.
+
+## Moneda administrativa fija en COP — 11 de diciembre de 2026
+
+El administrador utiliza `formatCOP` de `src/utils/adminCurrency.js`: moneda COP explícita y formato colombiano `es-CO`, independiente de la preferencia regional. La configuración monetaria es de solo lectura. Los ajustes compatibles de versiones anteriores se normalizan al iniciar y al guardar, conservando los demás campos y los importes numéricos; no se aplica un tipo de cambio. Los importes reconocibles de descripciones históricas también se presentan en COP sin modificar su texto almacenado.
+
+- `npm.cmd test`: **26/26 pruebas aprobadas**, incluidas seis regresiones de formato, ajustes anteriores, protección de datos y presentación histórica.
+- `npm.cmd run lint`: correcto. `npm.cmd run build`: correcto; permanece el aviso por tamaño de algunos archivos JavaScript generados.
+- `node scripts/check-integration.mjs`: **129 importaciones y 64 recursos** comprobados; un router y una entrada.
+- Edge con perfil exclusivo `.qa/cop-admin-profile`: nueve comprobaciones del flujo monetario aprobadas, sin errores de consola. Se verificaron ajustes anteriores USD → COP, conservación de región y preferencias, dashboard, ejes y tooltips del gráfico, tabla accesible, materiales y pedidos, cotizador y formulario de alta, informes, configuración de solo lectura y acceso a usuarios.
+- Descargas reales: PDF de dashboard, cotización e informes con COP; CSV de inventario/pedidos y XML de informes con encabezados COP y valores numéricos conservados.
+- Cambiar la región y recargar mantuvo COP; los precios y totales de prueba permanecieron intactos. Los ajustes con JSON corrupto se conservaron sin sobrescritura y la interfaz de respaldo continuó mostrando COP.
+
+Evidencias locales excluidas de Git: `.qa/cop-admin-verification/result.json`, `configuracion-cop.png` y descargas en esa carpeta. Se ejecutó `.qa/verify-admin-cop.mjs` sobre el perfil exclusivo de prueba. El script administrativo histórico también se adaptó a la moneda de solo lectura. No se verificaron tipos de cambio ni servicios externos porque esta modificación fija la moneda de presentación del prototipo.
+
 ## Entrada directa y preparación del login — 2 de diciembre de 2026
 
 Se retiraron la pantalla «Entrar a la demostración» y el control de sesión ficticia basado en `printsmart.signedout`. El panel recibe opcionalmente `user` y `onLogout`; el cierre queda deshabilitado hasta conectar el login.

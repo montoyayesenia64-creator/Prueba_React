@@ -10,7 +10,7 @@
  * FIN GUIA DE UBICACION */
 /**
  * @file Inventario: registro, edición, filtros, alertas y exportación de materiales.
- * El precio y el punto de re-pedido usan la unidad del registro, kg o L.
+ * El precio se expresa en COP por kg o L; el re-pedido usa esa unidad de stock.
  */
 import { useState } from "react";
 import { useAppData } from "../context/AppContext";
@@ -23,13 +23,14 @@ import {
   EmptyState,
 } from "../components/UI";
 import { exportCSV } from "../utils/export";
-/** Borrador inicial; los campos numéricos se convierten al guardar. */
+import { formatPriceReference } from "../utils/adminPricing";
+/** Borrador inicial; el precio nuevo se introduce en COP y se convierte a número al guardar. */
 const blank = {
   name: "",
   type: "PLA",
   color: "#500088",
   stock: "1.0",
-  price: "24.90",
+  price: "",
   supplier: "",
   reorder: "3.0",
   expiry: "",
@@ -95,10 +96,16 @@ export default function Materials({ search }) {
       supplier: form.supplier.trim(),
       stock: Number(form.stock),
       price: Number(form.price),
+      currency: "COP",
       reorder: Number(form.reorder),
       detail: `${form.type} • ${form.unit === "kg" ? "Filamento" : "Resina"}`,
       id: editing || `MAT-${crypto.randomUUID().slice(0, 8)}`,
     };
+    // El precio confirmado en COP reemplaza la procedencia de una conversión anterior.
+    delete item.priceConversion;
+    // La referencia de lista solo se conserva si el precio no se modificó.
+    const original = materials.find((material) => material.id === editing);
+    if (!original || original.price !== item.price) delete item.priceReference;
     setMaterials((previous) =>
       editing
         ? previous.map((material) =>
@@ -153,7 +160,7 @@ export default function Materials({ search }) {
         "Stock",
         "Unidad",
         "Re-pedido",
-        "Precio",
+        "Precio unitario (COP por kg o L)",
         "Estado",
         "Caducidad",
       ],
@@ -179,7 +186,7 @@ export default function Materials({ search }) {
       />
       <div className="stats-grid">
         <StatCard
-          label="Valor total stock"
+          label="Valor total stock (COP)"
           value={money(value, 0)}
           icon="currency-dollar"
           change="+4.2%"
@@ -250,7 +257,7 @@ export default function Materials({ search }) {
                   <th>Proveedor</th>
                   <th>Stock</th>
                   <th>Re-pedido</th>
-                  <th>Precio/kg</th>
+                  <th>Precio unitario (COP)</th>
                   <th>Estado</th>
                 </tr>
               </thead>
@@ -281,7 +288,14 @@ export default function Materials({ search }) {
                       <td>
                         {item.reorder.toFixed(1)} {item.unit}
                       </td>
-                      <td>{money(item.price)}</td>
+                      <td>
+                        {money(item.price)} / {item.unit}
+                        {item.priceReference && (
+                          <small className="d-block muted">
+                            {formatPriceReference(item.priceReference)}
+                          </small>
+                        )}
+                      </td>
                       <td>
                         <Badge tone={tone}>{label}</Badge>
                       </td>
@@ -367,13 +381,13 @@ export default function Materials({ search }) {
                 />
               </label>
               <label className="col-6">
-                Precio / Kg o L
+                Precio unitario (COP/{form.unit})
                 <input
                   required
                   name="price"
                   type="number"
                   min="0.01"
-                  max="1000000"
+                  max="1000000000"
                   step="0.01"
                   className="form-control"
                   value={form.price}
@@ -511,9 +525,15 @@ export default function Materials({ search }) {
               </dd>
             </div>
             <div>
-              <dt>Precio por {selected.unit}</dt>
+              <dt>Precio unitario (COP/{selected.unit})</dt>
               <dd>{money(selected.price)}</dd>
             </div>
+            {selected.priceReference && (
+              <div>
+                <dt>Referencia de lista (COP)</dt>
+                <dd>{formatPriceReference(selected.priceReference)}</dd>
+              </div>
+            )}
             <div>
               <dt>Caducidad</dt>
               <dd>{selected.expiry || "Sin fecha"}</dd>

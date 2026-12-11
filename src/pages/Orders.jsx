@@ -120,12 +120,22 @@ export default function Orders({ search }) {
   const csv = () => {
     exportCSV(
       "pedidos-printsmart",
-      ["ID", "Cliente", "Contacto", "Modelo", "Recargo (%)", "Estado", "Total"],
+      [
+        "ID",
+        "Cliente",
+        "Contacto",
+        "Modelo",
+        "Cantidad de piezas",
+        "Recargo (%)",
+        "Estado",
+        "Total (COP)",
+      ],
       filtered.map((item) => [
         item.id,
         item.client,
         item.contact,
         item.model,
+        Number.isInteger(item.quantity) && item.quantity > 0 ? item.quantity : 1,
         item.margin,
         item.status,
         item.amount,
@@ -269,15 +279,25 @@ export default function Orders({ search }) {
                   <dd>{selected.material}</dd>
                 </div>
                 <div>
-                  <dt>Consumo estimado</dt>
+                  <dt>Cantidad de piezas</dt>
+                  <dd>{Number.isInteger(selected.quantity) && selected.quantity > 0 ? selected.quantity : 1}</dd>
+                </div>
+                <div>
+                  <dt>Consumo total estimado</dt>
                   <dd>{selected.weight} g</dd>
                 </div>
                 <div>
-                  <dt>Impresión</dt>
+                  <dt>Impresión total del lote</dt>
                   <dd>{selected.hours.toFixed(2)} h</dd>
                 </div>
+                {Number.isFinite(selected.labor) && (
+                  <div>
+                    <dt>Mano de obra estimada del lote (COP)</dt>
+                    <dd>{money(selected.labor)}</dd>
+                  </div>
+                )}
                 <div>
-                  <dt>Total cotizado</dt>
+                  <dt>Total cotizado (COP)</dt>
                   <dd>
                     <strong>{money(selected.amount)}</strong>
                   </dd>

@@ -1,10 +1,10 @@
 /* GUIA DE UBICACION
  * Módulo: administrador; ruta /admin/configuracion.
  * Este archivo: preferencias monetarias y regionales, mantenimiento y limpieza de cachés temporales.
- * Cambiar aquí: saveCurrency y saveRegion para guardar preferencias; sections y matches para la búsqueda.
+ * Cambiar aquí: saveRegion para preferencias; COP es fijo y lo define src/utils/adminCurrency.js.
  * También aquí: optimize para cachés printsmart-temp-; interruptor maintenance para vista de demostración.
  * Revisar también: src/context/AppProvider.jsx, money; src/pages/administrador/Administrador.jsx, previewRole.
- * Datos/impacto: moneda no convierte importes; región no traduce textos; el medidor de GB es ilustrativo.
+ * Datos/impacto: importes siempre en COP; región no traduce textos; el medidor de GB es ilustrativo.
  * Estilos: src/pages/administrador/Administrador.css; valores iniciales en src/data/initialData.js.
  * Índice: src/UBICACION_DEL_CODIGO.md
  * FIN GUIA DE UBICACION */
@@ -15,27 +15,19 @@
 import { useState } from "react";
 import { useAppData } from "../context/AppContext";
 import { PageHeader, Button, Icon, Switch, EmptyState } from "../components/UI";
+import { ADMIN_CURRENCY } from "../utils/adminCurrency";
 /** @param {{search: string}} props Búsqueda que muestra u oculta tarjetas de ajustes. */
 export default function Settings({ search }) {
   const { settings, setSettings, notify, logActivity } = useAppData();
-  const [currency, setCurrency] = useState(settings.currency);
-  const [symbol, setSymbol] = useState(settings.symbol);
   const [language, setLanguage] = useState(settings.language);
   const [timezone, setTimezone] = useState(settings.timezone);
   const [optimizing, setOptimizing] = useState(false);
   /** Compara la consulta con las palabras clave de cada tarjeta. */
   const matches = (text) => text.toLowerCase().includes(search.toLowerCase());
-  /** Guarda denominación y símbolo sin aplicar un tipo de cambio a los importes. */
-  const saveCurrency = (event) => {
-    event.preventDefault();
-    if (!symbol.trim()) return;
-    setSettings({ ...settings, currency, symbol: symbol.trim() });
-    notify("Moneda y símbolo guardados.");
-  };
-  /** Cambia los formatos de números/fechas; no traduce los textos de la interfaz. */
+  /** Guarda la región y zona horaria; la presentación monetaria permanece en COP y es-CO. */
   const saveRegion = (event) => {
     event.preventDefault();
-    setSettings({ ...settings, language, timezone });
+    setSettings((previous) => ({ ...previous, language, timezone }));
     notify("Preferencias regionales guardadas.");
   };
   /**
@@ -79,7 +71,7 @@ export default function Settings({ search }) {
       <div className="settings-top-grid">
         {matches(sections[0]) && (
           <section className="surface currency-card">
-            <form onSubmit={saveCurrency}>
+            <div>
               <div className="card-heading">
                 <h2>
                   <span className="icon-tile purple">
@@ -87,41 +79,30 @@ export default function Settings({ search }) {
                   </span>
                   Configuración de Moneda
                 </h2>
-                <Button type="submit">Guardar Cambios</Button>
               </div>
               <p className="muted">
-                Define la moneda principal para los cálculos de costos y
-                facturación.
+                Todos los importes del administrador se expresan en pesos
+                colombianos (COP), con formato numérico de Colombia.
               </p>
               <div className="currency-fields">
                 <label>
                   MONEDA DEL SISTEMA
-                  <select
-                    className="form-select"
-                    value={currency}
-                    onChange={(event) => {
-                      setCurrency(event.target.value);
-                      setSymbol(event.target.value === "EUR" ? "€" : "$");
-                    }}
-                  >
-                    <option value="COP">Peso Colombiano (COP)</option>
-                    <option value="USD">Dólar Estadounidense (USD)</option>
-                    <option value="EUR">Euro (EUR)</option>
-                    <option value="MXN">Peso Mexicano (MXN)</option>
-                  </select>
+                  <input
+                    className="form-control"
+                    value="Peso colombiano (COP)"
+                    readOnly
+                  />
                 </label>
                 <label>
-                  SÍMBOLO
+                  CÓDIGO DE MONEDA
                   <input
-                    required
-                    maxLength="5"
                     className="form-control"
-                    value={symbol}
-                    onChange={(event) => setSymbol(event.target.value)}
+                    value={ADMIN_CURRENCY}
+                    readOnly
                   />
                 </label>
               </div>
-            </form>
+            </div>
           </section>
         )}
         {matches(sections[1]) && (
