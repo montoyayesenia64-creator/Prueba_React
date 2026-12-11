@@ -1,4 +1,14 @@
 /* scope: .operario-scope */
+/* GUIA DE UBICACION
+ * Módulo: Operario; diseño del área.
+ * Este archivo: Estructura, menú, cabecera, avisos y estilos compartidos de pantallas operativas.
+ * Se abre desde: Importado por src/pages/operario/Operario.jsx.
+ * Cambiar aquí: .operario-layout; .operario-sidebar; .operario-header; .operario-content; @media.
+ * Revisar también: src/pages/operario/Operario.jsx; src/styles/operario-base.css; src/pages/iniciooperario/InicioOperario.css.
+ * Datos e impacto: Los selectores quedan dentro de .operario-scope; cambios compartidos afectan varias páginas del operario.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 
 /* =========================================
    ESTILOS GENERALES DEL OPERARIO

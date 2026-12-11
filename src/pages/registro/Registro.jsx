@@ -1,3 +1,14 @@
+/* GUIA DE UBICACION
+ * Módulo: registro público; ruta /registro.
+ * Este archivo: src/pages/registro/Registro.jsx.
+ * Cambiar aquí: registrarUsuario valida obligatorios, teléfono y contraseñas.
+ * correosExistentes contiene correos de prueba; nuevoUsuario prepara los datos del cliente.
+ * Los estados y el JSX definen campos, visibilidad de contraseña y mensajes.
+ * Revisar también: src/pages/registro/Registro.css; src/pages/login/Login.jsx.
+ * Datos y alcance: valida un registro de demostración; no guarda ni crea una cuenta real.
+ * Un nuevo campo requiere revisar estado, input y validación; el acceso tiene otra lógica.
+ * Índice general: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION */
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Registro.css";

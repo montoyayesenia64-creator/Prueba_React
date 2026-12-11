@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Técnico; inventario de equipos.
+ * Este archivo: Alta, edición, fotografía, búsqueda y baja de impresoras.
+ * Se abre desde: Ruta /tecnico/impresoras.
+ * Cambiar aquí: formularioInicial; abrirFormulario; guardarImpresora; guardarEnAlmacenamiento; darDeBaja.
+ * Revisar también: src/styles/tecnico/Impresoras.css; src/pages/tecnico/Mantenimientos.jsx; src/utils/persistence.js.
+ * Datos e impacto: Clave local impresoras; conservar campos al editar y bloquear baja con intervención abierta.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 import { useState } from "react";
 import {
   persistentErrorMessage,

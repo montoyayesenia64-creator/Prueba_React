@@ -1,3 +1,14 @@
+/* GUIA DE UBICACION
+ * Módulo: zona pública; ruta / y secciones inicio, catalogo, nosotros y contacto.
+ * Este archivo: src/pages/inicio/Inicio.jsx.
+ * Cambiar aquí: productos para nombres, precios y fotografías de la vitrina.
+ * TarjetaProducto organiza cada tarjeta; siguienteImagen y anteriorImagen cambian fotos.
+ * agregarCarrito entrega el producto; Inicio dibuja presentación, servicios y contacto.
+ * Revisar también: src/pages/inicio/Inicio.css; src/components/navbar/Navbar.jsx.
+ * Datos y alcance: catálogo fijo; carrito y cantidades se gestionan en src/App.jsx.
+ * Recursos: public/Imagenes/; este catálogo es distinto de src/pages/cliente/Cliente.jsx.
+ * Índice general: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION */
 import { useState } from "react";
 import { Link } from "react-router-dom";
 

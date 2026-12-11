@@ -1,4 +1,14 @@
 /* scope: .operario-scope */
+/* GUIA DE UBICACION
+ * Módulo: Operario; diseño del selector.
+ * Este archivo: Contenedor y pestañas de las dos calculadoras operativas.
+ * Se abre desde: Importado por src/pages/calculos/Calculos.jsx, también usado dentro del modal de Impresiones.
+ * Cambiar aquí: .calculos-container; .calculos-header; .calculos-tabs; @media.
+ * Revisar también: src/pages/calculos/Calculos.jsx; src/pages/calculos/CalcularCostos.css; src/pages/calculos/CalculadoraCostos.css.
+ * Datos e impacto: Estilos dentro de .operario-scope; revisar ruta de cálculos y modal al ajustar medidas.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 
 /* CONTENEDOR GENERAL */
 :where(.operario-scope) .calculos-container {

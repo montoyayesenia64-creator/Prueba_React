@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: administrador; ruta /admin/dashboard.
+ * Este archivo: indicadores ejecutivos, búsqueda, gráfico y PDF del panel.
+ * Cambiar aquí: addedRevenue, active, stock e income para las tarjetas; days y factor para periodos.
+ * También aquí: matches y filteredActivity para búsquedas; pdf y series del gráfico para salidas.
+ * Revisar también: src/context/AppProvider.jsx; src/components/BarChart.jsx; src/components/ActivityList.jsx.
+ * Datos/impacto: combina registros administrativos locales con bases históricas de ejemplo.
+ * Estilos: src/pages/administrador/Administrador.css; no es el dashboard técnico ni el del cliente.
+ * Índice: src/UBICACION_DEL_CODIGO.md
+ * FIN GUIA DE UBICACION */
 /**
  * @file Resumen ejecutivo con agregados de ejemplo y cambios del estado local.
  * La telemetría, variaciones y serie histórica son ilustrativas; no hay conexión

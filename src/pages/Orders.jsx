@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: administrador; ruta /admin/pedidos.
+ * Este archivo: consulta, detalle, aprobaciones, rechazo y CSV de pedidos administrativos.
+ * Cambiar aquí: tones y nextStatus para estados; advance para transiciones y descuento de stock.
+ * También aquí: filtered, pending, average, queue y csv para búsquedas, indicadores y exportación.
+ * Revisar también: src/components/NewJobForm.jsx para crear pedidos; src/pages/Dashboard.jsx para indicadores.
+ * Datos/impacto: advance usa el material por nombre y convierte gramos a kg o litros; no controla impresoras físicas.
+ * Estilos: src/pages/administrador/Administrador.css; pages/pedidos/Pedidos.jsx pertenece al operario.
+ * Índice: src/UBICACION_DEL_CODIGO.md
+ * FIN GUIA DE UBICACION */
 /**
  * @file Gestión de pedidos y avance por revisión técnica, finanzas y producción.
  * Los pedidos se crean en NewJobForm; aquí se seleccionan, aprueban o rechazan.

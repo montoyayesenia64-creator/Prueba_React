@@ -1,3 +1,14 @@
+/* GUIA DE UBICACION
+ * Módulo: acceso público; ruta /login.
+ * Este archivo: src/pages/login/Login.jsx.
+ * Cambiar aquí: usuarios contiene las cuentas provisionales; iniciarSesion valida el acceso.
+ * usuarioSesion define los datos guardados; el JSX contiene campos y mensajes.
+ * La redirección usa rolePath; no se decide cambiando solo el texto del rol visible.
+ * Revisar también: src/pages/login/Login.css; src/utils/session.js; src/App.jsx.
+ * Datos y alcance: usuarioPrintSmart en localStorage; no hay autenticación remota.
+ * Registrar usuarios en otra pantalla no modifica las cuentas provisionales de este archivo.
+ * Índice general: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION */
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { rolePath } from "../../utils/session.js";

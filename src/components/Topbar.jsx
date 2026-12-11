@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: administrador; barra superior usada por Administrador.jsx.
+ * Este archivo: buscador controlado, botones de notificación e historial y presentación del perfil.
+ * Cambiar aquí: placeholders para ayuda por sección; JSX del input y usuario-perfil para apariencia.
+ * También aquí: callbacks onSearch, onNotifications, onHistory, onProfile y onMenu para interacción.
+ * Revisar también: src/pages/administrador/Administrador.jsx para estado y diálogos; página destino para el filtro.
+ * Datos/impacto: no filtra colecciones ni modifica el perfil; recibe datos y comunica eventos.
+ * Estilos: src/pages/administrador/Administrador.css; no es la Navbar pública ni la técnica.
+ * Índice: src/UBICACION_DEL_CODIGO.md
+ * FIN GUIA DE UBICACION */
 /** @file Barra superior compartida: buscador controlado, avisos y perfil. */
 import { Icon } from "./UI";
 // Ayudas del buscador según la sección; el filtrado se realiza en cada página.

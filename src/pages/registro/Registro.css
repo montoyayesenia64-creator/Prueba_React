@@ -1,4 +1,15 @@
 /* scope: .public-scope */
+/* GUIA DE UBICACION
+ * Módulo: diseño del registro público.
+ * Este archivo: src/pages/registro/Registro.css.
+ * Cambiar aquí: .registro-contenedor, .registro-tarjeta y .registro-presentacion.
+ * .registro-formulario, .registro-campo y .registro-contrasena organizan los controles.
+ * Busca la clase del elemento y los bloques @media para adaptar la pantalla.
+ * Revisar también: src/pages/registro/Registro.jsx; src/styles/public-base.css.
+ * Datos y alcance: presentación dentro de .public-scope; no crea cuentas ni valida datos.
+ * El encabezado público conserva su hoja en src/components/navbar/Navbar.css.
+ * Índice general: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION */
 
 /* ==========================================
    CONTENEDOR PRINCIPAL DEL REGISTRO

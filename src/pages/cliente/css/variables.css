@@ -1,4 +1,15 @@
 /* scope: .cliente-scope */
+/* GUIA DE UBICACION
+ * Módulo: variables y utilidades visuales del cliente.
+ * Este archivo: src/pages/cliente/css/variables.css.
+ * Cambiar aquí: --purple-*, --text-*, --bg, --border, --fuente y medidas de layout.
+ * Busca las utilidades fw-, texto- y los selectores que consuman cada variable.
+ * Cliente.css define también variables --cl-*; cambiar una familia no sustituye la otra.
+ * Revisar también: src/pages/cliente/css/Cliente.css; src/pages/cliente/Cliente.jsx.
+ * Datos y alcance: las variables están en .cliente-scope; no cambian todos los perfiles.
+ * Confirma la variable realmente usada por el elemento antes de ajustar la paleta.
+ * Índice general: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION */
 /* VARIABLES GLOBALES
    Aquí defines los colores y tamaños del sitio.
    Cambiar un valor aquí lo cambia EN TODO EL SITIO.*/

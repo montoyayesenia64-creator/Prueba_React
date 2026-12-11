@@ -1,4 +1,15 @@
 /* scope: .cliente-scope */
+/* GUIA DE UBICACION
+ * Módulo: apertura y cierre del menú lateral del cliente.
+ * Este archivo: src/pages/cliente/css/sidebar_toggle.css.
+ * Cambiar aquí: .cliente-portal.sidebar-oculto, .cl-sidebar y .btn-toggle-sidebar.
+ * Las reglas ajustan la posición del menú y el espacio reservado para el contenido.
+ * Revisa las clases que aplica ClientePortal y los ajustes móviles antes de cambiar márgenes.
+ * Revisar también: src/pages/cliente/Cliente.jsx; src/pages/cliente/css/responsive.css.
+ * Datos y alcance: estilos limitados a .cliente-scope; no controlan los menús de otros perfiles.
+ * La preferencia ps3d_sidebar_oculto se lee y guarda en Cliente.jsx.
+ * Índice general: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION */
 /*
    SIDEBAR-TOGGLE.CSS
    Botón para ocultar / mostrar el menú lateral (sidebar).

@@ -1,4 +1,15 @@
 /* scope: .public-scope */
+/* GUIA DE UBICACION
+ * Módulo: diseño del carrito público.
+ * Este archivo: src/components/carrito/Carrito.css.
+ * Cambiar aquí: .fondo-carrito y .panel-carrito para posición, tamaño y superposición.
+ * .producto-carrito, .informacion-carrito y .resumen-carrito presentan productos e importes.
+ * Revisa animación y @media al modificar apertura o distribución en móvil.
+ * Revisar también: src/components/carrito/Carrito.jsx; src/styles/public-base.css.
+ * Datos y alcance: estilos dentro de .public-scope; no guarda ni calcula pedidos.
+ * No confundir con src/pages/cliente/css/carrito.css, limitada al portal cliente.
+ * Índice general: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION */
 
 /* ==========================================
    FONDO DEL CARRITO

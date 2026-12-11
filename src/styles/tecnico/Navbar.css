@@ -1,4 +1,14 @@
 /* scope: .tecnico-scope */
+/* GUIA DE UBICACION
+ * Módulo: Técnico; diseño de cabecera y perfil.
+ * Este archivo: Título, controles, avatar y modal del perfil técnico.
+ * Se abre desde: Importado por src/components/tecnico/Navbar.jsx.
+ * Cambiar aquí: .navbar-tecnico; .navbar-tecnico__profile; .perfil-modal; @media.
+ * Revisar también: src/components/tecnico/Navbar.jsx; src/styles/tecnico/Layout.css.
+ * Datos e impacto: Presentación dentro de .tecnico-scope; el guardado de tecnicoPerfil está en Navbar.jsx.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 
 :where(.tecnico-scope) .navbar-tecnico {
   width: 100%;

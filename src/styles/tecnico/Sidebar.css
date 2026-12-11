@@ -1,4 +1,14 @@
 /* scope: .tecnico-scope */
+/* GUIA DE UBICACION
+ * Módulo: Técnico; diseño del menú.
+ * Este archivo: Ancho, logo, enlaces, estado activo y adaptación móvil del menú técnico.
+ * Se abre desde: Importado por src/components/tecnico/Sidebar.jsx.
+ * Cambiar aquí: .sidebar-tecnico; .sidebar-tecnico__nav; .sidebar-tecnico__link; @media.
+ * Revisar también: src/components/tecnico/Sidebar.jsx; src/styles/tecnico/Layout.css.
+ * Datos e impacto: Solo presentación en .tecnico-scope; las opciones y el cierre de sesión viven en Sidebar.jsx.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 
 :where(.tecnico-scope) .sidebar-tecnico {
   width: 260px;

@@ -1,4 +1,14 @@
 /* scope: .admin-scope */
+/* GUIA DE UBICACION
+ * Módulo: Administrador: base del ámbito visual.
+ * Este archivo: Define tipografía del administrador y centrado base de sus diálogos.
+ * Cambiar aquí: admin-scope para fuente y tamaño; app-dialog para el centrado común.
+ * También: Colores, ancho de menú y responsive se encuentran en Administrador.css.
+ * Revisar también: src/main.jsx; src/pages/administrador/Administrador.css; src/components/UI.jsx.
+ * Alcance: Solo afecta el área administrativa mediante su ámbito CSS.
+ * Índice del proyecto: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION
+ */
 .admin-scope {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 13px;

@@ -1,4 +1,15 @@
 /* scope: .public-scope */
+/* GUIA DE UBICACION
+ * Módulo: diseño del encabezado público.
+ * Este archivo: src/components/navbar/Navbar.css.
+ * Cambiar aquí: .navbar, .logo, .imagen-logo, .menu y .botones-navbar.
+ * .btn-carrito-navbar y .contador-carrito controlan el acceso y contador del carrito.
+ * Revisa @media para distribución y visibilidad de controles en pantallas pequeñas.
+ * Revisar también: src/components/navbar/Navbar.jsx; src/styles/public-base.css.
+ * Datos y alcance: estilos dentro de .public-scope; no cambia rutas ni cantidades.
+ * Las barras de los perfiles tienen otros componentes y otras hojas de estilo.
+ * Índice general: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION */
 
 /* ==========================================
    BARRA DE NAVEGACIÓN DE PRINTSMART 3D

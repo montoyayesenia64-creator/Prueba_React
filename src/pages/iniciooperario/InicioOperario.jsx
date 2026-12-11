@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Operario; inicio y alertas.
+ * Este archivo: Resumen de trabajos de ejemplo y solicitudes de reposición desde alertas.
+ * Se abre desde: Ruta /operario.
+ * Cambiar aquí: pedidos; alertas; indicadores; solicitarReposicion.
+ * Revisar también: src/pages/iniciooperario/InicioOperario.css; src/pages/operario/Operario.css; src/utils/persistence.js; src/pages/materiales/Materiales.jsx.
+ * Datos e impacto: Guarda solicitudes_reposicion localmente; no comparte las solicitudes temporales de Materiales.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 import { useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {

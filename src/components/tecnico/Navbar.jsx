@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Técnico; cabecera y perfil.
+ * Este archivo: Título recibido del Layout y modal de edición de datos y fotografía del técnico.
+ * Se abre desde: Se monta en src/components/tecnico/Layout.jsx.
+ * Cambiar aquí: perfilInicial; leerPerfil; guardarPerfil; cambiarCampo; cambiarFoto; abrirModal.
+ * Revisar también: src/styles/tecnico/Navbar.css; src/components/tecnico/Layout.jsx; src/utils/persistence.js.
+ * Datos e impacto: Persiste tecnicoPerfil localmente; buscador y botón de avisos no consultan un servicio remoto.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 import { useEffect, useState } from "react";
 import {
   persistentErrorMessage,

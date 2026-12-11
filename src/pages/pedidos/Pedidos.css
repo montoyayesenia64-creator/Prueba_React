@@ -1,4 +1,14 @@
 /* scope: .operario-scope */
+/* GUIA DE UBICACION
+ * Módulo: Operario; diseño de pedidos.
+ * Este archivo: Presentación del listado, filtros, indicadores y detalle de pedidos operativos.
+ * Se abre desde: Importado por src/pages/pedidos/Pedidos.jsx.
+ * Cambiar aquí: .pedidos-contenedor; .pedidos-encabezado; .pedidos-indicadores; @media.
+ * Revisar también: src/pages/pedidos/Pedidos.jsx; src/pages/operario/Operario.css.
+ * Datos e impacto: Afecta solo presentación dentro de .operario-scope; los datos y cálculos están en Pedidos.jsx.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 
 /* Contenedor principal */
 :where(.operario-scope) .pedidos-contenedor {

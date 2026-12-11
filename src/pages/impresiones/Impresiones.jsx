@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Operario; ejecución de trabajos.
+ * Este archivo: Preparación, asignación, avance manual, resultado y modal de calculadoras.
+ * Se abre desde: Ruta /operario/impresiones.
+ * Cambiar aquí: actualizarTrabajo; prepararImpresion; asignarImpresion; iniciarImpresion; monitorearImpresion; registrarResultados.
+ * Revisar también: src/pages/impresiones/Impresiones.css; src/pages/calculos/Calculos.jsx; src/pages/pedidos/Pedidos.jsx.
+ * Datos e impacto: impresiones vive en useState y se pierde al salir; impresoras es una lista fija independiente del técnico.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 import { useState } from "react";
 
 import {

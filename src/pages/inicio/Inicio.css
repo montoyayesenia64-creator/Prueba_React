@@ -1,4 +1,15 @@
 /* scope: .public-scope */
+/* GUIA DE UBICACION
+ * Módulo: diseño de la zona pública.
+ * Este archivo: src/pages/inicio/Inicio.css.
+ * Cambiar aquí: .pagina-inicio, .presentacion y las clases de cada sección pública.
+ * Busca la clase del elemento para cambiar tarjetas, botones, colores o espaciados.
+ * Para móvil: revisa los bloques @media de esta misma hoja.
+ * Revisar también: src/pages/inicio/Inicio.jsx; src/styles/public-base.css.
+ * Datos y alcance: estilos dentro de .public-scope; no modifica productos ni precios.
+ * El menú y carrito tienen CSS en src/components/navbar/ y src/components/carrito/.
+ * Índice general: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION */
 
 /* ==========================================
    ESTILOS GENERALES

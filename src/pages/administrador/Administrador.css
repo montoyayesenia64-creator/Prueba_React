@@ -1,4 +1,14 @@
 /* scope: .admin-scope */
+/* GUIA DE UBICACION
+ * Módulo: administrador; hoja compartida de sus páginas y layout.
+ * Este archivo: variables de marca, menú, barra, tarjetas, tablas, formularios, diálogos y responsive.
+ * Cambiar aquí: --primary, --sidebar-width y --topbar-height; buscar la clase usada por el JSX.
+ * También aquí: .materials-grid, .orders-grid, .calculator-grid, .roi-card y @media para cada zona.
+ * Revisar también: src/pages/administrador/Administrador.jsx; src/styles/native.css; src/styles/admin-base.css.
+ * Datos/impacto: los selectores se limitan a .admin-scope; una regla común puede afectar varias páginas.
+ * Integración: conservar el comentario scope como primero; esta hoja se importa desde Administrador.jsx.
+ * Índice: src/UBICACION_DEL_CODIGO.md
+ * FIN GUIA DE UBICACION */
 /*
  * PrintSmart 3D — estilos compartidos de las siete pantallas de referencia.
  * Administrador.jsx importa esta hoja; sus clases usan la base CSS local.

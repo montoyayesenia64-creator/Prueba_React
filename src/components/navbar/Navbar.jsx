@@ -1,3 +1,14 @@
+/* GUIA DE UBICACION
+ * Módulo: encabezado público de inicio, login y registro.
+ * Este archivo: src/components/navbar/Navbar.jsx; es el menú público activo.
+ * Cambiar aquí: Navbar dibuja enlaces, logo, botones de acceso y contador del carrito.
+ * irASeccion desplaza a una sección o navega al inicio con su hash.
+ * cantidadCarrito y abrirCarrito llegan como props desde PublicLayout.
+ * Revisar también: src/components/navbar/Navbar.css; src/App.jsx; src/pages/inicio/Inicio.jsx.
+ * Datos y alcance: no guarda el carrito; sus operaciones viven en PublicLayout de src/App.jsx.
+ * Recurso de marca: public/Imagenes/logo.jpeg; no confundir con src/components/Navbar.jsx.
+ * Índice general: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION */
 import "./Navbar.css";
 
 import { Link, useLocation, useNavigate } from "react-router-dom";

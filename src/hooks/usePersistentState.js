@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Común: estado React persistido.
+ * Este archivo: Recupera datos iniciales y guarda cambios de una colección u objeto en el navegador.
+ * Cambiar aquí: Inicialización, efecto de persistencia y emisión del aviso printsmart:storage-error.
+ * También: Para cambiar una clave o colección revisar el consumidor, no solo este hook.
+ * Revisar también: src/utils/persistence.js; src/context/AppProvider.jsx; src/App.jsx.
+ * Alcance: Lo usan administración y carrito público; no convierte sus registros en una colección común.
+ * Índice del proyecto: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION
+ */
 /** @file Hook que conecta un estado de React con localStorage del navegador. */
 import { useEffect, useState } from "react";
 import {

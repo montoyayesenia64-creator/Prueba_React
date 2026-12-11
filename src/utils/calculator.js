@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Administrador: geometría STL y cotización.
+ * Este archivo: Contiene funciones numéricas independientes de React para volumen y precio estimado.
+ * Cambiar aquí: Formato y volumen del modelo: parseSTL. Tarifas, horas, costos y recargo: calculateQuote.
+ * También: Densidad, relleno, parámetros visibles y archivo elegido están en Calculator.jsx.
+ * Revisar también: src/pages/Calculator.jsx; src/components/NewJobForm.jsx; tests/business.test.js.
+ * Alcance: No cambia las fórmulas independientes del cliente o del operario.
+ * Índice del proyecto: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION
+ */
 /**
  * @file Funciones de geometría y costos sin dependencias de React ni del DOM.
  * Sus resultados alimentan Calculator.jsx y se verifican con business.test.js.

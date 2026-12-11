@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: administrador; ruta /admin/calculos.
+ * Este archivo: carga local de STL, parámetros, desglose, cotización PDF y creación de pedido.
+ * Cambiar aquí: density, grams y quote para peso y parámetros; readFile y valid para validaciones.
+ * También aquí: pdf para el documento; quote entregado a NewJobForm para precargar el pedido.
+ * Revisar también: src/utils/calculator.js para parseSTL y calculateQuote; src/components/NewJobForm.jsx.
+ * Datos/impacto: materiales del AppProvider; archivo y parámetros en memoria; no cambia fórmulas de cliente u operario.
+ * Estilos: src/pages/administrador/Administrador.css; cambiar densidad de resina exige revisar Orders.advance.
+ * Índice: src/UBICACION_DEL_CODIGO.md
+ * FIN GUIA DE UBICACION */
 /**
  * @file Cotizador: carga STL, parámetros de impresión, desglose y generación de pedido.
  * Mantiene el archivo analizado en memoria; no lo sube ni conserva al abandonar la página.

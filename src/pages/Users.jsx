@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: administrador; ruta /admin/usuarios.
+ * Este archivo: alta y edición local de usuarios, búsqueda, pestañas y preferencias de seguridad.
+ * Cambiar aquí: blank, formulario y submit para campos; filtered y tab para búsqueda y grupos.
+ * También aquí: security para preferencias; controles de rol y estado que protegen visualmente a USR-001.
+ * Revisar también: src/context/AppProvider.jsx; src/data/initialData.js; src/pages/login/Login.jsx para el acceso.
+ * Datos/impacto: guardar un usuario no crea una cuenta autenticable; opciones 2FA/IP son demostrativas.
+ * Estilos: src/pages/administrador/Administrador.css; indicadores incluyen bases históricas de ejemplo.
+ * Índice: src/UBICACION_DEL_CODIGO.md
+ * FIN GUIA DE UBICACION */
 /**
  * @file Gestión local de usuarios: alta, edición, roles, estado y búsqueda.
  * Las preferencias de 2FA/IP solo se guardan como demostración; no aplican

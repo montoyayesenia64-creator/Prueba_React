@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Común: estilos globales mínimos.
+ * Este archivo: Define tipografía base, tamaños, foco visible y contenedores principales.
+ * Cambiar aquí: Reglas compartidas del navegador y apariencia de not-found.
+ * También: Para un color o layout de un solo perfil, usar el CSS de ese módulo.
+ * Revisar también: src/main.jsx; src/App.css; src/styles/; src/pages/.
+ * Alcance: Una regla sin ámbito de rol puede afectar toda la aplicación.
+ * Índice del proyecto: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION
+ */
 * {
   box-sizing: border-box;
 }

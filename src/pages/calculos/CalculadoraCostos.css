@@ -1,4 +1,14 @@
 /* scope: .operario-scope */
+/* GUIA DE UBICACION
+ * Módulo: Operario; diseño del precio de venta.
+ * Este archivo: Formulario, secciones y resultados de la estimación de costos.
+ * Se abre desde: Importado por src/pages/calculos/CalculadoraCostos.jsx.
+ * Cambiar aquí: .calculadora-costos; .costos-section; @media; clases del formulario y resultado en el JSX.
+ * Revisar también: src/pages/calculos/CalculadoraCostos.jsx; src/pages/calculos/Calculos.css.
+ * Datos e impacto: Presentación dentro de .operario-scope; no modifica costos, precios ni inventario.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 
 /* CONTENEDOR PRINCIPAL */
 :where(.operario-scope) .calculadora-costos {

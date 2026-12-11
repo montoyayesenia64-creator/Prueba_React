@@ -1,4 +1,15 @@
 /* scope: .cliente-scope */
+/* GUIA DE UBICACION
+ * Módulo: hoja adicional de estilos del portal cliente.
+ * Este archivo: src/pages/cliente/css/carrito.css.
+ * Cambiar aquí: selectores .btn-cart, .cv, .ci y .cs cuando exista su className consumidor.
+ * Comprueba el JSX antes de editar: una regla conservada puede no tener un elemento activo.
+ * Esta hoja está importada por Cliente.jsx y queda limitada a .cliente-scope.
+ * Revisar también: src/pages/cliente/Cliente.jsx; src/pages/cliente/css/Cliente.css.
+ * Datos y alcance: no implementa operaciones ni conecta el carrito público con pedidos.
+ * El carrito público real usa src/components/carrito/Carrito.jsx y Carrito.css.
+ * Índice general: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION */
 /* CARRITO.CSS — Estilos del carrito de compras (PrintSmart 3D)*/
 
 /* Botón del carrito (navbar) y versión flotante (portal cliente) */

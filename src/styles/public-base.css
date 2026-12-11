@@ -1,4 +1,14 @@
 /* scope: .public-scope */
+/* GUIA DE UBICACION
+ * Módulo: Público: base visual de inicio, acceso y carrito.
+ * Este archivo: Define base de public-scope y presentación del aviso de error de guardado.
+ * Cambiar aquí: Fuente, fondo y reglas base públicas; public-storage-error para el aviso.
+ * También: El diseño específico está en Inicio.css, Login.css, Registro.css, Navbar.css o Carrito.css.
+ * Revisar también: src/main.jsx; src/App.jsx; src/pages/inicio/Inicio.css.
+ * Alcance: No es la base del portal privado del cliente.
+ * Índice del proyecto: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION
+ */
 
 /* Quitamos los espacios predeterminados */
 :where(.public-scope) * {

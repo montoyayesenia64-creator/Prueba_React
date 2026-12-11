@@ -1,4 +1,14 @@
 /* scope: .operario-scope */
+/* GUIA DE UBICACION
+ * Módulo: Operario; diseño del perfil.
+ * Este archivo: Tarjetas, campos, avatar y preferencias del usuario operativo.
+ * Se abre desde: Importado por src/pages/configuracion/Configuracion.jsx.
+ * Cambiar aquí: .configuracion-contenedor; .configuracion-card; .configuracion-perfil; .configuracion-avatar; @media.
+ * Revisar también: src/pages/configuracion/Configuracion.jsx; src/pages/operario/Operario.css.
+ * Datos e impacto: Apariencia bajo .operario-scope; la persistencia y validación pertenecen a Configuracion.jsx.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 
 /* Contenedor principal del módulo */
 :where(.operario-scope) .configuracion-contenedor {

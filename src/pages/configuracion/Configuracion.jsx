@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Operario; perfil y preferencias.
+ * Este archivo: Formulario de datos personales, opciones de notificación y sección de contraseña.
+ * Se abre desde: Ruta /operario/configuracion.
+ * Cambiar aquí: leerNombreOperario; guardarPerfil; guardarNotificaciones; validación de telefono.
+ * Revisar también: src/pages/configuracion/Configuracion.css; src/pages/operario/Operario.jsx; src/utils/session.js.
+ * Datos e impacto: Solo persiste printsmart_nombre_operario y emite printsmart_nombre_actualizado; correo y preferencias son temporales.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 import { useState } from "react";
 import { getSession } from "../../utils/session.js";
 

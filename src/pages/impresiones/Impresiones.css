@@ -1,4 +1,14 @@
 /* scope: .operario-scope */
+/* GUIA DE UBICACION
+ * Módulo: Operario; diseño de ejecución.
+ * Este archivo: Estados de impresión, panel de trabajo y presentación de cálculos.
+ * Se abre desde: Importado por src/pages/impresiones/Impresiones.jsx.
+ * Cambiar aquí: .impresiones-contenedor; .impresiones-btn-calculo; .impresion-estado; @media.
+ * Revisar también: src/pages/impresiones/Impresiones.jsx; src/pages/calculos/Calculos.css; src/pages/operario/Operario.css.
+ * Datos e impacto: Estilos bajo .operario-scope; cambiar colores o etiquetas no cambia el avance ni persiste trabajos.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 
 /* Contenedor principal del módulo */
 :where(.operario-scope) .impresiones-contenedor {

@@ -1,4 +1,14 @@
 /* scope: .operario-scope */
+/* GUIA DE UBICACION
+ * Módulo: Operario; estilos del inicio.
+ * Este archivo: Hoja de referencia sin reglas propias; el inicio conserva los estilos compartidos del layout.
+ * Se abre desde: Importado por src/pages/iniciooperario/InicioOperario.jsx.
+ * Cambiar aquí: No hay selectores propios aquí; buscar las clases JSX en Operario.css para el diseño actual.
+ * Revisar también: src/pages/iniciooperario/InicioOperario.jsx; src/pages/operario/Operario.css.
+ * Datos e impacto: Añadir reglas futuras bajo .operario-scope; este archivo no gestiona alertas ni solicitudes.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 /* Estilos específicos del inicio del operario.
    Temporalmente utilizamos los estilos de Operario.css
    para conservar el diseño existente. */

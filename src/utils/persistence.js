@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Común: lectura y escritura local.
+ * Este archivo: Valida estructuras JSON básicas y evita sobrescribir datos incompatibles.
+ * Cambiar aquí: decodePersistentValue, readPersistentValue, writePersistentValue y persistentErrorMessage.
+ * También: Para campos de negocio usar el formulario y su modelo; esta utilidad no migra cada fila.
+ * Revisar también: src/hooks/usePersistentState.js; src/hooks/useLocalStorage.js; tests/persistence.test.js.
+ * Alcance: La usan varios roles; una modificación puede afectar su guardado.
+ * Índice del proyecto: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION
+ */
 /** Decodifica sin mutar ni reparar datos que todavía pueden recuperarse. */
 export function decodePersistentValue(raw, initialValue) {
   if (raw === null)

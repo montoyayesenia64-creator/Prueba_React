@@ -1,7 +1,17 @@
+/* GUIA DE UBICACION
+ * Módulo: administrador; layout compartido de las rutas /admin/.
+ * Este archivo: menú, barra, Outlet, búsquedas por sección y diálogos globales.
+ * Cambiar aquí: searches, modal, collapsed y mobileOpen para navegación visual y ventanas.
+ * También aquí: handleLogout para delegar cierre; previewRole para mantenimiento; Outlet para props compartidas.
+ * Revisar también: src/App.jsx, AdminLayout y RequireRole; src/components/Sidebar.jsx; src/components/Topbar.jsx.
+ * Datos/impacto: usa AppProvider; App.jsx entrega sesión local y onLogout; no autentica en un servidor.
+ * Estilos: src/pages/administrador/Administrador.css; el formulario global está en src/components/NewJobForm.jsx.
+ * Índice: src/UBICACION_DEL_CODIGO.md
+ * FIN GUIA DE UBICACION */
 /**
  * @file Layout del panel: barra lateral/superior, rutas y diálogos de alcance global.
- * Recibe el usuario y el cierre de sesión desde la futura integración del login.
- * Mientras no se conecte, abre el panel sin simular una sesión autenticada.
+ * Recibe el usuario y el cierre de sesión local desde AdminLayout en App.jsx.
+ * RequireRole comprueba la sesión local y el rol antes de montar este panel.
  */
 import { useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
@@ -15,11 +25,11 @@ import "./Administrador.css";
 
 /**
  * Contenedor que distribuye búsqueda, preferencias y eventos a las siete páginas.
- * @param {object} props Puntos de conexión con el login, todavía opcionales.
+ * @param {object} props Datos y cierre recibidos de AdminLayout; opcionales para reutilización.
  * @param {{name: string, email: string, role: string}} [props.user] Usuario del login.
- * @param {() => (void | Promise<void>)} [props.onLogout] Debe cerrar la sesión real
- * y redirigir al login desde la capa de autenticación. Si falta, la acción se deshabilita.
- * La protección de rutas y la validación de sesión pertenecen a esa integración.
+ * @param {() => (void | Promise<void>)} [props.onLogout] Cierre recibido de AdminLayout.
+ * App.jsx limpia la sesión local y redirige; si falta el callback, se deshabilita la acción.
+ * RequireRole en App.jsx comprueba la sesión y el rol antes de montar este layout.
  */
 export default function Administrador({ user: authenticatedUser, onLogout }) {
   const { activity, users, settings, notify } = useAppData();
@@ -36,7 +46,7 @@ export default function Administrador({ user: authenticatedUser, onLogout }) {
   const [loggingOut, setLoggingOut] = useState(false);
   // Solo sirve para visualizar mantenimiento como visitante, no como rol autenticado.
   const [previewRole, setPreviewRole] = useState("Admin");
-  // Sin login conectado, se conserva el perfil visual del panel; no es una sesión.
+  // Perfil visual de respaldo si se reutiliza sin user; no crea una sesión.
   const user = authenticatedUser ||
     users.find((item) => item.id === "USR-001") || {
       name: "Camilo Zambrano",
@@ -82,7 +92,7 @@ export default function Administrador({ user: authenticatedUser, onLogout }) {
       </div>
     );
   // El panel normal monta las páginas según la URL y los diálogos según modal.
-  // Las rutas desconocidas redirigen a /dashboard mediante Navigate.
+  // App.jsx resuelve las rutas desconocidas mediante NotFound dentro de este Outlet.
   return (
     <div
       className={`admin-layout ${collapsed ? "menu-collapsed" : ""} ${mobileOpen ? "mobile-open" : ""}`}

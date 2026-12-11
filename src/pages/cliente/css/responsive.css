@@ -1,4 +1,15 @@
 /* scope: .cliente-scope */
+/* GUIA DE UBICACION
+ * Módulo: adaptación del portal cliente por tamaño de pantalla.
+ * Este archivo: src/pages/cliente/css/responsive.css.
+ * Cambiar aquí: bloques @media para menú superpuesto, rejillas, tablas y cabecera.
+ * Busca el selector del elemento y su breakpoint antes de añadir otra sobrescritura.
+ * Revisa tanto la vista estrecha como la de escritorio cuando cambie el layout.
+ * Revisar también: src/pages/cliente/css/Cliente.css y sidebar_toggle.css de esta carpeta.
+ * Datos y alcance: ajustes dentro de .cliente-scope, aunque comentarios antiguos nombren otros roles.
+ * La importación y los className reales se encuentran en src/pages/cliente/Cliente.jsx.
+ * Índice general: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION */
 /*
    RESPONSIVE.CSS — PrintSmart 3D
    Capa ADICIONAL de estilos responsive. No reemplaza ni edita ninguna hoja

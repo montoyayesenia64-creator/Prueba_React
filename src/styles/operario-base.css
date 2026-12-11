@@ -1,4 +1,14 @@
 /* scope: .operario-scope */
+/* GUIA DE UBICACION
+ * Módulo: Operario: base visual compartida.
+ * Este archivo: Establece fuente, dimensiones y estilos base de las pantallas operativas.
+ * Cambiar aquí: Reglas comunes de operario-scope; revisar selectores y media queries aplicables.
+ * También: El layout y menú se definen en Operario.css; cada pantalla importa su propio CSS.
+ * Revisar también: src/main.jsx; src/pages/operario/Operario.css; src/pages/operario/Operario.jsx.
+ * Alcance: Conservar selectores dentro del ámbito del operario.
+ * Índice del proyecto: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION
+ */
 /* Configuración general de la aplicación */
 .operario-scope {
   font-family: Arial, Helvetica, sans-serif;

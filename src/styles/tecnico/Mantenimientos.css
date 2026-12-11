@@ -1,4 +1,14 @@
 /* scope: .tecnico-scope */
+/* GUIA DE UBICACION
+ * Módulo: Técnico; diseño del centro de mantenimiento.
+ * Este archivo: Resumen, filtros, historial y formularios de programación, cierre y detalle.
+ * Se abre desde: Importado por src/pages/tecnico/Mantenimientos.jsx.
+ * Cambiar aquí: .mantenimientos; .mantenimientos-hero; @media; clases de filtros y modales usadas en el JSX.
+ * Revisar también: src/pages/tecnico/Mantenimientos.jsx; src/styles/tecnico/base.css.
+ * Datos e impacto: Selectores bajo .tecnico-scope; elegibilidad, prueba y actualización de equipo están en Mantenimientos.jsx.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 
 /* ==========================================
    CENTRO DE MANTENIMIENTO - PRINTSMART 3D

@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Técnico; panel principal.
+ * Este archivo: Indicadores y actividad de impresoras, diagnósticos y mantenimientos.
+ * Se abre desde: Ruta /tecnico, dentro del Layout técnico.
+ * Cambiar aquí: cargarInformacion; impresorasActivas; mantenimientosPendientes; actividad; mostrarActividad.
+ * Revisar también: src/components/tecnico/Layout.jsx; src/styles/tecnico/Dashboard.css.
+ * Datos e impacto: Lee las claves locales impresoras, diagnosticos y mantenimientos; no consulta equipos físicos.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 import { useEffect, useState } from "react";
 import {
   CalendarDays,

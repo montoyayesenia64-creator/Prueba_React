@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Técnico; mantenimiento preventivo y correctivo.
+ * Este archivo: Programación, ejecución, cierre con prueba, historial y filtros de intervenciones.
+ * Se abre desde: Ruta /tecnico/mantenimientos.
+ * Cambiar aquí: Elegibilidad: impresorasPreventivas y diagnosticosDisponibles; acciones: guardarMantenimiento, iniciarIntervencion y finalizarIntervencion.
+ * Revisar también: src/styles/tecnico/Mantenimientos.css; src/pages/tecnico/Diagnosticos.jsx; src/pages/tecnico/Impresoras.jsx; src/utils/persistence.js.
+ * Datos e impacto: guardarOperacionCompleta coordina mantenimientos e impresoras; nuevoEstadoImpresora considera la prueba y existeFallaCorrectivaPendiente.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 import { useState } from "react";
 import {
   persistentErrorMessage,

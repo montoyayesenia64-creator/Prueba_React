@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Operario; consulta de pedidos.
+ * Este archivo: Búsqueda, filtros, indicadores y detalle con consumo estimado.
+ * Se abre desde: Ruta /operario/pedidos; no corresponde a la ruta administrativa /pedidos.
+ * Cambiar aquí: pedidos; pedidosFiltrados; calcularPesoTotal; obtenerClaseEstado; pedidoSeleccionado.
+ * Revisar también: src/pages/pedidos/Pedidos.css; src/pages/impresiones/Impresiones.jsx; src/pages/operario/Operario.css.
+ * Datos e impacto: La lista pedidos es de ejemplo y no procede de src/pages/Orders.jsx ni del portal cliente.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 import { useState } from "react";
 
 // Importamos la herramienta de navegación

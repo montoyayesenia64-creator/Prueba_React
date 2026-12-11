@@ -1,4 +1,15 @@
 /* Iconos SVG locales. Licencia de los pictogramas: iconos-LICENSE.txt. */
+/* GUIA DE UBICACION
+ * Módulo: pictogramas SVG locales usados por el portal cliente.
+ * Este archivo: src/assets/iconos.css.
+ * Cambiar aquí: .icono-ui::before para medidas y máscara; .icono-* elige el dibujo.
+ * --dibujo-icono contiene un SVG codificado; conserva su URL válida al sustituirlo.
+ * Revisar también: src/pages/cliente/Cliente.jsx para la clase del icono consumidor.
+ * Licencia del recurso: src/assets/iconos-LICENSE.txt.
+ * Datos y alcance: dibujos y presentación; no son los iconos de src/components/Icon.jsx.
+ * Cambiar una clase compartida afecta todos sus usos; busca sus referencias antes de renombrarla.
+ * Índice general: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION */
 .icono-ui::before {
   content: "";
   display: inline-block;

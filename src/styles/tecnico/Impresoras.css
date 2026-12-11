@@ -1,4 +1,14 @@
 /* scope: .tecnico-scope */
+/* GUIA DE UBICACION
+ * Módulo: Técnico; diseño de fichas de equipos.
+ * Este archivo: Tarjetas, búsqueda, estados, fotografías y modal de impresoras.
+ * Se abre desde: Importado por src/pages/tecnico/Impresoras.jsx.
+ * Cambiar aquí: .impresoras; .impresoras-encabezado; .impresora-equipo-datos; .impresoras-modal; @media.
+ * Revisar también: src/pages/tecnico/Impresoras.jsx; src/styles/tecnico/base.css.
+ * Datos e impacto: Selectores bajo .tecnico-scope; los campos y validaciones reales están en Impresoras.jsx.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 
 /* =========================================
    CONTENEDOR GENERAL

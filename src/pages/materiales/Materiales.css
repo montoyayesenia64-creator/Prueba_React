@@ -1,4 +1,14 @@
 /* scope: .operario-scope */
+/* GUIA DE UBICACION
+ * Módulo: Operario; diseño de inventario.
+ * Este archivo: Tabla, estados, buscador, filtros y formulario de reposición.
+ * Se abre desde: Importado por src/pages/materiales/Materiales.jsx.
+ * Cambiar aquí: .materiales-contenedor; .materiales-card; .materiales-filtros; .materiales-buscador; @media.
+ * Revisar también: src/pages/materiales/Materiales.jsx; src/pages/operario/Operario.css; src/pages/Materials.jsx.
+ * Datos e impacto: Presentación bajo .operario-scope; no controla el inventario administrativo ni el guardado de solicitudes.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 
 /* Contenedor principal del módulo */
 :where(.operario-scope) .materiales-contenedor {

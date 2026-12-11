@@ -1,4 +1,15 @@
 /* scope: .public-scope */
+/* GUIA DE UBICACION
+ * Módulo: diseño del acceso público.
+ * Este archivo: src/pages/login/Login.css.
+ * Cambiar aquí: .login-contenedor, .login-tarjeta y .login-presentacion para la estructura.
+ * .login-formulario, .login-campo y .login-contrasena controlan campos y su apariencia.
+ * Busca el selector correspondiente y los bloques @media para tamaños de pantalla.
+ * Revisar también: src/pages/login/Login.jsx; src/styles/public-base.css.
+ * Datos y alcance: solo presentación dentro de .public-scope; no valida credenciales.
+ * El encabezado público usa src/components/navbar/Navbar.css.
+ * Índice general: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION */
 
 /* ==========================================
    CONTENEDOR PRINCIPAL DEL LOGIN

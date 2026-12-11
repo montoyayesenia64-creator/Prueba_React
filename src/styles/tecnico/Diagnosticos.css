@@ -1,4 +1,14 @@
 /* scope: .tecnico-scope */
+/* GUIA DE UBICACION
+ * Módulo: Técnico; diseño de diagnósticos.
+ * Este archivo: Tabla, etiquetas de prioridad y estado, formularios y detalles de fallas.
+ * Se abre desde: Importado por src/pages/tecnico/Diagnosticos.jsx.
+ * Cambiar aquí: .diagnosticos; .diagnosticos-tabla; .diagnosticos-modal; .diagnosticos-etiqueta; @media.
+ * Revisar también: src/pages/tecnico/Diagnosticos.jsx; src/styles/tecnico/base.css.
+ * Datos e impacto: Presentación dentro de .tecnico-scope; el cambio del estado operativo ocurre en Diagnosticos.jsx.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 
 :where(.tecnico-scope) .diagnosticos {
   display: flex;

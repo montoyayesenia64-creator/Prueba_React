@@ -1,4 +1,14 @@
 /* scope: .tecnico-scope */
+/* GUIA DE UBICACION
+ * Módulo: Técnico; base visual compartida.
+ * Este archivo: Variables de color, tipografía, reinicio y controles comunes del área técnica.
+ * Se abre desde: Importado por src/main.jsx; la envoltura .tecnico-scope se crea en src/App.jsx.
+ * Cambiar aquí: .tecnico-scope; --primary; --background; --surface; --border; --text-primary.
+ * Revisar también: src/main.jsx; src/App.jsx; src/styles/tecnico/Layout.css.
+ * Datos e impacto: Afecta todas las páginas técnicas; conservar límites de .tecnico-scope y el comentario scope inicial.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 
 /* =========================================
    PRINTSMART 3D - ESTILOS GLOBALES

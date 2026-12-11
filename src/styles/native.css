@@ -1,4 +1,14 @@
 /* scope: .admin-scope */
+/* GUIA DE UBICACION
+ * Módulo: Administrador: controles y utilidades CSS.
+ * Este archivo: Base visual local de formularios, botones, tablas y utilidades administrativas.
+ * Cambiar aquí: Selectores de controles compartidos dentro de admin-scope.
+ * También: Diseño de la página y variables de marca: Administrador.css.
+ * Revisar también: src/main.jsx; src/components/UI.jsx; src/pages/administrador/Administrador.css.
+ * Alcance: Mantener el primer comentario scope para el script de encapsulación CSS.
+ * Índice del proyecto: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION
+ */
 /* Base local de elementos y utilidades usadas por el panel. */
 .admin-scope {
   line-height: 1.15;

@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: administrador; proveedor de materiales, pedidos, usuarios, ajustes e historial.
+ * Este archivo: estado compartido local, formato monetario y avisos de la interfaz administrativa.
+ * Cambiar aquí: llamadas usePersistentState y value del Provider para nuevas colecciones o acciones.
+ * También aquí: logActivity limita historial a 40; notify muestra avisos; money formatea sin convertir divisas.
+ * Revisar también: src/data/initialData.js; src/hooks/usePersistentState.js; src/utils/persistence.js.
+ * Datos/impacto: claves printsmart.*.v1 del navegador; no autentica ni comparte datos con los otros roles.
+ * Alcance: src/App.jsx monta este proveedor en AdminLayout; cambiar semillas no migra colecciones ya guardadas.
+ * Índice: src/UBICACION_DEL_CODIGO.md
+ * FIN GUIA DE UBICACION */
 /**
  * @file Estado de aplicación: inventario, pedidos, usuarios, ajustes e historial.
  * Las colecciones persisten con usePersistentState; el aviso temporal solo vive

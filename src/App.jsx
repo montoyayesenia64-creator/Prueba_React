@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Común: navegación, acceso por rol y carrito público.
+ * Este archivo: Punto donde se decide qué módulo y pantalla se abre para cada URL.
+ * Cambiar aquí: Rutas y acceso: RequireRole, AdminLayout, PublicLayout y NotFound.
+ * También: Carrito público: agregarProducto, aumentarCantidad, disminuirCantidad y eliminarProducto.
+ * Revisar también: src/main.jsx; src/utils/session.js; src/pages/administrador/Administrador.jsx.
+ * Alcance: AppProvider solo envuelve administración; los otros roles conservan sus datos.
+ * Índice del proyecto: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION
+ */
 import { useEffect, useState } from "react";
 import {
   BrowserRouter,

@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: administrador; ruta /admin/reportes.
+ * Este archivo: filtros, totales, gráfico y descargas del análisis financiero.
+ * Cambiar aquí: client, period, filtered, total y expenses para selección y cálculos.
+ * También aquí: pdf y filas entregadas a exportExcel para documentos; series para el gráfico.
+ * Revisar también: src/data/initialData.js, reportData; src/utils/export.js; src/components/BarChart.jsx.
+ * Datos/impacto: serie fija de ejemplo de 2023; no incorpora automáticamente pedidos nuevos; ROI y eficiencia son ejemplos.
+ * Estilos: src/pages/administrador/Administrador.css; las tarjetas ejecutivas están aparte en pages/Dashboard.jsx.
+ * Índice: src/UBICACION_DEL_CODIGO.md
+ * FIN GUIA DE UBICACION */
 /**
  * @file Análisis financiero sobre la serie de demostración reportData de 2023.
  * Búsqueda, cliente y periodo determinan los importes, el gráfico y las exportaciones.

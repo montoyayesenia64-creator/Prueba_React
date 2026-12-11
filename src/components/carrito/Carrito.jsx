@@ -1,3 +1,14 @@
+/* GUIA DE UBICACION
+ * Módulo: panel del carrito público.
+ * Este archivo: src/components/carrito/Carrito.jsx.
+ * Cambiar aquí: Carrito presenta productos; cantidadTotal y totalCompra calculan el resumen.
+ * formatoPrecio establece la presentación monetaria; el JSX contiene botones y enlaces.
+ * Las acciones de cantidad y eliminación se reciben como props desde PublicLayout.
+ * Revisar también: src/components/carrito/Carrito.css; src/App.jsx; src/pages/inicio/Inicio.jsx.
+ * Datos y alcance: carritoPrintSmart se guarda en src/App.jsx con usePersistentState.
+ * Continuar compra lleva al acceso; el carrito no se transfiere al pedido del portal cliente.
+ * Índice general: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION */
 import { ShoppingCart, X, Plus, Minus, Trash2 } from "lucide-react";
 
 import { Link } from "react-router-dom";

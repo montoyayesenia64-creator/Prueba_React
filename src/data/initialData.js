@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: administrador; semillas y serie financiera de demostración.
+ * Este archivo: initialMaterials, initialOrders, initialUsers, initialActivity, initialSettings y reportData.
+ * Cambiar aquí: la colección correspondiente para ejemplos, campos iniciales o preferencias por defecto.
+ * También aquí: reportData alimenta Reports; las semillas de entidades las utiliza AppProvider.
+ * Revisar también: src/context/AppProvider.jsx; src/utils/persistence.js; formulario y página de cada entidad.
+ * Datos/impacto: modificar una semilla no actualiza arrays existentes en localStorage; definir compatibilidad o migración.
+ * Reglas: material de pedido se referencia por nombre; reportData es una serie fija de 2023, no ventas reales.
+ * Índice: src/UBICACION_DEL_CODIGO.md
+ * FIN GUIA DE UBICACION */
 /**
  * @file Semillas utilizadas cuando localStorage no contiene datos recuperables.
  * AppProvider las toma como estado inicial; los formularios crean nuevas colecciones

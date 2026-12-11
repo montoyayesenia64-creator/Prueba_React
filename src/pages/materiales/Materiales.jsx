@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Operario; materiales y reposición.
+ * Este archivo: Consulta de inventario de ejemplo y solicitudes con cantidad.
+ * Se abre desde: Ruta /operario/materiales; distinta del inventario administrativo.
+ * Cambiar aquí: materiales; obtenerEstado; materialesFiltrados; abrirSolicitud; solicitarReposicion.
+ * Revisar también: src/pages/materiales/Materiales.css; src/pages/iniciooperario/InicioOperario.jsx; src/pages/Materials.jsx.
+ * Datos e impacto: solicitudes es estado temporal; no escribe solicitudes_reposicion ni descuenta stock administrativo.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 import { useState } from "react";
 
 import { Package, Search, CheckCircle, AlertTriangle, X } from "lucide-react";

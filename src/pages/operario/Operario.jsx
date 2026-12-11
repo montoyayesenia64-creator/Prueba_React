@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Operario; estructura del área.
+ * Este archivo: Menú, cabecera, notificaciones, perfil y espacio Outlet de páginas hijas.
+ * Se abre desde: Ruta padre /operario y sus rutas hijas en src/App.jsx.
+ * Cambiar aquí: modulos; sidebarCollapsed; notificaciones; leerNombreOperario; marcarComoLeida.
+ * Revisar también: src/pages/operario/Operario.css; src/pages/configuracion/Configuracion.jsx; src/utils/session.js.
+ * Datos e impacto: Lee printsmart_nombre_operario y el evento printsmart_nombre_actualizado; notificaciones de ejemplo en memoria.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 import { useState, useEffect } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { clearSession, getSession } from "../../utils/session.js";

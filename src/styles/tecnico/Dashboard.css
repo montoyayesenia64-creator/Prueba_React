@@ -1,4 +1,14 @@
 /* scope: .tecnico-scope */
+/* GUIA DE UBICACION
+ * Módulo: Técnico; diseño del panel principal.
+ * Este archivo: Portada, indicadores, actividad y paneles del resumen técnico.
+ * Se abre desde: Importado por src/pages/tecnico/Dashboard.jsx.
+ * Cambiar aquí: .dashboard-tecnico; .dashboard-hero; .dashboard-seccion; @media.
+ * Revisar también: src/pages/tecnico/Dashboard.jsx; src/styles/tecnico/base.css.
+ * Datos e impacto: Los indicadores se calculan en Dashboard.jsx; esta hoja solo define su presentación en .tecnico-scope.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 
 :where(.tecnico-scope) .dashboard-tecnico {
   display: flex;

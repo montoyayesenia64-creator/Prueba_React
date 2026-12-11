@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Común: contenedor principal.
+ * Este archivo: Establece ancho y altura del contenedor root; App.jsx importa esta hoja.
+ * Cambiar aquí: Dimensiones comunes de root. El diseño administrativo vive en Administrador.css.
+ * También: No contiene formularios, menús ni reglas de negocio de los perfiles.
+ * Revisar también: src/App.jsx; src/index.css; src/pages/administrador/Administrador.css.
+ * Alcance: La regla de root afecta a todos los módulos.
+ * Índice del proyecto: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION
+ */
 /* Contenedor principal de React */
 #root {
   width: 100%;
@@ -5,6 +15,6 @@
 }
 /*
  * Archivo de estilos conservado del esqueleto original de Vite.
- * App.jsx no lo importa actualmente: la base global está en index.css y la
- * apariencia del panel se concentra en Pages/Administrador/Administrador.css.
+ * App.jsx importa esta hoja para el contenedor root. La base global está en
+ * index.css y el panel usa pages/administrador/Administrador.css.
  */

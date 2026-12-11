@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Común: sesión local de los cuatro perfiles.
+ * Este archivo: Normaliza roles, recupera la sesión y elimina solo las claves de acceso al salir.
+ * Cambiar aquí: Nombres de rol: ROLE_ALIASES y normalizeRole. Panel inicial: rolePath.
+ * También: Lectura: getSession y normalizeSession. Cierre: clearSession.
+ * Revisar también: src/pages/login/Login.jsx; src/App.jsx; src/js/auth.js; tests/session.test.js.
+ * Alcance: Conserva carrito y datos de negocio; no implementa autenticación de servidor.
+ * Índice del proyecto: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION
+ */
 // Compatibilidad de las sesiones existentes del prototipo. La autorización real
 // de operaciones debe realizarla el backend cuando esté disponible.
 const ROLE_ALIASES = new Map([

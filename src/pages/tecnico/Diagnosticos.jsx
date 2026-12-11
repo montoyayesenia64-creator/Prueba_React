@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Técnico; diagnóstico de fallas.
+ * Este archivo: Registro, revisión, finalización y detalle de diagnósticos vinculados a equipos.
+ * Se abre desde: Ruta /tecnico/diagnosticos.
+ * Cambiar aquí: guardarDiagnostico; guardarDiagnosticos; iniciarRevision; finalizarDiagnostico; prepararEstadoImpresora.
+ * Revisar también: src/styles/tecnico/Diagnosticos.css; src/pages/tecnico/Mantenimientos.jsx; src/pages/tecnico/Impresoras.jsx.
+ * Datos e impacto: Claves locales diagnosticos e impresoras; un correctivo requerido puede dejar el equipo fuera de servicio.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 import { useState } from "react";
 import {
   Plus,

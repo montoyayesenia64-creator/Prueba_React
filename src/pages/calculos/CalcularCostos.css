@@ -1,4 +1,14 @@
 /* scope: .operario-scope */
+/* GUIA DE UBICACION
+ * Módulo: Operario; diseño del cálculo de material.
+ * Este archivo: Campos y tarjetas de resultados de consumo, costo y stock estimado.
+ * Se abre desde: Importado por src/pages/calculos/CalcularCostos.jsx.
+ * Cambiar aquí: .calculo-material; .material-form-grid; .material-results; @media.
+ * Revisar también: src/pages/calculos/CalcularCostos.jsx; src/pages/calculos/Calculos.css.
+ * Datos e impacto: Presentación dentro de .operario-scope; las fórmulas están en CalcularCostos.jsx.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 
 /* CONTENEDOR PRINCIPAL */
 :where(.operario-scope) .calculo-material {

@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: iconos SVG locales compartidos, usados principalmente por administración.
+ * Este archivo: catálogo paths y componente Icon que dibuja un SVG por nombre.
+ * Cambiar aquí: paths para agregar o corregir un dibujo; Icon para atributos y representación.
+ * También aquí: question-circle es el respaldo cuando el nombre solicitado no existe.
+ * Revisar también: src/components/UI.jsx que reexporta Icon; componentes que pasan el nombre del icono.
+ * Datos/impacto: no descarga fuentes ni modifica datos; otros módulos pueden usar lucide-react o iconos.css.
+ * Estilos: buscar .app-icon en src/pages/administrador/Administrador.css y en los consumidores.
+ * Índice: src/UBICACION_DEL_CODIGO.md
+ * FIN GUIA DE UBICACION */
 /** Iconos vectoriales propios: no cargan fuentes, imágenes ni paquetes externos. */
 const circle = "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z";
 const file = "M6 3h8l4 4v14H6ZM14 3v5h4";

@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Operario; cálculo de material.
+ * Este archivo: Consumo por cantidad, costo según precio por kilogramo y stock restante estimado.
+ * Se abre desde: Se monta desde src/pages/calculos/Calculos.jsx.
+ * Cambiar aquí: pesoTotal; costoTotal; stockRestante; calcular; limpiar; formatoMoneda.
+ * Revisar también: src/pages/calculos/CalcularCostos.css; src/pages/calculos/Calculos.jsx; src/pages/materiales/Materiales.jsx.
+ * Datos e impacto: Datos ingresados manualmente y estado temporal; no lee ni modifica existencias del inventario.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 import { useState } from "react";
 import { Package, Calculator, RotateCcw } from "lucide-react";
 import "./CalcularCostos.css";

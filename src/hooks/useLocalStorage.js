@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Utilidad conservada: sin consumidores actuales en src.
+ * Este archivo: Hook genérico para valores JSON; actualmente ninguna pantalla importa esta utilidad.
+ * Cambiar aquí: decodificarValor, leerValor y useLocalStorage si se decide utilizar este contrato.
+ * También: La administración actual usa usePersistentState; editar aquí no modifica sus pantallas.
+ * Revisar también: src/hooks/usePersistentState.js; src/utils/persistence.js.
+ * Alcance: No confundir un archivo existente con uno conectado al flujo visible.
+ * Índice del proyecto: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION
+ */
 import { useState, useEffect } from "react";
 import {
   decodePersistentValue,

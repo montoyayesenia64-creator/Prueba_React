@@ -1,4 +1,15 @@
 /* scope: .cliente-scope */
+/* GUIA DE UBICACION
+ * Módulo: diseño principal del portal cliente.
+ * Este archivo: src/pages/cliente/css/Cliente.css.
+ * Cambiar aquí: .cl-sidebar, .cl-brand y .cl-topbar para estructura y marca.
+ * Busca .cl-cat-, .cl-form-, .cl-resumen- y .cl-tracker- según la sección que cambie.
+ * Las variables --cl-* definen parte de la paleta y medidas; revisa el selector consumidor.
+ * Revisar también: src/pages/cliente/Cliente.jsx; variables.css y responsive.css de esta carpeta.
+ * Datos y alcance: estilos dentro de .cliente-scope; no afectan al catálogo público.
+ * sidebar_toggle.css complementa la apertura del menú; aquí no se guardan preferencias.
+ * Índice general: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION */
 /* CLIENTE.CSS — Portal del Cliente
    PrintSmart 3D · Tema claro con morado*/
 

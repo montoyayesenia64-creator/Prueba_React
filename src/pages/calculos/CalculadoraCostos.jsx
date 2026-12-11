@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Operario; precio de venta.
+ * Este archivo: Suma material, energía, mano de obra y gastos; aplica un recargo de ganancia.
+ * Se abre desde: Se monta desde src/pages/calculos/Calculos.jsx.
+ * Cambiar aquí: formulario; valores; costoMaterial; costoEnergia; costoProduccion; ganancia; precioVenta; calcular.
+ * Revisar también: src/pages/calculos/CalculadoraCostos.css; src/pages/calculos/Calculos.jsx; src/pages/Calculator.jsx.
+ * Datos e impacto: Estimación temporal con entradas manuales; distinta del cotizador STL administrativo en Calculator.jsx.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 import { useState } from "react";
 import {
   Calculator,

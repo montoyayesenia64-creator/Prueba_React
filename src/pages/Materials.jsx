@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: administrador; ruta /admin/materiales.
+ * Este archivo: alta, edición, alertas, filtros y CSV del inventario administrativo.
+ * Cambiar aquí: blank, controles del formulario, submit y edit para campos y validaciones.
+ * También aquí: materialStatus, filtered, critical, expiring y exportData para consultas y salidas.
+ * Revisar también: src/data/initialData.js; src/pages/Calculator.jsx; src/pages/Orders.jsx.
+ * Datos/impacto: usa AppProvider; submit actualiza pedidos al renombrar un material referenciado por nombre.
+ * Estilos: src/pages/administrador/Administrador.css; el inventario del operario está en pages/materiales/Materiales.jsx.
+ * Índice: src/UBICACION_DEL_CODIGO.md
+ * FIN GUIA DE UBICACION */
 /**
  * @file Inventario: registro, edición, filtros, alertas y exportación de materiales.
  * El precio y el punto de re-pedido usan la unidad del registro, kg o L.

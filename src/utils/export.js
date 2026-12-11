@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Administrador: formatos de descarga.
+ * Este archivo: Genera descargas PDF, CSV y XML compatible con Excel a partir de datos recibidos.
+ * Cambiar aquí: download, csvCell, exportCSV, exportExcel y exportPDF para formato y descarga.
+ * También: Columnas, títulos, filtros e importes se preparan en la página que llama la utilidad.
+ * Revisar también: src/pages/Reports.jsx; src/pages/Materials.jsx; src/pages/Orders.jsx; src/pages/Calculator.jsx.
+ * Alcance: Compartido por exportaciones administrativas; XML de Excel no es formato xlsx.
+ * Índice del proyecto: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION
+ */
 /**
  * @file Descargas locales en PDF, CSV y Excel XML; no requieren servidor.
  * Las páginas preparan las filas filtradas y este módulo se encarga del formato.

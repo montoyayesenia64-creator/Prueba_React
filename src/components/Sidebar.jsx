@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: administrador; menú lateral usado por Administrador.jsx.
+ * Este archivo: marca, enlaces, nuevo trabajo, ayuda y botón de cierre.
+ * Cambiar aquí: options para entradas; JSX de sidebar-marca para logo; callbacks para botones.
+ * También aquí: NavLink usa /admin/; onNavigate cierra el menú móvil al seleccionar una opción.
+ * Revisar también: src/App.jsx para registrar rutas; src/components/Topbar.jsx para placeholders.
+ * Datos/impacto: no guarda pedidos ni gestiona sesión; delega acciones al layout administrativo.
+ * Estilos y marca: src/pages/administrador/Administrador.css; public/logo2.jpeg.
+ * Índice: src/UBICACION_DEL_CODIGO.md
+ * FIN GUIA DE UBICACION */
 /** @file Menú lateral: marca, navegación, nuevo trabajo, ayuda y cierre de sesión. */
 import { NavLink } from "react-router-dom";
 import { Icon } from "./UI";

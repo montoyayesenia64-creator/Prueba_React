@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: componentes visuales reutilizables del administrador.
+ * Este archivo: Button, PageHeader, StatCard, Badge, EmptyState, Switch y Modal.
+ * Cambiar aquí: componente correspondiente para props, estructura, estados y accesibilidad comunes.
+ * También aquí: Modal usa dialog, foco y onClose; Button permite type submit mediante props.
+ * Revisar también: src/pages/administrador/Administrador.css; src/styles/native.css; src/components/Icon.jsx.
+ * Datos/impacto: recibe contenido y callbacks; cambiar un control afecta sus consumidores administrativos.
+ * Reglas de negocio: deben seguirse en la página que llama al componente, no en esta presentación compartida.
+ * Índice: src/UBICACION_DEL_CODIGO.md
+ * FIN GUIA DE UBICACION */
 /**
  * @file Componentes visuales reutilizables con estilos locales.
  * No conocen los registros del negocio: reciben contenido, estado y callbacks.

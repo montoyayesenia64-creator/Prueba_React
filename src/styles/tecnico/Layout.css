@@ -1,4 +1,14 @@
 /* scope: .tecnico-scope */
+/* GUIA DE UBICACION
+ * Módulo: Técnico; distribución del área.
+ * Este archivo: Distribución general, espacio de contenido y adaptación a tabletas y móviles.
+ * Se abre desde: Importado por src/components/tecnico/Layout.jsx.
+ * Cambiar aquí: .layout-tecnico; .layout-tecnico__main; .layout-tecnico__content; @media.
+ * Revisar también: src/components/tecnico/Layout.jsx; src/styles/tecnico/Sidebar.css; src/styles/tecnico/Navbar.css.
+ * Datos e impacto: Afecta las cuatro pantallas técnicas dentro de .tecnico-scope; no contiene navegación ni datos.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 
 :where(.tecnico-scope) .layout-tecnico {
   display: flex;

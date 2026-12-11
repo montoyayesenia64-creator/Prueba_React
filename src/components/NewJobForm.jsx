@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: administrador; alta de pedido desde el menú global o una cotización.
+ * Este archivo: formulario compartido que crea pedidos en estado Pendiente técnico.
+ * Cambiar aquí: form, change, controles y submit para campos, validaciones y conversión de números.
+ * También aquí: quote precarga valores al montar; submit genera ID local y navega a /admin/pedidos.
+ * Revisar también: src/pages/Calculator.jsx para quote; src/pages/Orders.jsx para detalle y CSV.
+ * Datos/impacto: escribe orders mediante AppProvider; material se guarda por nombre; admitir registros antiguos al añadir campos.
+ * Estilos: src/pages/administrador/Administrador.css; ejemplos y esquema en src/data/initialData.js.
+ * Índice: src/UBICACION_DEL_CODIGO.md
+ * FIN GUIA DE UBICACION */
 /** @file Formulario reutilizado por el menú global y por la calculadora de costos. */
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";

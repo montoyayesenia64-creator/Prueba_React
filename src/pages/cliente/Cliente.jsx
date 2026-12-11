@@ -1,3 +1,24 @@
+/* GUIA DE UBICACION
+ * Módulo: portal cliente; única ruta /cliente; pantallas internas por estado.
+ * Este archivo: src/pages/cliente/Cliente.jsx; exporta ClientePortal.
+ * Catálogo: CATALOGO, FILTROS, Catalogo e imagenCatalogo; recursos en src/assets/img/.
+ * Opciones: MATERIALES, COLORES y DENSIDADES; tarifas en PRECIOS_MATERIAL.
+ * Costos: usePedidoForm, setCampoPrecio, precio, iva y total; precioFijo viene del catálogo.
+ * Al cambiar cantidad, material o relleno se descarta precioFijo y se usa la tarifa de referencia.
+ * Formulario: PEDIDO_INICIAL, Paso1 y cargarArchivo; Paso2 para envío, pago y resumen.
+ * Confirmación: finalizar construye el registro; Paso3 muestra su identificador.
+ * Guardado: leerDatosCliente, guardarJSON y clave en ClientePortal.
+ * Estados: ETAPAS_PEDIDO, pedidoCerrado, avanzarEstado y cancelarPedido.
+ * Consulta: MisPedidos, DetalleGuardado y Tracker; EstadoPedido muestra un ejemplo sin registro.
+ * Perfil: guardarPerfil, cambiarAvatar y Configuracion; avisos en NotifPanel y useToasts.
+ * Navegación: seccion, irA, navItem y condiciones del contenido; no son subrutas.
+ * Ejemplos: HISTORIAL_RECIENTE, PEDIDOS_ACTIVOS, HISTORIAL_PEDIDOS, NOTIFICACIONES y FLUJO.
+ * Revisar también: src/pages/cliente/css/Cliente.css y las hojas de su carpeta.
+ * Sesión y persistencia: src/js/auth.js; src/utils/session.js; src/utils/persistence.js.
+ * Datos y alcance: ps3d_cliente_v1:<email>:perfil y :pedidos en localStorage.
+ * El archivo de referencia conserva solo su nombre; pagos y avance son demostraciones locales.
+ * Índice general: src/UBICACION_DEL_CODIGO.md.
+ * FIN GUIA DE UBICACION */
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { Auth } from "../../js/auth.js";

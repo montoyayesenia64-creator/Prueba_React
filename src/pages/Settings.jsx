@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: administrador; ruta /admin/configuracion.
+ * Este archivo: preferencias monetarias y regionales, mantenimiento y limpieza de cachés temporales.
+ * Cambiar aquí: saveCurrency y saveRegion para guardar preferencias; sections y matches para la búsqueda.
+ * También aquí: optimize para cachés printsmart-temp-; interruptor maintenance para vista de demostración.
+ * Revisar también: src/context/AppProvider.jsx, money; src/pages/administrador/Administrador.jsx, previewRole.
+ * Datos/impacto: moneda no convierte importes; región no traduce textos; el medidor de GB es ilustrativo.
+ * Estilos: src/pages/administrador/Administrador.css; valores iniciales en src/data/initialData.js.
+ * Índice: src/UBICACION_DEL_CODIGO.md
+ * FIN GUIA DE UBICACION */
 /**
  * @file Preferencias monetarias/regionales, mantenimiento y almacenamiento de ejemplo.
  * Los formularios mantienen borradores; solo Guardar aplica esos cambios al contexto.

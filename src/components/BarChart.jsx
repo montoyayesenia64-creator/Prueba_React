@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: administrador; gráfico compartido por dashboard e informes.
+ * Este archivo: representación de barras con Chart.js y tabla accesible equivalente.
+ * Cambiar aquí: datasets y options para barras, colores, tooltip, escalas y comportamiento responsive.
+ * También aquí: labels, series y max son props; el JSX final construye la tabla para lectores de pantalla.
+ * Revisar también: src/pages/Dashboard.jsx y src/pages/Reports.jsx para cifras, categorías y filtros.
+ * Datos/impacto: no consulta ni calcula resultados del negocio; max sugiere escala y no recorta valores.
+ * Estilos: .chart-container y .chart-card en src/pages/administrador/Administrador.css.
+ * Índice: src/UBICACION_DEL_CODIGO.md
+ * FIN GUIA DE UBICACION */
 /** @file Gráfico de barras agrupadas compartido por el dashboard y los informes. */
 import { Bar } from "react-chartjs-2";
 import {

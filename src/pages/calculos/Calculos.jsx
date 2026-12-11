@@ -1,3 +1,13 @@
+/* GUIA DE UBICACION
+ * Módulo: Operario; selector de calculadoras.
+ * Este archivo: Pestañas para cálculo de material y estimación del precio de venta.
+ * Se abre desde: Ruta /operario/calculos y modal dentro de src/pages/impresiones/Impresiones.jsx.
+ * Cambiar aquí: pestana; Calculos; selección de CalcularCostos y CalculadoraCostos.
+ * Revisar también: src/pages/calculos/Calculos.css; src/pages/calculos/CalcularCostos.jsx; src/pages/calculos/CalculadoraCostos.jsx.
+ * Datos e impacto: Estado temporal de la pestaña; cambios de diseño afectan también el modal de Impresiones.
+ * Índice: src/UBICACION_DEL_CODIGO.md.
+ * Alcance de esta guía: orientación; preservar la lógica y el aislamiento del módulo.
+ * FIN GUIA DE UBICACION */
 import { useState } from "react";
 import { Calculator, Package } from "lucide-react";
 
